@@ -1,0 +1,343 @@
+{
+  "decisions": [
+    {
+      "category": "revenue_line_without_invoice",
+      "from_finding": "F07",
+      "id": "B1",
+      "note": "",
+      "rows": [
+        "JE-70443"
+      ],
+      "topic": "GL revenue line with no invoice (the August gap)",
+      "value": {
+        "choice": "reconciling_item",
+        "lines": {}
+      }
+    },
+    {
+      "category": "paid_without_paid_date",
+      "from_finding": "F09",
+      "id": "B2",
+      "note": "",
+      "rows": [
+        "INV-10686",
+        "INV-10698"
+      ],
+      "topic": "Invoices marked paid with no paid date",
+      "value": {
+        "choice": "enter_dates",
+        "lines": {
+          "INV-10686": "2026-08-20",
+          "INV-10698": "2026-08-19"
+        }
+      }
+    },
+    {
+      "category": "duplicate_content",
+      "from_finding": "F05",
+      "id": "B3",
+      "note": "",
+      "rows": [
+        "JE-70466",
+        "JE-70615"
+      ],
+      "topic": "Possible duplicate GL posting: which entries are real?",
+      "value": {
+        "choice": "",
+        "lines": {
+          "JE-70466": "keep",
+          "JE-70615": "drop"
+        }
+      }
+    },
+    {
+      "category": "duplicate_content",
+      "from_finding": "F05",
+      "id": "B4",
+      "note": "",
+      "rows": [
+        "JE-70480",
+        "JE-70616"
+      ],
+      "topic": "Possible duplicate GL posting: which entries are real?",
+      "value": {
+        "choice": "",
+        "lines": {
+          "JE-70480": "keep",
+          "JE-70616": "drop"
+        }
+      }
+    },
+    {
+      "category": "duplicate_content",
+      "from_finding": "F05",
+      "id": "B5",
+      "note": "",
+      "rows": [
+        "JE-70551",
+        "JE-70614"
+      ],
+      "topic": "Possible duplicate GL posting: which entries are real?",
+      "value": {
+        "choice": "",
+        "lines": {
+          "JE-70551": "keep",
+          "JE-70614": "drop"
+        }
+      }
+    },
+    {
+      "category": "duplicate_content",
+      "from_finding": "F05",
+      "id": "B6",
+      "note": "",
+      "rows": [
+        "JE-70578",
+        "JE-70613"
+      ],
+      "topic": "Possible duplicate GL posting: which entries are real?",
+      "value": {
+        "choice": "",
+        "lines": {
+          "JE-70578": "keep",
+          "JE-70613": "drop"
+        }
+      }
+    },
+    {
+      "category": "duplicate_content",
+      "from_finding": "F05",
+      "id": "B7",
+      "note": "",
+      "rows": [
+        "JE-70600",
+        "JE-70612"
+      ],
+      "topic": "Possible duplicate GL posting: which entries are real?",
+      "value": {
+        "choice": "",
+        "lines": {
+          "JE-70600": "keep",
+          "JE-70612": "drop"
+        }
+      }
+    },
+    {
+      "category": "customer_name_variants",
+      "from_finding": "F10",
+      "id": "B8",
+      "note": "",
+      "rows": [
+        "INV-10403",
+        "INV-10402",
+        "INV-10440",
+        "INV-10441",
+        "INV-10477",
+        "INV-10512",
+        "INV-10549",
+        "INV-10587",
+        "INV-10625",
+        "INV-10624",
+        "INV-10662",
+        "INV-10663",
+        "INV-10701",
+        "INV-10737",
+        "INV-10738",
+        "INV-10774",
+        "INV-10810"
+      ],
+      "topic": "Customer name variants: which name is the customer?",
+      "value": {
+        "choice": "merge_into:Pinecrest Health Partners",
+        "lines": {}
+      }
+    },
+    {
+      "category": "account_not_in_billing",
+      "from_finding": "F11",
+      "id": "B9",
+      "note": "",
+      "rows": [],
+      "topic": "CRM account names that match a billing customer after normalising",
+      "value": {
+        "choice": "",
+        "lines": {
+          "Halverson Logistics Group, Inc.": "map",
+          "Maple and Finch LLC": "map",
+          "Oakmont Dental": "map",
+          "Ridgeway Bank N.A.": "map"
+        }
+      }
+    }
+  ],
+  "effects": {
+    "crm_aliases": {
+      "Halverson Logistics Group, Inc.": "Halverson Logistics",
+      "Maple and Finch LLC": "Maple & Finch",
+      "Oakmont Dental": "Oakmont Dental Group",
+      "Ridgeway Bank N.A.": "Ridgeway Bank"
+    },
+    "customer_aliases": {
+      "Pinecrest Health": "Pinecrest Health Partners"
+    },
+    "date_reading": "US_month_day_year",
+    "dso_both_ways": false,
+    "dso_headline": "paid_dates_entered",
+    "gl_date_overrides": {},
+    "gl_excluded_entries": [
+      "JE-70612",
+      "JE-70613",
+      "JE-70614",
+      "JE-70615",
+      "JE-70616"
+    ],
+    "gl_revenue_line_treatment": "reconciling_item",
+    "gl_revenue_lines_without_invoice": [
+      "JE-70443"
+    ],
+    "paid_date_overrides": {
+      "INV-10686": "2026-08-20",
+      "INV-10698": "2026-08-19"
+    },
+    "paid_without_paid_date_invoices": [
+      "INV-10686",
+      "INV-10698"
+    ]
+  },
+  "inputs": {
+    "data/billing_invoices.csv": "b740401a64964c746dd9f6e5531acdeda236c3104b3a2d49f558ee7f0fb3d434",
+    "data/crm_opportunities.csv": "45d21c65160d6db9e01dd6408c4d3ce066df03d98f275156dbd533f492fc8ca5",
+    "data/gl_export.csv": "19dc7a0f3653c71e24006369f71a778738d118cb7729ef131c08cfb360b026ee"
+  },
+  "mapping": {
+    "4000 Services Revenue": {
+      "bucket": "revenue",
+      "sub_bucket": "services_revenue"
+    },
+    "5000 Delivery Payroll": {
+      "bucket": "cost_of_delivery",
+      "sub_bucket": "delivery_payroll"
+    },
+    "5100 Subcontractors": {
+      "bucket": "cost_of_delivery",
+      "sub_bucket": "subcontractors"
+    },
+    "5200 Hosting": {
+      "bucket": "cost_of_delivery",
+      "sub_bucket": "hosting"
+    },
+    "6000 S&M Payroll": {
+      "bucket": "operating_expense",
+      "sub_bucket": "sales_marketing_payroll"
+    },
+    "6100 G&A Payroll": {
+      "bucket": "operating_expense",
+      "sub_bucket": "ga_payroll"
+    },
+    "6200 Rent": {
+      "bucket": "operating_expense",
+      "sub_bucket": "rent"
+    },
+    "6300 Software": {
+      "bucket": "operating_expense",
+      "sub_bucket": "software"
+    },
+    "6400 Marketing": {
+      "bucket": "operating_expense",
+      "sub_bucket": "marketing"
+    },
+    "6500 Travel": {
+      "bucket": "operating_expense",
+      "sub_bucket": "travel"
+    },
+    "7000 Depreciation & Amortization": {
+      "bucket": "excluded_from_ebitda",
+      "sub_bucket": "depreciation_amortization"
+    },
+    "7100 Interest Expense": {
+      "bucket": "excluded_from_ebitda",
+      "sub_bucket": "interest"
+    },
+    "Admin Salaries": {
+      "bucket": "operating_expense",
+      "sub_bucket": "ga_payroll"
+    },
+    "COGS Salaries": {
+      "bucket": "cost_of_delivery",
+      "sub_bucket": "delivery_payroll"
+    },
+    "Cloud Hosting COGS": {
+      "bucket": "cost_of_delivery",
+      "sub_bucket": "hosting"
+    },
+    "Contract Labor - COGS": {
+      "bucket": "cost_of_delivery",
+      "sub_bucket": "subcontractors"
+    },
+    "Depreciation": {
+      "bucket": "excluded_from_ebitda",
+      "sub_bucket": "depreciation_amortization"
+    },
+    "G&A - Wages": {
+      "bucket": "operating_expense",
+      "sub_bucket": "ga_payroll"
+    },
+    "Interest - Term Loan": {
+      "bucket": "excluded_from_ebitda",
+      "sub_bucket": "interest"
+    },
+    "Mktg Programs": {
+      "bucket": "operating_expense",
+      "sub_bucket": "marketing"
+    },
+    "Occupancy": {
+      "bucket": "operating_expense",
+      "sub_bucket": "rent"
+    },
+    "Payroll - Delivery": {
+      "bucket": "cost_of_delivery",
+      "sub_bucket": "delivery_payroll"
+    },
+    "Professional Services Rev": {
+      "bucket": "revenue",
+      "sub_bucket": "services_revenue"
+    },
+    "REV-SVC": {
+      "bucket": "revenue",
+      "sub_bucket": "services_revenue"
+    },
+    "Rent Expense": {
+      "bucket": "operating_expense",
+      "sub_bucket": "rent"
+    },
+    "Revenue - Services": {
+      "bucket": "revenue",
+      "sub_bucket": "services_revenue"
+    },
+    "SaaS Subscriptions": {
+      "bucket": "operating_expense",
+      "sub_bucket": "software"
+    },
+    "Sales Salaries": {
+      "bucket": "operating_expense",
+      "sub_bucket": "sales_marketing_payroll"
+    },
+    "Service Revenue": {
+      "bucket": "revenue",
+      "sub_bucket": "services_revenue"
+    },
+    "Software & Tools": {
+      "bucket": "operating_expense",
+      "sub_bucket": "software"
+    },
+    "Subcontractor Costs": {
+      "bucket": "cost_of_delivery",
+      "sub_bucket": "subcontractors"
+    },
+    "T&E": {
+      "bucket": "operating_expense",
+      "sub_bucket": "travel"
+    }
+  },
+  "run_id": "run-20261215-180430"
+}

@@ -1,0 +1,146 @@
+{
+  "run_id": "run-20261215-180430",
+  "stage": "DONE",
+  "status": "done",
+  "inputs": {
+    "data/gl_export.csv": "19dc7a0f3653c71e24006369f71a778738d118cb7729ef131c08cfb360b026ee",
+    "data/billing_invoices.csv": "b740401a64964c746dd9f6e5531acdeda236c3104b3a2d49f558ee7f0fb3d434",
+    "data/crm_opportunities.csv": "45d21c65160d6db9e01dd6408c4d3ce066df03d98f275156dbd533f492fc8ca5"
+  },
+  "attempts": {
+    "PROFILE": 0,
+    "MAP": 0,
+    "VERIFY_MAP": 0,
+    "APPROVE_MAPPING": 0,
+    "CALC": 0,
+    "VERIFY_RESULTS": 0,
+    "APPROVE_RELEASE": 0
+  },
+  "rejects": 0,
+  "feedback": null,
+  "history": [
+    {
+      "at": "2026-12-16T00:04:30+00:00",
+      "stage": "PROFILE",
+      "event": "run started"
+    },
+    {
+      "at": "2026-12-16T00:04:43+00:00",
+      "stage": "PROFILE",
+      "event": "step ok",
+      "verdict": "ok"
+    },
+    {
+      "at": "2026-12-16T00:04:58+00:00",
+      "stage": "MAP",
+      "event": "step ok",
+      "verdict": "ok"
+    },
+    {
+      "at": "2026-12-16T00:05:07+00:00",
+      "stage": "VERIFY_MAP",
+      "event": "step ok",
+      "verdict": "pass"
+    },
+    {
+      "at": "2026-12-16T00:05:07+00:00",
+      "stage": "APPROVE_MAPPING",
+      "event": "approval pending",
+      "problems": [
+        "not approved yet: open the approval UI and press Approve",
+        "B2 (Invoices marked paid with no paid date): choose an option"
+      ]
+    },
+    {
+      "at": "2026-12-16T00:05:07+00:00",
+      "stage": "APPROVE_MAPPING",
+      "event": "step ok",
+      "verdict": "pending"
+    },
+    {
+      "at": "2026-12-16T00:05:07+00:00",
+      "stage": "APPROVE_MAPPING",
+      "event": "waiting for human",
+      "gate": "APPROVE_MAPPING"
+    },
+    {
+      "at": "2026-12-16T15:32:40+00:00",
+      "stage": "APPROVE_MAPPING",
+      "event": "resumed by human"
+    },
+    {
+      "at": "2026-12-16T15:32:40+00:00",
+      "stage": "APPROVE_MAPPING",
+      "event": "approval accepted",
+      "approved_by": "kludeman",
+      "approved_at": "2026-12-16T15:32:07+00:00",
+      "sha256": "d8404c8c65182c9cecb29222d7f7b619ba35c848d4f0ee70da5f5628523a73fd",
+      "mapping_accepted_unchanged": 32,
+      "mapping_edited": 0,
+      "mapping_filled_by_you": 0,
+      "decisions_accepted_unchanged": 8,
+      "decisions_edited": 0,
+      "decisions_filled_by_you": 1
+    },
+    {
+      "at": "2026-12-16T15:32:40+00:00",
+      "stage": "APPROVE_MAPPING",
+      "event": "step ok",
+      "verdict": "approved"
+    },
+    {
+      "at": "2026-12-16T15:39:39+00:00",
+      "stage": "CALC",
+      "event": "step ok",
+      "verdict": "ok"
+    },
+    {
+      "at": "2026-12-16T15:47:16+00:00",
+      "stage": "VERIFY_RESULTS",
+      "event": "step ok",
+      "verdict": "pass"
+    },
+    {
+      "at": "2026-12-16T15:55:31+00:00",
+      "stage": "APPROVE_RELEASE",
+      "event": "release pending",
+      "problems": [
+        "not released yet"
+      ]
+    },
+    {
+      "at": "2026-12-16T15:55:31+00:00",
+      "stage": "APPROVE_RELEASE",
+      "event": "step ok",
+      "verdict": "pending"
+    },
+    {
+      "at": "2026-12-16T15:55:31+00:00",
+      "stage": "APPROVE_RELEASE",
+      "event": "waiting for human",
+      "gate": "APPROVE_RELEASE"
+    },
+    {
+      "at": "2026-12-16T16:01:26+00:00",
+      "stage": "APPROVE_RELEASE",
+      "event": "resumed by human"
+    },
+    {
+      "at": "2026-12-16T16:01:26+00:00",
+      "stage": "APPROVE_RELEASE",
+      "event": "released",
+      "released_by": "kludeman",
+      "released_at": "2026-12-16T16:01:06+00:00",
+      "bundle_sha256": "95f3423e1a59cbd72bc3fe2852ec0e3ef6f22cb57f0217b8a79b17d991022377",
+      "published_to": "output/baseline",
+      "files": 11
+    },
+    {
+      "at": "2026-12-16T16:01:26+00:00",
+      "stage": "APPROVE_RELEASE",
+      "event": "step ok",
+      "verdict": "approved"
+    }
+  ],
+  "data_dir": "data"
+}

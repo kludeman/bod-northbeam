@@ -1,0 +1,204 @@
+{
+  "mapping": {
+    "4000 Services Revenue": {
+      "bucket": "revenue",
+      "sub_bucket": "services_revenue"
+    },
+    "5000 Delivery Payroll": {
+      "bucket": "cost_of_delivery",
+      "sub_bucket": "delivery_payroll"
+    },
+    "5100 Subcontractors": {
+      "bucket": "cost_of_delivery",
+      "sub_bucket": "subcontractors"
+    },
+    "5200 Hosting": {
+      "bucket": "cost_of_delivery",
+      "sub_bucket": "hosting"
+    },
+    "6000 S&M Payroll": {
+      "bucket": "operating_expense",
+      "sub_bucket": "sales_marketing_payroll"
+    },
+    "6100 G&A Payroll": {
+      "bucket": "operating_expense",
+      "sub_bucket": "ga_payroll"
+    },
+    "6200 Rent": {
+      "bucket": "operating_expense",
+      "sub_bucket": "rent"
+    },
+    "6300 Software": {
+      "bucket": "operating_expense",
+      "sub_bucket": "software"
+    },
+    "6400 Marketing": {
+      "bucket": "operating_expense",
+      "sub_bucket": "marketing"
+    },
+    "6500 Travel": {
+      "bucket": "operating_expense",
+      "sub_bucket": "travel"
+    },
+    "7000 Depreciation & Amortization": {
+      "bucket": "excluded_from_ebitda",
+      "sub_bucket": "depreciation_amortization"
+    },
+    "7100 Interest Expense": {
+      "bucket": "excluded_from_ebitda",
+      "sub_bucket": "interest"
+    },
+    "Admin Salaries": {
+      "bucket": "operating_expense",
+      "sub_bucket": "ga_payroll"
+    },
+    "COGS Salaries": {
+      "bucket": "cost_of_delivery",
+      "sub_bucket": "delivery_payroll"
+    },
+    "Cloud Hosting COGS": {
+      "bucket": "cost_of_delivery",
+      "sub_bucket": "hosting"
+    },
+    "Contract Labor - COGS": {
+      "bucket": "cost_of_delivery",
+      "sub_bucket": "subcontractors"
+    },
+    "Depreciation": {
+      "bucket": "excluded_from_ebitda",
+      "sub_bucket": "depreciation_amortization"
+    },
+    "G&A - Wages": {
+      "bucket": "operating_expense",
+      "sub_bucket": "ga_payroll"
+    },
+    "Interest - Term Loan": {
+      "bucket": "excluded_from_ebitda",
+      "sub_bucket": "interest"
+    },
+    "Mktg Programs": {
+      "bucket": "operating_expense",
+      "sub_bucket": "marketing"
+    },
+    "Occupancy": {
+      "bucket": "operating_expense",
+      "sub_bucket": "rent"
+    },
+    "Payroll - Delivery": {
+      "bucket": "cost_of_delivery",
+      "sub_bucket": "delivery_payroll"
+    },
+    "Professional Services Rev": {
+      "bucket": "revenue",
+      "sub_bucket": "services_revenue"
+    },
+    "REV-SVC": {
+      "bucket": "revenue",
+      "sub_bucket": "services_revenue"
+    },
+    "Rent Expense": {
+      "bucket": "operating_expense",
+      "sub_bucket": "rent"
+    },
+    "Revenue - Services": {
+      "bucket": "revenue",
+      "sub_bucket": "services_revenue"
+    },
+    "SaaS Subscriptions": {
+      "bucket": "operating_expense",
+      "sub_bucket": "software"
+    },
+    "Sales Salaries": {
+      "bucket": "operating_expense",
+      "sub_bucket": "sales_marketing_payroll"
+    },
+    "Service Revenue": {
+      "bucket": "revenue",
+      "sub_bucket": "services_revenue"
+    },
+    "Software & Tools": {
+      "bucket": "operating_expense",
+      "sub_bucket": "software"
+    },
+    "Subcontractor Costs": {
+      "bucket": "cost_of_delivery",
+      "sub_bucket": "subcontractors"
+    },
+    "T&E": {
+      "bucket": "operating_expense",
+      "sub_bucket": "travel"
+    }
+  },
+  "decisions": {
+    "B1": {
+      "choice": "reconciling_item",
+      "lines": {}
+    },
+    "B2": {
+      "choice": "enter_dates",
+      "lines": {
+        "INV-10686": "2026-08-20",
+        "INV-10698": "2026-08-19"
+      }
+    },
+    "B3": {
+      "choice": "",
+      "lines": {
+        "JE-70466": "keep",
+        "JE-70615": "drop"
+      }
+    },
+    "B4": {
+      "choice": "",
+      "lines": {
+        "JE-70480": "keep",
+        "JE-70616": "drop"
+      }
+    },
+    "B5": {
+      "choice": "",
+      "lines": {
+        "JE-70551": "keep",
+        "JE-70614": "drop"
+      }
+    },
+    "B6": {
+      "choice": "",
+      "lines": {
+        "JE-70578": "keep",
+        "JE-70613": "drop"
+      }
+    },
+    "B7": {
+      "choice": "",
+      "lines": {
+        "JE-70600": "keep",
+        "JE-70612": "drop"
+      }
+    },
+    "B8": {
+      "choice": "merge_into:Pinecrest Health Partners",
+      "lines": {}
+    },
+    "B9": {
+      "choice": "",
+      "lines": {
+        "Halverson Logistics Group, Inc.": "map",
+        "Maple and Finch LLC": "map",
+        "Oakmont Dental": "map",
+        "Ridgeway Bank N.A.": "map"
+      }
+    }
+  },
+  "notes": {
+    "B1": "",
+    "B2": "",
+    "B3": "",
+    "B4": "",
+    "B5": "",
+    "B6": "",
+    "B7": "",
+    "B8": "",
+    "B9": ""
+  }
+}

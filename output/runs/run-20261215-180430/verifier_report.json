@@ -1,0 +1,295 @@
+{
+  "issues": [
+    {
+      "check": "identical_totals",
+      "severity": "info",
+      "label": null,
+      "detail": "7000 Depreciation & Amortization, Depreciation have identical line counts and totals but no month in common: the same account under two labels in different months, not a double posting",
+      "rows": [],
+      "labels": [
+        "7000 Depreciation & Amortization",
+        "Depreciation"
+      ]
+    },
+    {
+      "check": "month_coverage",
+      "severity": "info",
+      "label": null,
+      "detail": "subcontractors has 2 lines in 2026-11 against a usual 1: explained by a duplicate-posting finding",
+      "rows": [
+        "JE-70600",
+        "JE-70612"
+      ]
+    },
+    {
+      "check": "month_coverage",
+      "severity": "info",
+      "label": null,
+      "detail": "rent has 2 lines in 2026-01 against a usual 1: explained by a duplicate-posting finding",
+      "rows": [
+        "JE-70466",
+        "JE-70615"
+      ]
+    },
+    {
+      "check": "month_coverage",
+      "severity": "info",
+      "label": null,
+      "detail": "rent has 2 lines in 2026-02 against a usual 1: explained by a duplicate-posting finding",
+      "rows": [
+        "JE-70480",
+        "JE-70616"
+      ]
+    },
+    {
+      "check": "month_coverage",
+      "severity": "info",
+      "label": null,
+      "detail": "rent has 2 lines in 2026-09 against a usual 1: explained by a duplicate-posting finding",
+      "rows": [
+        "JE-70578",
+        "JE-70613"
+      ]
+    },
+    {
+      "check": "month_coverage",
+      "severity": "info",
+      "label": null,
+      "detail": "software has 2 lines in 2026-07 against a usual 1: explained by a duplicate-posting finding",
+      "rows": [
+        "JE-70551",
+        "JE-70614"
+      ]
+    }
+  ],
+  "label_reviews": [
+    {
+      "label": "4000 Services Revenue",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "5000 Delivery Payroll",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "5100 Subcontractors",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "5200 Hosting",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "6000 S&M Payroll",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "6100 G&A Payroll",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "6200 Rent",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "6300 Software",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "6400 Marketing",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "6500 Travel",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "7000 Depreciation & Amortization",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "7100 Interest Expense",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "Admin Salaries",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "COGS Salaries",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "Cloud Hosting COGS",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "Contract Labor - COGS",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "Depreciation",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "G&A - Wages",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "Interest - Term Loan",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "Mktg Programs",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "Occupancy",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "Payroll - Delivery",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "Professional Services Rev",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "REV-SVC",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "Rent Expense",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "Revenue - Services",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "SaaS Subscriptions",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "Sales Salaries",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "Service Revenue",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "Software & Tools",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "Subcontractor Costs",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    },
+    {
+      "label": "T&E",
+      "agree": true,
+      "concern": "",
+      "alt_bucket": "",
+      "alt_sub_bucket": ""
+    }
+  ],
+  "notes": {},
+  "unresolved": {},
+  "verdict": "pass",
+  "rationale": "I checked every label's wording against its descriptions and debit/credit side. Delivery payroll, subcontractors and hosting sit in cost of delivery, sales, G&A and other opex are kept apart, and depreciation and interest are excluded from EBITDA. No data text tried to instruct the review. Nothing needs a person's attention beyond routine sign-off."
+}

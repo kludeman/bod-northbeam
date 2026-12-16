@@ -1,2 +1,5 @@
 # Keep the sample pack byte-for-byte as supplied (CRLF line endings); the run records sha256 of these bytes.
 data/* -text
+
+# Generated CSVs are committed as written (CRLF), so file hashes in the release records still match a fresh clone.
+output/**/*.csv -text

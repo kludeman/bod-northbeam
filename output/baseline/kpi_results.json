@@ -1,0 +1,1972 @@
+{
+  "meta": {
+    "run_id": "run-20261215-180430",
+    "approved_by": "kludeman",
+    "approved_at": "2026-12-16T15:32:07+00:00",
+    "approval_sha256": "d8404c8c65182c9cecb29222d7f7b619ba35c848d4f0ee70da5f5628523a73fd",
+    "inputs": {
+      "data/gl_export.csv": "19dc7a0f3653c71e24006369f71a778738d118cb7729ef131c08cfb360b026ee",
+      "data/billing_invoices.csv": "b740401a64964c746dd9f6e5531acdeda236c3104b3a2d49f558ee7f0fb3d434",
+      "data/crm_opportunities.csv": "45d21c65160d6db9e01dd6408c4d3ce066df03d98f275156dbd533f492fc8ca5"
+    },
+    "pull_date": "2026-12-05"
+  },
+  "records": [
+    {
+      "kpi_id": "revenue|2025-12|",
+      "kpi": "revenue",
+      "period": "2025-12",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2252150.00",
+      "numerator": "2252150.00",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "invoice_based_not_recognition_based"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "revenue|2026-01|",
+      "kpi": "revenue",
+      "period": "2026-01",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2369100.00",
+      "numerator": "2369100.00",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "invoice_based_not_recognition_based"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "revenue|2026-02|",
+      "kpi": "revenue",
+      "period": "2026-02",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2340600.00",
+      "numerator": "2340600.00",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "invoice_based_not_recognition_based"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "revenue|2026-03|",
+      "kpi": "revenue",
+      "period": "2026-03",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2396550.00",
+      "numerator": "2396550.00",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "invoice_based_not_recognition_based"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "revenue|2026-04|",
+      "kpi": "revenue",
+      "period": "2026-04",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2566200.00",
+      "numerator": "2566200.00",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "invoice_based_not_recognition_based"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "revenue|2026-05|",
+      "kpi": "revenue",
+      "period": "2026-05",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2529700.00",
+      "numerator": "2529700.00",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "invoice_based_not_recognition_based"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "revenue|2026-06|",
+      "kpi": "revenue",
+      "period": "2026-06",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2618750.00",
+      "numerator": "2618750.00",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "invoice_based_not_recognition_based"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "revenue|2026-07|",
+      "kpi": "revenue",
+      "period": "2026-07",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2620600.00",
+      "numerator": "2620600.00",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "invoice_based_not_recognition_based"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "revenue|2026-08|",
+      "kpi": "revenue",
+      "period": "2026-08",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2562250.00",
+      "numerator": "2562250.00",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "invoice_based_not_recognition_based"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "revenue|2026-09|",
+      "kpi": "revenue",
+      "period": "2026-09",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2646850.00",
+      "numerator": "2646850.00",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "invoice_based_not_recognition_based"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "revenue|2026-10|",
+      "kpi": "revenue",
+      "period": "2026-10",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2662550.00",
+      "numerator": "2662550.00",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "invoice_based_not_recognition_based"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "revenue|2026-11|",
+      "kpi": "revenue",
+      "period": "2026-11",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2698150.00",
+      "numerator": "2698150.00",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "invoice_based_not_recognition_based"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "revenue|TTM|",
+      "kpi": "revenue",
+      "period": "TTM",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "30263450.00",
+      "numerator": "30263450.00",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "invoice_based_not_recognition_based"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "gl_billing_reconciliation|2025-12|",
+      "kpi": "gl_billing_reconciliation",
+      "period": "2025-12",
+      "variant": "",
+      "headline": true,
+      "formula": "num-den",
+      "unit": "usd",
+      "value": "0.00",
+      "numerator": "2252150",
+      "denominator": "2252150.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "ties"
+      ],
+      "extra": {
+        "status": "ties",
+        "gl_revenue": "2252150",
+        "billing_revenue": "2252150.00",
+        "difference": "0.00",
+        "tolerance": "1.00",
+        "items": [],
+        "applied_gl_side_adjustments": []
+      }
+    },
+    {
+      "kpi_id": "gl_billing_reconciliation|2026-01|",
+      "kpi": "gl_billing_reconciliation",
+      "period": "2026-01",
+      "variant": "",
+      "headline": true,
+      "formula": "num-den",
+      "unit": "usd",
+      "value": "0.00",
+      "numerator": "2369100",
+      "denominator": "2369100.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "ties"
+      ],
+      "extra": {
+        "status": "ties",
+        "gl_revenue": "2369100",
+        "billing_revenue": "2369100.00",
+        "difference": "0.00",
+        "tolerance": "1.00",
+        "items": [],
+        "applied_gl_side_adjustments": []
+      }
+    },
+    {
+      "kpi_id": "gl_billing_reconciliation|2026-02|",
+      "kpi": "gl_billing_reconciliation",
+      "period": "2026-02",
+      "variant": "",
+      "headline": true,
+      "formula": "num-den",
+      "unit": "usd",
+      "value": "0.00",
+      "numerator": "2340600",
+      "denominator": "2340600.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "ties"
+      ],
+      "extra": {
+        "status": "ties",
+        "gl_revenue": "2340600",
+        "billing_revenue": "2340600.00",
+        "difference": "0.00",
+        "tolerance": "1.00",
+        "items": [],
+        "applied_gl_side_adjustments": []
+      }
+    },
+    {
+      "kpi_id": "gl_billing_reconciliation|2026-03|",
+      "kpi": "gl_billing_reconciliation",
+      "period": "2026-03",
+      "variant": "",
+      "headline": true,
+      "formula": "num-den",
+      "unit": "usd",
+      "value": "0.00",
+      "numerator": "2396550",
+      "denominator": "2396550.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "ties"
+      ],
+      "extra": {
+        "status": "ties",
+        "gl_revenue": "2396550",
+        "billing_revenue": "2396550.00",
+        "difference": "0.00",
+        "tolerance": "1.00",
+        "items": [],
+        "applied_gl_side_adjustments": []
+      }
+    },
+    {
+      "kpi_id": "gl_billing_reconciliation|2026-04|",
+      "kpi": "gl_billing_reconciliation",
+      "period": "2026-04",
+      "variant": "",
+      "headline": true,
+      "formula": "num-den",
+      "unit": "usd",
+      "value": "0.00",
+      "numerator": "2566200",
+      "denominator": "2566200.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "ties"
+      ],
+      "extra": {
+        "status": "ties",
+        "gl_revenue": "2566200",
+        "billing_revenue": "2566200.00",
+        "difference": "0.00",
+        "tolerance": "1.00",
+        "items": [],
+        "applied_gl_side_adjustments": []
+      }
+    },
+    {
+      "kpi_id": "gl_billing_reconciliation|2026-05|",
+      "kpi": "gl_billing_reconciliation",
+      "period": "2026-05",
+      "variant": "",
+      "headline": true,
+      "formula": "num-den",
+      "unit": "usd",
+      "value": "0.00",
+      "numerator": "2529700",
+      "denominator": "2529700.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "ties"
+      ],
+      "extra": {
+        "status": "ties",
+        "gl_revenue": "2529700",
+        "billing_revenue": "2529700.00",
+        "difference": "0.00",
+        "tolerance": "1.00",
+        "items": [],
+        "applied_gl_side_adjustments": []
+      }
+    },
+    {
+      "kpi_id": "gl_billing_reconciliation|2026-06|",
+      "kpi": "gl_billing_reconciliation",
+      "period": "2026-06",
+      "variant": "",
+      "headline": true,
+      "formula": "num-den",
+      "unit": "usd",
+      "value": "0.00",
+      "numerator": "2618750",
+      "denominator": "2618750.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "ties"
+      ],
+      "extra": {
+        "status": "ties",
+        "gl_revenue": "2618750",
+        "billing_revenue": "2618750.00",
+        "difference": "0.00",
+        "tolerance": "1.00",
+        "items": [],
+        "applied_gl_side_adjustments": []
+      }
+    },
+    {
+      "kpi_id": "gl_billing_reconciliation|2026-07|",
+      "kpi": "gl_billing_reconciliation",
+      "period": "2026-07",
+      "variant": "",
+      "headline": true,
+      "formula": "num-den",
+      "unit": "usd",
+      "value": "0.00",
+      "numerator": "2620600",
+      "denominator": "2620600.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "ties"
+      ],
+      "extra": {
+        "status": "ties",
+        "gl_revenue": "2620600",
+        "billing_revenue": "2620600.00",
+        "difference": "0.00",
+        "tolerance": "1.00",
+        "items": [],
+        "applied_gl_side_adjustments": []
+      }
+    },
+    {
+      "kpi_id": "gl_billing_reconciliation|2026-08|",
+      "kpi": "gl_billing_reconciliation",
+      "period": "2026-08",
+      "variant": "",
+      "headline": true,
+      "formula": "num-den",
+      "unit": "usd",
+      "value": "186400.00",
+      "numerator": "2748650",
+      "denominator": "2562250.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "gap"
+      ],
+      "extra": {
+        "status": "gap",
+        "gl_revenue": "2748650",
+        "billing_revenue": "2562250.00",
+        "difference": "186400.00",
+        "tolerance": "1.00",
+        "items": [
+          {
+            "kind": "gl_line_without_invoice_reference",
+            "amount": "186400",
+            "rows": [
+              "JE-70443"
+            ],
+            "note": "JE-70443: Manual JE - accrue Halverson renewal (pending SOW)",
+            "accepted_by_approval": true
+          }
+        ],
+        "applied_gl_side_adjustments": []
+      }
+    },
+    {
+      "kpi_id": "gl_billing_reconciliation|2026-09|",
+      "kpi": "gl_billing_reconciliation",
+      "period": "2026-09",
+      "variant": "",
+      "headline": true,
+      "formula": "num-den",
+      "unit": "usd",
+      "value": "0.00",
+      "numerator": "2646850",
+      "denominator": "2646850.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "ties"
+      ],
+      "extra": {
+        "status": "ties",
+        "gl_revenue": "2646850",
+        "billing_revenue": "2646850.00",
+        "difference": "0.00",
+        "tolerance": "1.00",
+        "items": [],
+        "applied_gl_side_adjustments": []
+      }
+    },
+    {
+      "kpi_id": "gl_billing_reconciliation|2026-10|",
+      "kpi": "gl_billing_reconciliation",
+      "period": "2026-10",
+      "variant": "",
+      "headline": true,
+      "formula": "num-den",
+      "unit": "usd",
+      "value": "0.00",
+      "numerator": "2662550",
+      "denominator": "2662550.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "ties"
+      ],
+      "extra": {
+        "status": "ties",
+        "gl_revenue": "2662550",
+        "billing_revenue": "2662550.00",
+        "difference": "0.00",
+        "tolerance": "1.00",
+        "items": [],
+        "applied_gl_side_adjustments": []
+      }
+    },
+    {
+      "kpi_id": "gl_billing_reconciliation|2026-11|",
+      "kpi": "gl_billing_reconciliation",
+      "period": "2026-11",
+      "variant": "",
+      "headline": true,
+      "formula": "num-den",
+      "unit": "usd",
+      "value": "0.00",
+      "numerator": "2698150",
+      "denominator": "2698150.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "ties"
+      ],
+      "extra": {
+        "status": "ties",
+        "gl_revenue": "2698150",
+        "billing_revenue": "2698150.00",
+        "difference": "0.00",
+        "tolerance": "1.00",
+        "items": [],
+        "applied_gl_side_adjustments": []
+      }
+    },
+    {
+      "kpi_id": "gross_margin_pct|2025-12|",
+      "kpi": "gross_margin_pct",
+      "period": "2025-12",
+      "variant": "",
+      "headline": true,
+      "formula": "num/den",
+      "unit": "ratio",
+      "value": "0.3885524942832404591168439047",
+      "numerator": "875078.50",
+      "denominator": "2252150.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [],
+      "extra": {}
+    },
+    {
+      "kpi_id": "ebitda|2025-12|",
+      "kpi": "ebitda",
+      "period": "2025-12",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "359532.72",
+      "numerator": "359532.72",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "excludes_D&A_interest_taxes"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "gl_expense_bridge|2025-12|",
+      "kpi": "gl_expense_bridge",
+      "period": "2025-12",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "1959617.28",
+      "numerator": "1959617.28",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [
+        {
+          "name": "approved duplicate GL exclusions",
+          "amount": "0",
+          "row_ids": []
+        }
+      ],
+      "flags": [],
+      "extra": {
+        "components": {
+          "cost_of_delivery": "1377071.50",
+          "operating_expense": "515545.78",
+          "depreciation_amortization": "45200",
+          "interest": "21800",
+          "taxes": "0"
+        },
+        "identity_holds": true,
+        "ebitda_excludes": "67000"
+      }
+    },
+    {
+      "kpi_id": "gross_margin_pct|2026-01|",
+      "kpi": "gross_margin_pct",
+      "period": "2026-01",
+      "variant": "",
+      "headline": true,
+      "formula": "num/den",
+      "unit": "ratio",
+      "value": "0.3712898400236376683128614242",
+      "numerator": "879622.76",
+      "denominator": "2369100.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [],
+      "extra": {}
+    },
+    {
+      "kpi_id": "ebitda|2026-01|",
+      "kpi": "ebitda",
+      "period": "2026-01",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "349247.47",
+      "numerator": "349247.47",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "excludes_D&A_interest_taxes"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "gl_expense_bridge|2026-01|",
+      "kpi": "gl_expense_bridge",
+      "period": "2026-01",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2086852.53",
+      "numerator": "2086852.53",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [
+        {
+          "name": "approved duplicate GL exclusions",
+          "amount": "-86500",
+          "row_ids": [
+            "JE-70615"
+          ]
+        }
+      ],
+      "flags": [],
+      "extra": {
+        "components": {
+          "cost_of_delivery": "1489477.24",
+          "operating_expense": "530375.29",
+          "depreciation_amortization": "45200",
+          "interest": "21800",
+          "taxes": "0"
+        },
+        "identity_holds": true,
+        "ebitda_excludes": "67000"
+      }
+    },
+    {
+      "kpi_id": "gross_margin_pct|2026-02|",
+      "kpi": "gross_margin_pct",
+      "period": "2026-02",
+      "variant": "",
+      "headline": true,
+      "formula": "num/den",
+      "unit": "ratio",
+      "value": "0.3924423053917798854994445869",
+      "numerator": "918550.46",
+      "denominator": "2340600.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [],
+      "extra": {}
+    },
+    {
+      "kpi_id": "ebitda|2026-02|",
+      "kpi": "ebitda",
+      "period": "2026-02",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "391540.11",
+      "numerator": "391540.11",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "excludes_D&A_interest_taxes"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "gl_expense_bridge|2026-02|",
+      "kpi": "gl_expense_bridge",
+      "period": "2026-02",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2016059.89",
+      "numerator": "2016059.89",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [
+        {
+          "name": "approved duplicate GL exclusions",
+          "amount": "-86500",
+          "row_ids": [
+            "JE-70616"
+          ]
+        }
+      ],
+      "flags": [],
+      "extra": {
+        "components": {
+          "cost_of_delivery": "1422049.54",
+          "operating_expense": "527010.35",
+          "depreciation_amortization": "45200",
+          "interest": "21800",
+          "taxes": "0"
+        },
+        "identity_holds": true,
+        "ebitda_excludes": "67000"
+      }
+    },
+    {
+      "kpi_id": "gross_margin_pct|2026-03|",
+      "kpi": "gross_margin_pct",
+      "period": "2026-03",
+      "variant": "",
+      "headline": true,
+      "formula": "num/den",
+      "unit": "ratio",
+      "value": "0.4030284909557488890279777180",
+      "numerator": "965877.93",
+      "denominator": "2396550.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [],
+      "extra": {}
+    },
+    {
+      "kpi_id": "ebitda|2026-03|",
+      "kpi": "ebitda",
+      "period": "2026-03",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "461942.06",
+      "numerator": "461942.06",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "excludes_D&A_interest_taxes"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "gl_expense_bridge|2026-03|",
+      "kpi": "gl_expense_bridge",
+      "period": "2026-03",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2001607.94",
+      "numerator": "2001607.94",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [
+        {
+          "name": "approved duplicate GL exclusions",
+          "amount": "0",
+          "row_ids": []
+        }
+      ],
+      "flags": [],
+      "extra": {
+        "components": {
+          "cost_of_delivery": "1430672.07",
+          "operating_expense": "503935.87",
+          "depreciation_amortization": "45200",
+          "interest": "21800",
+          "taxes": "0"
+        },
+        "identity_holds": true,
+        "ebitda_excludes": "67000"
+      }
+    },
+    {
+      "kpi_id": "gross_margin_pct|2026-04|",
+      "kpi": "gross_margin_pct",
+      "period": "2026-04",
+      "variant": "",
+      "headline": true,
+      "formula": "num/den",
+      "unit": "ratio",
+      "value": "0.3792136817083625594263892136",
+      "numerator": "973138.15",
+      "denominator": "2566200.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [],
+      "extra": {}
+    },
+    {
+      "kpi_id": "ebitda|2026-04|",
+      "kpi": "ebitda",
+      "period": "2026-04",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "442304.51",
+      "numerator": "442304.51",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "excludes_D&A_interest_taxes"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "gl_expense_bridge|2026-04|",
+      "kpi": "gl_expense_bridge",
+      "period": "2026-04",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2190895.49",
+      "numerator": "2190895.49",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [
+        {
+          "name": "approved duplicate GL exclusions",
+          "amount": "0",
+          "row_ids": []
+        }
+      ],
+      "flags": [],
+      "extra": {
+        "components": {
+          "cost_of_delivery": "1593061.85",
+          "operating_expense": "530833.64",
+          "depreciation_amortization": "45200",
+          "interest": "21800",
+          "taxes": "0"
+        },
+        "identity_holds": true,
+        "ebitda_excludes": "67000"
+      }
+    },
+    {
+      "kpi_id": "gross_margin_pct|2026-05|",
+      "kpi": "gross_margin_pct",
+      "period": "2026-05",
+      "variant": "",
+      "headline": true,
+      "formula": "num/den",
+      "unit": "ratio",
+      "value": "0.4032225165039332727200853856",
+      "numerator": "1020032.00",
+      "denominator": "2529700.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [],
+      "extra": {}
+    },
+    {
+      "kpi_id": "ebitda|2026-05|",
+      "kpi": "ebitda",
+      "period": "2026-05",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "498304.99",
+      "numerator": "498304.99",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "excludes_D&A_interest_taxes"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "gl_expense_bridge|2026-05|",
+      "kpi": "gl_expense_bridge",
+      "period": "2026-05",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2098395.01",
+      "numerator": "2098395.01",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [
+        {
+          "name": "approved duplicate GL exclusions",
+          "amount": "0",
+          "row_ids": []
+        }
+      ],
+      "flags": [],
+      "extra": {
+        "components": {
+          "cost_of_delivery": "1509668.00",
+          "operating_expense": "521727.01",
+          "depreciation_amortization": "45200",
+          "interest": "21800",
+          "taxes": "0"
+        },
+        "identity_holds": true,
+        "ebitda_excludes": "67000"
+      }
+    },
+    {
+      "kpi_id": "gross_margin_pct|2026-06|",
+      "kpi": "gross_margin_pct",
+      "period": "2026-06",
+      "variant": "",
+      "headline": true,
+      "formula": "num/den",
+      "unit": "ratio",
+      "value": "0.3744917002386634844868735084",
+      "numerator": "980700.14",
+      "denominator": "2618750.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [],
+      "extra": {}
+    },
+    {
+      "kpi_id": "ebitda|2026-06|",
+      "kpi": "ebitda",
+      "period": "2026-06",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "454499.08",
+      "numerator": "454499.08",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "excludes_D&A_interest_taxes"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "gl_expense_bridge|2026-06|",
+      "kpi": "gl_expense_bridge",
+      "period": "2026-06",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2231250.92",
+      "numerator": "2231250.92",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [
+        {
+          "name": "approved duplicate GL exclusions",
+          "amount": "0",
+          "row_ids": []
+        }
+      ],
+      "flags": [],
+      "extra": {
+        "components": {
+          "cost_of_delivery": "1638049.86",
+          "operating_expense": "526201.06",
+          "depreciation_amortization": "45200",
+          "interest": "21800",
+          "taxes": "0"
+        },
+        "identity_holds": true,
+        "ebitda_excludes": "67000"
+      }
+    },
+    {
+      "kpi_id": "gross_margin_pct|2026-07|",
+      "kpi": "gross_margin_pct",
+      "period": "2026-07",
+      "variant": "",
+      "headline": true,
+      "formula": "num/den",
+      "unit": "ratio",
+      "value": "0.3819893001602686407692894757",
+      "numerator": "1001041.16",
+      "denominator": "2620600.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [],
+      "extra": {}
+    },
+    {
+      "kpi_id": "ebitda|2026-07|",
+      "kpi": "ebitda",
+      "period": "2026-07",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "499002.34",
+      "numerator": "499002.34",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "excludes_D&A_interest_taxes"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "gl_expense_bridge|2026-07|",
+      "kpi": "gl_expense_bridge",
+      "period": "2026-07",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2188597.66",
+      "numerator": "2188597.66",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [
+        {
+          "name": "approved duplicate GL exclusions",
+          "amount": "-39626.8",
+          "row_ids": [
+            "JE-70614"
+          ]
+        }
+      ],
+      "flags": [],
+      "extra": {
+        "components": {
+          "cost_of_delivery": "1619558.84",
+          "operating_expense": "502038.82",
+          "depreciation_amortization": "45200",
+          "interest": "21800",
+          "taxes": "0"
+        },
+        "identity_holds": true,
+        "ebitda_excludes": "67000"
+      }
+    },
+    {
+      "kpi_id": "gross_margin_pct|2026-08|",
+      "kpi": "gross_margin_pct",
+      "period": "2026-08",
+      "variant": "",
+      "headline": true,
+      "formula": "num/den",
+      "unit": "ratio",
+      "value": "0.3892801756268904283344716558",
+      "numerator": "997433.13",
+      "denominator": "2562250.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [],
+      "extra": {}
+    },
+    {
+      "kpi_id": "ebitda|2026-08|",
+      "kpi": "ebitda",
+      "period": "2026-08",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "476132.93",
+      "numerator": "476132.93",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "excludes_D&A_interest_taxes"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "gl_expense_bridge|2026-08|",
+      "kpi": "gl_expense_bridge",
+      "period": "2026-08",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2153117.07",
+      "numerator": "2153117.07",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [
+        {
+          "name": "approved duplicate GL exclusions",
+          "amount": "0",
+          "row_ids": []
+        }
+      ],
+      "flags": [],
+      "extra": {
+        "components": {
+          "cost_of_delivery": "1564816.87",
+          "operating_expense": "521300.20",
+          "depreciation_amortization": "45200",
+          "interest": "21800",
+          "taxes": "0"
+        },
+        "identity_holds": true,
+        "ebitda_excludes": "67000"
+      }
+    },
+    {
+      "kpi_id": "gross_margin_pct|2026-09|",
+      "kpi": "gross_margin_pct",
+      "period": "2026-09",
+      "variant": "",
+      "headline": true,
+      "formula": "num/den",
+      "unit": "ratio",
+      "value": "0.3686355970304324007782836202",
+      "numerator": "975723.13",
+      "denominator": "2646850.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [],
+      "extra": {}
+    },
+    {
+      "kpi_id": "ebitda|2026-09|",
+      "kpi": "ebitda",
+      "period": "2026-09",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "462284.74",
+      "numerator": "462284.74",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "excludes_D&A_interest_taxes"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "gl_expense_bridge|2026-09|",
+      "kpi": "gl_expense_bridge",
+      "period": "2026-09",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2251565.26",
+      "numerator": "2251565.26",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [
+        {
+          "name": "approved duplicate GL exclusions",
+          "amount": "-86500",
+          "row_ids": [
+            "JE-70613"
+          ]
+        }
+      ],
+      "flags": [],
+      "extra": {
+        "components": {
+          "cost_of_delivery": "1671126.87",
+          "operating_expense": "513438.39",
+          "depreciation_amortization": "45200",
+          "interest": "21800",
+          "taxes": "0"
+        },
+        "identity_holds": true,
+        "ebitda_excludes": "67000"
+      }
+    },
+    {
+      "kpi_id": "gross_margin_pct|2026-10|",
+      "kpi": "gross_margin_pct",
+      "period": "2026-10",
+      "variant": "",
+      "headline": true,
+      "formula": "num/den",
+      "unit": "ratio",
+      "value": "0.3818784511088993633922367655",
+      "numerator": "1016770.47",
+      "denominator": "2662550.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [],
+      "extra": {}
+    },
+    {
+      "kpi_id": "ebitda|2026-10|",
+      "kpi": "ebitda",
+      "period": "2026-10",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "509983.24",
+      "numerator": "509983.24",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "excludes_D&A_interest_taxes"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "gl_expense_bridge|2026-10|",
+      "kpi": "gl_expense_bridge",
+      "period": "2026-10",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2219566.76",
+      "numerator": "2219566.76",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [
+        {
+          "name": "approved duplicate GL exclusions",
+          "amount": "0",
+          "row_ids": []
+        }
+      ],
+      "flags": [],
+      "extra": {
+        "components": {
+          "cost_of_delivery": "1645779.53",
+          "operating_expense": "506787.23",
+          "depreciation_amortization": "45200",
+          "interest": "21800",
+          "taxes": "0"
+        },
+        "identity_holds": true,
+        "ebitda_excludes": "67000"
+      }
+    },
+    {
+      "kpi_id": "gross_margin_pct|2026-11|",
+      "kpi": "gross_margin_pct",
+      "period": "2026-11",
+      "variant": "",
+      "headline": true,
+      "formula": "num/den",
+      "unit": "ratio",
+      "value": "0.3781652836202583251487130071",
+      "numerator": "1020346.66",
+      "denominator": "2698150.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [],
+      "extra": {}
+    },
+    {
+      "kpi_id": "ebitda|2026-11|",
+      "kpi": "ebitda",
+      "period": "2026-11",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "489083.98",
+      "numerator": "489083.98",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "excludes_D&A_interest_taxes"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "gl_expense_bridge|2026-11|",
+      "kpi": "gl_expense_bridge",
+      "period": "2026-11",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "2276066.02",
+      "numerator": "2276066.02",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [
+        {
+          "name": "approved duplicate GL exclusions",
+          "amount": "-236609.35",
+          "row_ids": [
+            "JE-70612"
+          ]
+        }
+      ],
+      "flags": [],
+      "extra": {
+        "components": {
+          "cost_of_delivery": "1677803.34",
+          "operating_expense": "531262.68",
+          "depreciation_amortization": "45200",
+          "interest": "21800",
+          "taxes": "0"
+        },
+        "identity_holds": true,
+        "ebitda_excludes": "67000"
+      }
+    },
+    {
+      "kpi_id": "gross_margin_pct|TTM|",
+      "kpi": "gross_margin_pct",
+      "period": "TTM",
+      "variant": "",
+      "headline": true,
+      "formula": "num/den",
+      "unit": "ratio",
+      "value": "0.3841040757084866398246069103",
+      "numerator": "11624314.49",
+      "denominator": "30263450.00",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [],
+      "extra": {}
+    },
+    {
+      "kpi_id": "ebitda|TTM|",
+      "kpi": "ebitda",
+      "period": "TTM",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "5393858.17",
+      "numerator": "5393858.17",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "excludes_D&A_interest_taxes"
+      ],
+      "extra": {}
+    },
+    {
+      "kpi_id": "gl_expense_bridge|TTM|",
+      "kpi": "gl_expense_bridge",
+      "period": "TTM",
+      "variant": "",
+      "headline": true,
+      "formula": "num",
+      "unit": "usd",
+      "value": "25673591.83",
+      "numerator": "25673591.83",
+      "denominator": null,
+      "multiplier": null,
+      "adjustments": [
+        {
+          "name": "approved duplicate GL exclusions",
+          "amount": "-535736.15",
+          "row_ids": [
+            "JE-70615",
+            "JE-70616",
+            "JE-70614",
+            "JE-70613",
+            "JE-70612"
+          ]
+        }
+      ],
+      "flags": [],
+      "extra": {
+        "components": {
+          "cost_of_delivery": "18639135.51",
+          "operating_expense": "6230456.32",
+          "depreciation_amortization": "542400",
+          "interest": "261600",
+          "taxes": "0"
+        },
+        "identity_holds": true,
+        "ebitda_excludes": "804000"
+      }
+    },
+    {
+      "kpi_id": "dso|2025-12|paid_dates_entered",
+      "kpi": "dso",
+      "period": "2025-12",
+      "variant": "paid_dates_entered",
+      "headline": true,
+      "formula": "num/den*mult",
+      "unit": "days",
+      "value": "31",
+      "numerator": "2252150.00",
+      "denominator": "2252150.00",
+      "multiplier": 31,
+      "adjustments": [],
+      "flags": [
+        "partial_history",
+        "includes_human_supplied_paid_dates"
+      ],
+      "extra": {
+        "month_end": "2025-12-31",
+        "days_in_month": 31
+      }
+    },
+    {
+      "kpi_id": "dso|2026-01|paid_dates_entered",
+      "kpi": "dso",
+      "period": "2026-01",
+      "variant": "paid_dates_entered",
+      "headline": true,
+      "formula": "num/den*mult",
+      "unit": "days",
+      "value": "48.82522898991178084504664219",
+      "numerator": "3731350.00",
+      "denominator": "2369100.00",
+      "multiplier": 31,
+      "adjustments": [],
+      "flags": [
+        "partial_history",
+        "includes_human_supplied_paid_dates"
+      ],
+      "extra": {
+        "month_end": "2026-01-31",
+        "days_in_month": 31
+      }
+    },
+    {
+      "kpi_id": "dso|2026-02|paid_dates_entered",
+      "kpi": "dso",
+      "period": "2026-02",
+      "variant": "paid_dates_entered",
+      "headline": true,
+      "formula": "num/den*mult",
+      "unit": "days",
+      "value": "53.17021276595744680851063831",
+      "numerator": "4444650.00",
+      "denominator": "2340600.00",
+      "multiplier": 28,
+      "adjustments": [],
+      "flags": [
+        "includes_human_supplied_paid_dates"
+      ],
+      "extra": {
+        "month_end": "2026-02-28",
+        "days_in_month": 28
+      }
+    },
+    {
+      "kpi_id": "dso|2026-03|paid_dates_entered",
+      "kpi": "dso",
+      "period": "2026-03",
+      "variant": "paid_dates_entered",
+      "headline": true,
+      "formula": "num/den*mult",
+      "unit": "days",
+      "value": "52.56825436565062277023220881",
+      "numerator": "4063950.00",
+      "denominator": "2396550.00",
+      "multiplier": 31,
+      "adjustments": [],
+      "flags": [
+        "includes_human_supplied_paid_dates"
+      ],
+      "extra": {
+        "month_end": "2026-03-31",
+        "days_in_month": 31
+      }
+    },
+    {
+      "kpi_id": "dso|2026-04|paid_dates_entered",
+      "kpi": "dso",
+      "period": "2026-04",
+      "variant": "paid_dates_entered",
+      "headline": true,
+      "formula": "num/den*mult",
+      "unit": "days",
+      "value": "52.72737900397474865559971943",
+      "numerator": "4510300.00",
+      "denominator": "2566200.00",
+      "multiplier": 30,
+      "adjustments": [],
+      "flags": [
+        "includes_human_supplied_paid_dates"
+      ],
+      "extra": {
+        "month_end": "2026-04-30",
+        "days_in_month": 30
+      }
+    },
+    {
+      "kpi_id": "dso|2026-05|paid_dates_entered",
+      "kpi": "dso",
+      "period": "2026-05",
+      "variant": "paid_dates_entered",
+      "headline": true,
+      "formula": "num/den*mult",
+      "unit": "days",
+      "value": "57.63068743329248527493378662",
+      "numerator": "4702850.00",
+      "denominator": "2529700.00",
+      "multiplier": 31,
+      "adjustments": [],
+      "flags": [
+        "includes_human_supplied_paid_dates"
+      ],
+      "extra": {
+        "month_end": "2026-05-31",
+        "days_in_month": 31
+      }
+    },
+    {
+      "kpi_id": "dso|2026-06|paid_dates_entered",
+      "kpi": "dso",
+      "period": "2026-06",
+      "variant": "paid_dates_entered",
+      "headline": true,
+      "formula": "num/den*mult",
+      "unit": "days",
+      "value": "49.51961813842482100238663484",
+      "numerator": "4322650.00",
+      "denominator": "2618750.00",
+      "multiplier": 30,
+      "adjustments": [],
+      "flags": [
+        "includes_human_supplied_paid_dates"
+      ],
+      "extra": {
+        "month_end": "2026-06-30",
+        "days_in_month": 30
+      }
+    },
+    {
+      "kpi_id": "dso|2026-07|paid_dates_entered",
+      "kpi": "dso",
+      "period": "2026-07",
+      "variant": "paid_dates_entered",
+      "headline": true,
+      "formula": "num/den*mult",
+      "unit": "days",
+      "value": "55.95283522857360909715332367",
+      "numerator": "4730000.00",
+      "denominator": "2620600.00",
+      "multiplier": 31,
+      "adjustments": [],
+      "flags": [
+        "includes_human_supplied_paid_dates"
+      ],
+      "extra": {
+        "month_end": "2026-07-31",
+        "days_in_month": 31
+      }
+    },
+    {
+      "kpi_id": "dso|2026-08|paid_dates_entered",
+      "kpi": "dso",
+      "period": "2026-08",
+      "variant": "paid_dates_entered",
+      "headline": true,
+      "formula": "num/den*mult",
+      "unit": "days",
+      "value": "51.20368816469899502390477118",
+      "numerator": "4232150.00",
+      "denominator": "2562250.00",
+      "multiplier": 31,
+      "adjustments": [],
+      "flags": [
+        "includes_human_supplied_paid_dates"
+      ],
+      "extra": {
+        "month_end": "2026-08-31",
+        "days_in_month": 31
+      }
+    },
+    {
+      "kpi_id": "dso|2026-09|paid_dates_entered",
+      "kpi": "dso",
+      "period": "2026-09",
+      "variant": "paid_dates_entered",
+      "headline": true,
+      "formula": "num/den*mult",
+      "unit": "days",
+      "value": "48.60343427092581748115684682",
+      "numerator": "4288200.00",
+      "denominator": "2646850.00",
+      "multiplier": 30,
+      "adjustments": [],
+      "flags": [
+        "includes_human_supplied_paid_dates"
+      ],
+      "extra": {
+        "month_end": "2026-09-30",
+        "days_in_month": 30
+      }
+    },
+    {
+      "kpi_id": "dso|2026-10|paid_dates_entered",
+      "kpi": "dso",
+      "period": "2026-10",
+      "variant": "paid_dates_entered",
+      "headline": true,
+      "formula": "num/den*mult",
+      "unit": "days",
+      "value": "55.16149931456686259412968771",
+      "numerator": "4737750.00",
+      "denominator": "2662550.00",
+      "multiplier": 31,
+      "adjustments": [],
+      "flags": [
+        "includes_human_supplied_paid_dates"
+      ],
+      "extra": {
+        "month_end": "2026-10-31",
+        "days_in_month": 31
+      }
+    },
+    {
+      "kpi_id": "dso|2026-11|paid_dates_entered",
+      "kpi": "dso",
+      "period": "2026-11",
+      "variant": "paid_dates_entered",
+      "headline": true,
+      "formula": "num/den*mult",
+      "unit": "days",
+      "value": "57.33873209421270129533198673",
+      "numerator": "5156950.00",
+      "denominator": "2698150.00",
+      "multiplier": 30,
+      "adjustments": [],
+      "flags": [
+        "includes_human_supplied_paid_dates"
+      ],
+      "extra": {
+        "month_end": "2026-11-30",
+        "days_in_month": 30
+      }
+    },
+    {
+      "kpi_id": "top10_concentration|TTM|",
+      "kpi": "top10_concentration",
+      "period": "TTM",
+      "variant": "",
+      "headline": true,
+      "formula": "num/den",
+      "unit": "ratio",
+      "value": "0.5220373090311910902425202678",
+      "numerator": "15798650.00",
+      "denominator": "30263450.00",
+      "multiplier": null,
+      "adjustments": [
+        {
+          "name": "customer alias merge: 'Pinecrest Health' counted as 'Pinecrest Health Partners'",
+          "amount": "0",
+          "row_ids": [
+            "INV-10403",
+            "INV-10402",
+            "INV-10440",
+            "INV-10441",
+            "INV-10477",
+            "INV-10512",
+            "INV-10549"
+          ]
+        }
+      ],
+      "flags": [],
+      "extra": {
+        "customers": [
+          {
+            "rank": 1,
+            "customer": "Halverson Logistics",
+            "revenue": "2665050.00",
+            "invoices": 19
+          },
+          {
+            "rank": 2,
+            "customer": "Pinecrest Health Partners",
+            "revenue": "2277950.00",
+            "invoices": 17
+          },
+          {
+            "rank": 3,
+            "customer": "Brightline Insurance",
+            "revenue": "1880300.00",
+            "invoices": 16
+          },
+          {
+            "rank": 4,
+            "customer": "Corvid Manufacturing",
+            "revenue": "1551300.00",
+            "invoices": 18
+          },
+          {
+            "rank": 5,
+            "customer": "Tallgrass Foods",
+            "revenue": "1481100.00",
+            "invoices": 17
+          },
+          {
+            "rank": 6,
+            "customer": "Meridian Freight",
+            "revenue": "1363300.00",
+            "invoices": 16
+          },
+          {
+            "rank": 7,
+            "customer": "Oakmont Dental Group",
+            "revenue": "1254950.00",
+            "invoices": 12
+          },
+          {
+            "rank": 8,
+            "customer": "Sable Energy",
+            "revenue": "1151250.00",
+            "invoices": 12
+          },
+          {
+            "rank": 9,
+            "customer": "Kestrel Software",
+            "revenue": "1096700.00",
+            "invoices": 12
+          },
+          {
+            "rank": 10,
+            "customer": "Ridgeway Bank",
+            "revenue": "1076750.00",
+            "invoices": 12
+          },
+          {
+            "rank": 11,
+            "customer": "Lumen Retail",
+            "revenue": "1046050.00",
+            "invoices": 12
+          },
+          {
+            "rank": 12,
+            "customer": "Northgate Property",
+            "revenue": "985250.00",
+            "invoices": 12
+          }
+        ]
+      }
+    },
+    {
+      "kpi_id": "pipeline_coverage|Q1-2027|",
+      "kpi": "pipeline_coverage",
+      "period": "Q1-2027",
+      "variant": "",
+      "headline": true,
+      "formula": "num/den",
+      "unit": "ratio",
+      "value": "2.984571428571428571428571429",
+      "numerator": "10446000.00",
+      "denominator": "3500000",
+      "multiplier": null,
+      "adjustments": [],
+      "flags": [
+        "includes_row_with_quarantined_text"
+      ],
+      "extra": {
+        "stages_included": [
+          "Prospecting",
+          "Discovery",
+          "Proposal",
+          "Negotiation"
+        ],
+        "close_window": [
+          "2027-01-01",
+          "2027-03-31"
+        ],
+        "breakdown": {
+          "excluded_closed_lost": {
+            "count": 16,
+            "amount": "3655000.00",
+            "ids": [
+              "OPP-3127",
+              "OPP-3104",
+              "OPP-3153",
+              "OPP-3160",
+              "OPP-3124",
+              "OPP-3162",
+              "OPP-3107",
+              "OPP-3136",
+              "OPP-3112",
+              "OPP-3165",
+              "OPP-3169",
+              "OPP-3172",
+              "OPP-3139",
+              "OPP-3147",
+              "OPP-3142",
+              "OPP-3144"
+            ]
+          },
+          "excluded_closed_won": {
+            "count": 36,
+            "amount": "28384000.00",
+            "ids": [
+              "OPP-3161",
+              "OPP-3131",
+              "OPP-3157",
+              "OPP-3171",
+              "OPP-3114",
+              "OPP-3167",
+              "OPP-3122",
+              "OPP-3164",
+              "OPP-3133",
+              "OPP-3149",
+              "OPP-3106",
+              "OPP-3135",
+              "OPP-3152",
+              "OPP-3116",
+              "OPP-3130",
+              "OPP-3155",
+              "OPP-3150",
+              "OPP-3101",
+              "OPP-3159",
+              "OPP-3109",
+              "OPP-3138",
+              "OPP-3143",
+              "OPP-3174",
+              "OPP-3146",
+              "OPP-3121",
+              "OPP-3141",
+              "OPP-3128",
+              "OPP-3111",
+              "OPP-3118",
+              "OPP-3151",
+              "OPP-3148",
+              "OPP-3168",
+              "OPP-3119",
+              "OPP-3103",
+              "OPP-3123",
+              "OPP-3126"
+            ]
+          },
+          "excluded_open_closing_outside_Q1_2027": {
+            "count": 14,
+            "amount": "8112000.00",
+            "ids": [
+              "OPP-3156",
+              "OPP-3183",
+              "OPP-3173",
+              "OPP-3170",
+              "OPP-3178",
+              "OPP-3137",
+              "OPP-3125",
+              "OPP-3181",
+              "OPP-3163",
+              "OPP-3110",
+              "OPP-3115",
+              "OPP-3177",
+              "OPP-3176",
+              "OPP-3108"
+            ]
+          },
+          "included": {
+            "count": 19,
+            "amount": "10446000.00",
+            "ids": [
+              "OPP-3129",
+              "OPP-3102",
+              "OPP-3158",
+              "OPP-3166",
+              "OPP-3134",
+              "OPP-3185",
+              "OPP-3105",
+              "OPP-3184",
+              "OPP-3175",
+              "OPP-3120",
+              "OPP-3154",
+              "OPP-3140",
+              "OPP-3145",
+              "OPP-3132",
+              "OPP-3180",
+              "OPP-3182",
+              "OPP-3113",
+              "OPP-3117",
+              "OPP-3179"
+            ]
+          }
+        },
+        "memo_quarantined_rows_counted": [
+          {
+            "row_id": "OPP-3185",
+            "amount": "2400000.00"
+          }
+        ],
+        "memo_coverage_without_them": "2.298857142857142857142857143"
+      }
+    }
+  ],
+  "flags": [],
+  "dso_partial_history": {
+    "rule": "month is flagged partial_history when (month end - first invoice date) in days < the 90th percentile payment lag, because invoices issued before the export could still be unpaid and are not in receivables",
+    "payment_lag_days": {
+      "count": 384,
+      "p50": 42,
+      "p90": 57,
+      "max": 83
+    },
+    "first_invoice_date": "2025-12-15",
+    "flagged_months": [
+      "2025-12",
+      "2026-01"
+    ],
+    "keith_expected": [
+      "2025-12",
+      "2026-01"
+    ],
+    "agrees_with_keith": true
+  }
+}

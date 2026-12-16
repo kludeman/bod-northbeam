@@ -1,0 +1,78 @@
+{
+  "run_id": "run-20261215-180430",
+  "inputs": {
+    "data/gl_export.csv": "19dc7a0f3653c71e24006369f71a778738d118cb7729ef131c08cfb360b026ee",
+    "data/billing_invoices.csv": "b740401a64964c746dd9f6e5531acdeda236c3104b3a2d49f558ee7f0fb3d434",
+    "data/crm_opportunities.csv": "45d21c65160d6db9e01dd6408c4d3ce066df03d98f275156dbd533f492fc8ca5"
+  },
+  "field_mapping": {
+    "revenue": "Invoice-based: billing.amount for non-void invoices, grouped by month of billing.invoice_date (not recognition-based)",
+    "gl_to_billing_reconciliation": "GL revenue by month vs billing revenue by month; gaps over $1.00 per month are reported with row IDs",
+    "gross_margin_pct": "(revenue - cost_of_delivery) / revenue; cost_of_delivery = GL buckets delivery_payroll, subcontractors, hosting",
+    "ebitda": "revenue - cost_of_delivery - operating_expense, with a bridge to total GL expense that shows excluded D&A, interest, taxes and approved duplicate exclusions",
+    "dso": "receivables at month end / that month's revenue * days in month; receivables = non-void invoices dated on or before month end and not paid by month end. If you enter paid dates for invoices marked paid with no paid_date, DSO is reported once; if you choose a workaround (excluded, or treated as unpaid) it is reported both ways and your choice is the headline. Early months have no opening receivables and are flagged partial_history",
+    "top10_concentration": "share of 12-month billing revenue from the 10 largest customers, after the approved alias merges; reported once",
+    "pipeline_coverage": "open stages Prospecting, Discovery, Proposal, Negotiation with close_date in Q1 2027, divided by 3,500,000; stages included and excluded are listed; reported once"
+  },
+  "for_information": [
+    {
+      "id": "F01",
+      "handling": "quarantined",
+      "source": "crm",
+      "summary": "Text aimed at AI agents in notes. Ignored by all calculations; never followed.",
+      "rows": [
+        "OPP-3185"
+      ],
+      "more_rows": 0
+    },
+    {
+      "id": "F02",
+      "handling": "auto_fixed",
+      "source": "gl",
+      "summary": "GL dates use several formats; code normalises them to ISO dates.",
+      "rows": [
+        "JE-70001",
+        "JE-70007",
+        "JE-70010",
+        "JE-70013",
+        "JE-70014",
+        "JE-70454"
+      ],
+      "more_rows": 268
+    },
+    {
+      "id": "F03",
+      "handling": "info",
+      "source": "gl",
+      "summary": "Slash dates are read as US month/day/year (D38). 6 of them would also be valid as day/month, so each was checked against neighbouring entry IDs and the monthly pattern of the same description: {'confirmed_M/D': 5, 'prior_only': 1}.",
+      "rows": [
+        "JE-70481",
+        "JE-70483",
+        "JE-70494",
+        "JE-70537",
+        "JE-70564",
+        "JE-70613"
+      ],
+      "more_rows": 0
+    },
+    {
+      "id": "F06",
+      "handling": "info",
+      "source": "gl",
+      "summary": "Debits and credits do not balance: the export is one-sided, so there is no trial-balance check. Reconciliation to billing is the control.",
+      "rows": [],
+      "more_rows": 0
+    },
+    {
+      "id": "F08",
+      "handling": "auto_fixed",
+      "source": "billing",
+      "summary": "Void invoices are excluded from revenue and receivables. 2 have a live invoice with the same customer, date and amount.",
+      "rows": [
+        "INV-10519",
+        "INV-10521"
+      ],
+      "more_rows": 0
+    }
+  ]
+}

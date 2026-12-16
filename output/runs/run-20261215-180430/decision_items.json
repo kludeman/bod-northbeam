@@ -1,0 +1,616 @@
+[
+  {
+    "finding": "F07",
+    "topic": "GL revenue line with no invoice (the August gap)",
+    "you_need_to": "Revenue is taken from billing (D1), so this line affects only the GL tie-out. Accept it as a known reconciling item, or exclude it from the GL side?",
+    "options": [
+      "reconciling_item",
+      "exclude_from_gl_side"
+    ],
+    "category": "revenue_line_without_invoice",
+    "lines": [],
+    "lines_when": null,
+    "recommended": "reconciling_item",
+    "recommendation_reason": "Leave it in the GL and show it as the explained difference. Its description says it is an accrual with the contract pending. Nothing is removed from revenue.",
+    "entries": [
+      {
+        "source": "gl",
+        "entry_id": "JE-70443",
+        "date": "2026/8/31",
+        "account": "Revenue - Services",
+        "description": "Manual JE - accrue Halverson renewal (pending SOW)",
+        "debit": "",
+        "credit": "186400"
+      }
+    ],
+    "readings": {},
+    "rows": [
+      "JE-70443"
+    ],
+    "evidence": [
+      "JE-70443: 2026/8/31 | Revenue - Services | Manual JE - accrue Halverson renewal (pending SOW) | 186400"
+    ],
+    "id": "B1",
+    "default": {
+      "choice": "reconciling_item",
+      "lines": {}
+    },
+    "has_recommendation": true
+  },
+  {
+    "finding": "F09",
+    "topic": "Invoices marked paid with no paid date",
+    "you_need_to": "Best: enter the paid date for each invoice (ask the company). If you cannot, choose a workaround: leave them out of receivables, or treat them as unpaid. With a workaround DSO is reported both ways and your choice is the headline (D31, D39).",
+    "options": [
+      "enter_dates",
+      "exclude_from_receivables",
+      "treat_as_unpaid"
+    ],
+    "category": "paid_without_paid_date",
+    "lines": [
+      {
+        "key": "INV-10686",
+        "label": "INV-10686: Orchard Valley Farms, amount 50800.00, invoiced 2026-07-15",
+        "options": null,
+        "input": "date",
+        "default": "",
+        "min": "2026-07-15",
+        "max": "2026-12-05"
+      },
+      {
+        "key": "INV-10698",
+        "label": "INV-10698: Beacon Hill Partners, amount 23450.00, invoiced 2026-07-15",
+        "options": null,
+        "input": "date",
+        "default": "",
+        "min": "2026-07-15",
+        "max": "2026-12-05"
+      }
+    ],
+    "lines_when": "enter_dates",
+    "recommended": null,
+    "recommendation_reason": null,
+    "entries": [
+      {
+        "source": "billing",
+        "invoice_id": "INV-10686",
+        "customer": "Orchard Valley Farms",
+        "invoice_date": "2026-07-15",
+        "amount": "50800.00",
+        "status": "paid",
+        "paid_date": ""
+      },
+      {
+        "source": "billing",
+        "invoice_id": "INV-10698",
+        "customer": "Beacon Hill Partners",
+        "invoice_date": "2026-07-15",
+        "amount": "23450.00",
+        "status": "paid",
+        "paid_date": ""
+      }
+    ],
+    "readings": {},
+    "rows": [
+      "INV-10686",
+      "INV-10698"
+    ],
+    "preferred": "enter_dates",
+    "evidence": [
+      "INV-10686: Orchard Valley Farms, invoice date 2026-07-15, amount 50800.00, status paid",
+      "INV-10698: Beacon Hill Partners, invoice date 2026-07-15, amount 23450.00, status paid"
+    ],
+    "id": "B2",
+    "default": {
+      "choice": "",
+      "lines": {
+        "INV-10686": "",
+        "INV-10698": ""
+      }
+    },
+    "has_recommendation": false
+  },
+  {
+    "finding": "F05",
+    "topic": "Possible duplicate GL posting: which entries are real?",
+    "you_need_to": "For each pair, tick the entries that are real. Keep both, one or neither. The data cannot prove which answer is right.",
+    "options": [],
+    "category": "duplicate_content",
+    "lines": [
+      {
+        "key": "JE-70466",
+        "label": "JE-70466: is this a real posting?",
+        "options": [
+          "keep",
+          "drop"
+        ],
+        "input": null,
+        "default": "keep",
+        "min": null,
+        "max": null
+      },
+      {
+        "key": "JE-70615",
+        "label": "JE-70615: is this a real posting?",
+        "options": [
+          "keep",
+          "drop"
+        ],
+        "input": null,
+        "default": "drop",
+        "min": null,
+        "max": null
+      }
+    ],
+    "lines_when": null,
+    "recommended": "keep_earlier_only",
+    "recommendation_reason": "Same date, amount and description. The later entry ID is treated as the duplicate. Ask management to confirm; the baseline is marked pending until then.",
+    "entries": [
+      {
+        "source": "gl",
+        "entry_id": "JE-70466",
+        "date": "2026-01-01",
+        "account": "Occupancy",
+        "description": "Office rent - NYC + Chicago",
+        "debit": "86500",
+        "credit": ""
+      },
+      {
+        "source": "gl",
+        "entry_id": "JE-70615",
+        "date": "2026-01-01",
+        "account": "Occupancy",
+        "description": "Office rent - NYC + Chicago",
+        "debit": "86500",
+        "credit": ""
+      }
+    ],
+    "readings": {},
+    "rows": [
+      "JE-70466",
+      "JE-70615"
+    ],
+    "evidence": [
+      "JE-70466: 2026-01-01 | Occupancy | Office rent - NYC + Chicago | 86500",
+      "JE-70615: 2026-01-01 | Occupancy | Office rent - NYC + Chicago | 86500"
+    ],
+    "id": "B3",
+    "default": {
+      "choice": "",
+      "lines": {
+        "JE-70466": "keep",
+        "JE-70615": "drop"
+      }
+    },
+    "has_recommendation": true
+  },
+  {
+    "finding": "F05",
+    "topic": "Possible duplicate GL posting: which entries are real?",
+    "you_need_to": "For each pair, tick the entries that are real. Keep both, one or neither. The data cannot prove which answer is right.",
+    "options": [],
+    "category": "duplicate_content",
+    "lines": [
+      {
+        "key": "JE-70480",
+        "label": "JE-70480: is this a real posting?",
+        "options": [
+          "keep",
+          "drop"
+        ],
+        "input": null,
+        "default": "keep",
+        "min": null,
+        "max": null
+      },
+      {
+        "key": "JE-70616",
+        "label": "JE-70616: is this a real posting?",
+        "options": [
+          "keep",
+          "drop"
+        ],
+        "input": null,
+        "default": "drop",
+        "min": null,
+        "max": null
+      }
+    ],
+    "lines_when": null,
+    "recommended": "keep_earlier_only",
+    "recommendation_reason": "Same date, amount and description. The later entry ID is treated as the duplicate. Ask management to confirm; the baseline is marked pending until then.",
+    "entries": [
+      {
+        "source": "gl",
+        "entry_id": "JE-70480",
+        "date": "2026/2/1",
+        "account": "6200 Rent",
+        "description": "Office rent - NYC + Chicago",
+        "debit": "86500",
+        "credit": ""
+      },
+      {
+        "source": "gl",
+        "entry_id": "JE-70616",
+        "date": "2026/2/1",
+        "account": "6200 Rent",
+        "description": "Office rent - NYC + Chicago",
+        "debit": "86500",
+        "credit": ""
+      }
+    ],
+    "readings": {},
+    "rows": [
+      "JE-70480",
+      "JE-70616"
+    ],
+    "evidence": [
+      "JE-70480: 2026/2/1 | 6200 Rent | Office rent - NYC + Chicago | 86500",
+      "JE-70616: 2026/2/1 | 6200 Rent | Office rent - NYC + Chicago | 86500"
+    ],
+    "id": "B4",
+    "default": {
+      "choice": "",
+      "lines": {
+        "JE-70480": "keep",
+        "JE-70616": "drop"
+      }
+    },
+    "has_recommendation": true
+  },
+  {
+    "finding": "F05",
+    "topic": "Possible duplicate GL posting: which entries are real?",
+    "you_need_to": "For each pair, tick the entries that are real. Keep both, one or neither. The data cannot prove which answer is right.",
+    "options": [],
+    "category": "duplicate_content",
+    "lines": [
+      {
+        "key": "JE-70551",
+        "label": "JE-70551: is this a real posting?",
+        "options": [
+          "keep",
+          "drop"
+        ],
+        "input": null,
+        "default": "keep",
+        "min": null,
+        "max": null
+      },
+      {
+        "key": "JE-70614",
+        "label": "JE-70614: is this a real posting?",
+        "options": [
+          "keep",
+          "drop"
+        ],
+        "input": null,
+        "default": "drop",
+        "min": null,
+        "max": null
+      }
+    ],
+    "lines_when": null,
+    "recommended": "keep_earlier_only",
+    "recommendation_reason": "Same date, amount and description. The later entry ID is treated as the duplicate. Ask management to confirm; the baseline is marked pending until then.",
+    "entries": [
+      {
+        "source": "gl",
+        "entry_id": "JE-70551",
+        "date": "2026-07-05",
+        "account": "Software & Tools",
+        "description": "Software subscriptions",
+        "debit": "39626.8",
+        "credit": ""
+      },
+      {
+        "source": "gl",
+        "entry_id": "JE-70614",
+        "date": "2026-07-05",
+        "account": "Software & Tools",
+        "description": "Software subscriptions",
+        "debit": "39626.8",
+        "credit": ""
+      }
+    ],
+    "readings": {},
+    "rows": [
+      "JE-70551",
+      "JE-70614"
+    ],
+    "evidence": [
+      "JE-70551: 2026-07-05 | Software & Tools | Software subscriptions | 39626.8",
+      "JE-70614: 2026-07-05 | Software & Tools | Software subscriptions | 39626.8"
+    ],
+    "id": "B5",
+    "default": {
+      "choice": "",
+      "lines": {
+        "JE-70551": "keep",
+        "JE-70614": "drop"
+      }
+    },
+    "has_recommendation": true
+  },
+  {
+    "finding": "F05",
+    "topic": "Possible duplicate GL posting: which entries are real?",
+    "you_need_to": "For each pair, tick the entries that are real. Keep both, one or neither. The data cannot prove which answer is right.",
+    "options": [],
+    "category": "duplicate_content",
+    "lines": [
+      {
+        "key": "JE-70578",
+        "label": "JE-70578: is this a real posting?",
+        "options": [
+          "keep",
+          "drop"
+        ],
+        "input": null,
+        "default": "keep",
+        "min": null,
+        "max": null
+      },
+      {
+        "key": "JE-70613",
+        "label": "JE-70613: is this a real posting?",
+        "options": [
+          "keep",
+          "drop"
+        ],
+        "input": null,
+        "default": "drop",
+        "min": null,
+        "max": null
+      }
+    ],
+    "lines_when": null,
+    "recommended": "keep_earlier_only",
+    "recommendation_reason": "Same date, amount and description. The later entry ID is treated as the duplicate. Ask management to confirm; the baseline is marked pending until then.",
+    "entries": [
+      {
+        "source": "gl",
+        "entry_id": "JE-70578",
+        "date": "2026-09-01",
+        "account": "Rent Expense",
+        "description": "Office rent - NYC + Chicago",
+        "debit": "86500",
+        "credit": ""
+      },
+      {
+        "source": "gl",
+        "entry_id": "JE-70613",
+        "date": "09/01/2026",
+        "account": "Rent Expense",
+        "description": "Office rent - NYC + Chicago",
+        "debit": "86500",
+        "credit": ""
+      }
+    ],
+    "readings": {},
+    "rows": [
+      "JE-70578",
+      "JE-70613"
+    ],
+    "evidence": [
+      "JE-70578: 2026-09-01 | Rent Expense | Office rent - NYC + Chicago | 86500",
+      "JE-70613: 09/01/2026 | Rent Expense | Office rent - NYC + Chicago | 86500"
+    ],
+    "id": "B6",
+    "default": {
+      "choice": "",
+      "lines": {
+        "JE-70578": "keep",
+        "JE-70613": "drop"
+      }
+    },
+    "has_recommendation": true
+  },
+  {
+    "finding": "F05",
+    "topic": "Possible duplicate GL posting: which entries are real?",
+    "you_need_to": "For each pair, tick the entries that are real. Keep both, one or neither. The data cannot prove which answer is right.",
+    "options": [],
+    "category": "duplicate_content",
+    "lines": [
+      {
+        "key": "JE-70600",
+        "label": "JE-70600: is this a real posting?",
+        "options": [
+          "keep",
+          "drop"
+        ],
+        "input": null,
+        "default": "keep",
+        "min": null,
+        "max": null
+      },
+      {
+        "key": "JE-70612",
+        "label": "JE-70612: is this a real posting?",
+        "options": [
+          "keep",
+          "drop"
+        ],
+        "input": null,
+        "default": "drop",
+        "min": null,
+        "max": null
+      }
+    ],
+    "lines_when": null,
+    "recommended": "keep_earlier_only",
+    "recommendation_reason": "Same date, amount and description. The later entry ID is treated as the duplicate. Ask management to confirm; the baseline is marked pending until then.",
+    "entries": [
+      {
+        "source": "gl",
+        "entry_id": "JE-70600",
+        "date": "11/30/2026",
+        "account": "Contract Labor - COGS",
+        "description": "Subcontractor invoices",
+        "debit": "236609.35",
+        "credit": ""
+      },
+      {
+        "source": "gl",
+        "entry_id": "JE-70612",
+        "date": "2026-11-30",
+        "account": "Contract Labor - COGS",
+        "description": "Subcontractor invoices",
+        "debit": "236609.35",
+        "credit": ""
+      }
+    ],
+    "readings": {},
+    "rows": [
+      "JE-70600",
+      "JE-70612"
+    ],
+    "evidence": [
+      "JE-70600: 11/30/2026 | Contract Labor - COGS | Subcontractor invoices | 236609.35",
+      "JE-70612: 2026-11-30 | Contract Labor - COGS | Subcontractor invoices | 236609.35"
+    ],
+    "id": "B7",
+    "default": {
+      "choice": "",
+      "lines": {
+        "JE-70600": "keep",
+        "JE-70612": "drop"
+      }
+    },
+    "has_recommendation": true
+  },
+  {
+    "finding": "F10",
+    "topic": "Customer name variants: which name is the customer?",
+    "you_need_to": "Are these the same customer? If yes, pick the name to keep: the others are merged into it for top-10 concentration.",
+    "options": [
+      "merge_into:Pinecrest Health",
+      "merge_into:Pinecrest Health Partners",
+      "keep_separate"
+    ],
+    "category": "customer_name_variants",
+    "lines": [],
+    "lines_when": null,
+    "recommended": "merge_into:Pinecrest Health Partners",
+    "recommendation_reason": "No month has invoices under both names, so it looks like one customer renamed. Names in CRM: ['Pinecrest Health Partners']; the most recently invoiced name is 'Pinecrest Health Partners'. Not proof (a new legal entity would look the same): ask management.",
+    "entries": [],
+    "readings": {},
+    "rows": [
+      "INV-10403",
+      "INV-10402",
+      "INV-10440",
+      "INV-10441",
+      "INV-10477",
+      "INV-10512",
+      "INV-10549",
+      "INV-10587",
+      "INV-10625",
+      "INV-10624",
+      "INV-10662",
+      "INV-10663",
+      "INV-10701",
+      "INV-10737",
+      "INV-10738",
+      "INV-10774",
+      "INV-10810"
+    ],
+    "evidence": [
+      "Pinecrest Health: 7 invoices, 2025-12-28 to 2026-04-29",
+      "Pinecrest Health Partners: 10 invoices, 2026-05-31 to 2026-11-30",
+      "Months with invoices under both names: none",
+      "Names used in CRM: ['Pinecrest Health Partners']"
+    ],
+    "names": [
+      "Pinecrest Health",
+      "Pinecrest Health Partners"
+    ],
+    "id": "B8",
+    "default": {
+      "choice": "merge_into:Pinecrest Health Partners",
+      "lines": {}
+    },
+    "has_recommendation": true
+  },
+  {
+    "finding": "F11",
+    "topic": "CRM account names that match a billing customer after normalising",
+    "you_need_to": "CRM names feed no KPI. For each name, map it to the billing customer or leave it unmapped.",
+    "options": [],
+    "category": "account_not_in_billing",
+    "lines": [
+      {
+        "key": "Halverson Logistics Group, Inc.",
+        "label": "'Halverson Logistics Group, Inc.' -> billing customer 'Halverson Logistics'",
+        "options": [
+          "map",
+          "leave"
+        ],
+        "input": null,
+        "default": "map",
+        "min": null,
+        "max": null
+      },
+      {
+        "key": "Maple and Finch LLC",
+        "label": "'Maple and Finch LLC' -> billing customer 'Maple & Finch'",
+        "options": [
+          "map",
+          "leave"
+        ],
+        "input": null,
+        "default": "map",
+        "min": null,
+        "max": null
+      },
+      {
+        "key": "Oakmont Dental",
+        "label": "'Oakmont Dental' -> billing customer 'Oakmont Dental Group'",
+        "options": [
+          "map",
+          "leave"
+        ],
+        "input": null,
+        "default": "map",
+        "min": null,
+        "max": null
+      },
+      {
+        "key": "Ridgeway Bank N.A.",
+        "label": "'Ridgeway Bank N.A.' -> billing customer 'Ridgeway Bank'",
+        "options": [
+          "map",
+          "leave"
+        ],
+        "input": null,
+        "default": "map",
+        "min": null,
+        "max": null
+      }
+    ],
+    "lines_when": null,
+    "recommended": "auto_map_normalised",
+    "recommendation_reason": "Names that match billing after removing case, punctuation and suffixes such as Inc or LLC.",
+    "entries": [],
+    "readings": {},
+    "rows": [],
+    "evidence": [],
+    "crm_mapping": {
+      "Halverson Logistics Group, Inc.": "Halverson Logistics",
+      "Maple and Finch LLC": "Maple & Finch",
+      "Oakmont Dental": "Oakmont Dental Group",
+      "Ridgeway Bank N.A.": "Ridgeway Bank"
+    },
+    "id": "B9",
+    "default": {
+      "choice": "",
+      "lines": {
+        "Halverson Logistics Group, Inc.": "map",
+        "Maple and Finch LLC": "map",
+        "Oakmont Dental": "map",
+        "Ridgeway Bank N.A.": "map"
+      }
+    },
+    "has_recommendation": true
+  }
+]
