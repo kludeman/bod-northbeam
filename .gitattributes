@@ -1,0 +1,2 @@
+# Keep the sample pack byte-for-byte as supplied (CRLF line endings); the run records sha256 of these bytes.
+data/* -text
