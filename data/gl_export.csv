@@ -1,0 +1,617 @@
+entry_id,date,account,description,debit,credit
+JE-70452,2025-12-01,6200 Rent,Office rent - NYC + Chicago,86500,
+JE-70453,2025-12-05,6300 Software,Software subscriptions,42131.68,
+JE-70455,2025-12-14,6500 Travel,Client travel,16082.31,
+JE-70001,12/15/2025,REV-SVC,Invoice INV-10401 Halverson Logistics,,186050
+JE-70002,2025-12-15,REV-SVC,Invoice INV-10412 Oakmont Dental Group,,102650
+JE-70003,2025-12-15,Professional Services Rev,Invoice INV-10414 Kestrel Software,,97650
+JE-70004,2025-12-15,Professional Services Rev,Invoice INV-10416 Lumen Retail,,72250
+JE-70005,2025-12-15,Revenue - Services,Invoice INV-10420 Granite Peak Construction,,59350
+JE-70006,2025-12-15,REV-SVC,Invoice INV-10422 Ironbridge Capital,,63350
+JE-70007,12/15/2025,Professional Services Rev,Invoice INV-10428 Quarry Lane Media,,43350
+JE-70008,2025-12-15,Service Revenue,Invoice INV-10429 Silverline Auto,,34900
+JE-70009,2025-12-15,4000 Services Revenue,Invoice INV-10430 Thistle Apparel,,33500
+JE-70010,15-Dec-2025,Professional Services Rev,Invoice INV-10436 Alder Creek Water,,22400
+JE-70444,2025-12-15,COGS Salaries,Delivery payroll run,575834.05,
+JE-70448,2025-12-15,Sales Salaries,Sales & marketing payroll,91984.3,
+JE-70450,2025-12-15,G&A - Wages,G&A payroll,72897.67,
+JE-70011,2025-12-20,REV-SVC,Invoice INV-10409 Tallgrass Foods,,35750
+JE-70012,2025-12-20,Professional Services Rev,Invoice INV-10415 Ridgeway Bank,,76000
+JE-70013,20-Dec-2025,Service Revenue,Invoice INV-10419 Copperleaf Pharma,,63700
+JE-70014,12/20/2025,Revenue - Services,Invoice INV-10427 Prairie Wind Utilities,,42750
+JE-70015,2025-12-20,REV-SVC,Invoice INV-10434 Yellowpine Outfitters,,25750
+JE-70454,22-Dec-2025,Mktg Programs,Events and paid media,40378.0,
+JE-70016,12/28/2025,Revenue - Services,Invoice INV-10403 Pinecrest Health,,49350
+JE-70017,12/28/2025,4000 Services Revenue,Invoice INV-10407 Corvid Manufacturing,,36050
+JE-70018,2025-12-28,Revenue - Services,Invoice INV-10408 Tallgrass Foods,,83400
+JE-70019,2025-12-28,Professional Services Rev,Invoice INV-10418 Bluewater Marine,,75950
+JE-70020,2025-12-28,Service Revenue,Invoice INV-10421 Harbor Point Hotels,,66900
+JE-70021,2025/12/28,Revenue - Services,Invoice INV-10435 Zephyr Travel,,24550
+JE-70022,2025/12/30,Service Revenue,Invoice INV-10411 Meridian Freight,,32150
+JE-70023,2025-12-30,REV-SVC,Invoice INV-10413 Sable Energy,,87100
+JE-70024,2025/12/30,REV-SVC,Invoice INV-10424 Maple & Finch,,44550
+JE-70025,2025-12-30,Professional Services Rev,Invoice INV-10432 Vantage Clinics,,32850
+JE-70026,2025-12-30,Professional Services Rev,Invoice INV-10433 Westbrook Analytics,,30250
+JE-70027,12/31/2025,Professional Services Rev,Invoice INV-10402 Pinecrest Health,,115100
+JE-70028,12/31/2025,Service Revenue,Invoice INV-10404 Brightline Insurance,,103050
+JE-70029,2025/12/31,4000 Services Revenue,Invoice INV-10405 Brightline Insurance,,44150
+JE-70030,12/31/2025,4000 Services Revenue,Invoice INV-10406 Corvid Manufacturing,,84100
+JE-70031,2025-12-31,4000 Services Revenue,Invoice INV-10410 Meridian Freight,,75050
+JE-70032,2025/12/31,REV-SVC,Invoice INV-10417 Northgate Property,,77900
+JE-70033,2025-12-31,REV-SVC,Invoice INV-10423 Larkspur Education,,52950
+JE-70034,31-Dec-2025,4000 Services Revenue,Invoice INV-10425 Nimbus Telecom,,51150
+JE-70035,31-Dec-2025,Professional Services Rev,Invoice INV-10426 Orchard Valley Farms,,49900
+JE-70036,2025-12-31,Revenue - Services,Invoice INV-10431 Union Square Legal,,35650
+JE-70037,12/31/2025,4000 Services Revenue,Invoice INV-10437 Beacon Hill Partners,,23800
+JE-70038,12/31/2025,Revenue - Services,Invoice INV-10438 Driftwood Studios,,16850
+JE-70445,2025-12-31,Payroll - Delivery,Delivery payroll run,600345.12,
+JE-70446,12/31/2025,Contract Labor - COGS,Subcontractor invoices,179122.27,
+JE-70447,2025-12-31,5200 Hosting,AWS / Databricks usage,21770.06,
+JE-70449,2025-12-31,Sales Salaries,Sales & marketing payroll,93135.26,
+JE-70451,2025-12-31,Admin Salaries,G&A payroll,72436.56,
+JE-70456,2025-12-31,Depreciation,Monthly depreciation,45200,
+JE-70457,12/31/2025,Interest - Term Loan,Term loan interest,21800,
+JE-70466,2026-01-01,Occupancy,Office rent - NYC + Chicago,86500,
+JE-70615,2026-01-01,Occupancy,Office rent - NYC + Chicago,86500,
+JE-70467,2026-01-05,6300 Software,Software subscriptions,40508.81,
+JE-70469,2026-01-14,T&E,Client travel,21157.46,
+JE-70039,01/15/2026,4000 Services Revenue,Invoice INV-10440 Pinecrest Health,,141050
+JE-70040,2026-01-15,Revenue - Services,Invoice INV-10458 Ironbridge Capital,,62250
+JE-70041,2026-01-15,Professional Services Rev,Invoice INV-10461 Nimbus Telecom,,53850
+JE-70042,15-Jan-2026,REV-SVC,Invoice INV-10464 Quarry Lane Media,,46300
+JE-70043,2026-01-15,4000 Services Revenue,Invoice INV-10471 Zephyr Travel,,23850
+JE-70044,2026-01-15,4000 Services Revenue,Invoice INV-10472 Alder Creek Water,,26500
+JE-70458,2026-01-15,Payroll - Delivery,Delivery payroll run,630211.39,
+JE-70462,2026/1/15,6000 S&M Payroll,Sales & marketing payroll,89933.9,
+JE-70464,01/15/2026,6100 G&A Payroll,G&A payroll,70845.27,
+JE-70468,2026-01-18,Mktg Programs,Events and paid media,59548.81,
+JE-70045,20-Jan-2026,Professional Services Rev,Invoice INV-10442 Brightline Insurance,,148000
+JE-70046,2026-01-20,Service Revenue,Invoice INV-10446 Tallgrass Foods,,35600
+JE-70047,01/20/2026,4000 Services Revenue,Invoice INV-10451 Ridgeway Bank,,90950
+JE-70048,20-Jan-2026,Revenue - Services,Invoice INV-10452 Lumen Retail,,82850
+JE-70049,2026-01-20,Professional Services Rev,Invoice INV-10453 Northgate Property,,74750
+JE-70050,2026-01-20,Service Revenue,Invoice INV-10459 Larkspur Education,,47700
+JE-70051,2026-01-28,4000 Services Revenue,Invoice INV-10443 Corvid Manufacturing,,77650
+JE-70052,2026-01-28,4000 Services Revenue,Invoice INV-10444 Corvid Manufacturing,,33300
+JE-70053,01/28/2026,REV-SVC,Invoice INV-10445 Tallgrass Foods,,83100
+JE-70054,01/28/2026,Service Revenue,Invoice INV-10454 Bluewater Marine,,73350
+JE-70055,2026-01-28,Professional Services Rev,Invoice INV-10457 Harbor Point Hotels,,65500
+JE-70056,01/28/2026,Revenue - Services,Invoice INV-10465 Silverline Auto,,41600
+JE-70057,2026-01-28,4000 Services Revenue,Invoice INV-10468 Vantage Clinics,,32700
+JE-70058,2026-01-28,Professional Services Rev,Invoice INV-10469 Westbrook Analytics,,33400
+JE-70059,2026-01-30,REV-SVC,Invoice INV-10441 Pinecrest Health,,60450
+JE-70060,30-Jan-2026,4000 Services Revenue,Invoice INV-10447 Meridian Freight,,118950
+JE-70061,2026-01-30,Service Revenue,Invoice INV-10450 Kestrel Software,,81650
+JE-70062,2026-01-30,Professional Services Rev,Invoice INV-10462 Orchard Valley Farms,,51800
+JE-70063,2026-01-30,Revenue - Services,Invoice INV-10466 Thistle Apparel,,37400
+JE-70064,30-Jan-2026,REV-SVC,Invoice INV-10467 Union Square Legal,,33350
+JE-70065,01/30/2026,Professional Services Rev,Invoice INV-10473 Beacon Hill Partners,,20850
+JE-70066,2026-01-31,4000 Services Revenue,Invoice INV-10439 Halverson Logistics,,207500
+JE-70067,01/31/2026,Revenue - Services,Invoice INV-10448 Oakmont Dental Group,,99400
+JE-70068,01/31/2026,4000 Services Revenue,Invoice INV-10449 Sable Energy,,98800
+JE-70069,2026-01-31,4000 Services Revenue,Invoice INV-10455 Copperleaf Pharma,,76950
+JE-70070,2026-01-31,Service Revenue,Invoice INV-10456 Granite Peak Construction,,69700
+JE-70071,2026-01-31,Service Revenue,Invoice INV-10460 Maple & Finch,,46450
+JE-70072,01/31/2026,4000 Services Revenue,Invoice INV-10463 Prairie Wind Utilities,,44600
+JE-70073,2026-01-31,REV-SVC,Invoice INV-10470 Yellowpine Outfitters,,27150
+JE-70074,2026-01-31,Service Revenue,Invoice INV-10474 Driftwood Studios,,19850
+JE-70459,2026-01-31,5000 Delivery Payroll,Delivery payroll run,638781.88,
+JE-70460,2026/1/31,Contract Labor - COGS,Subcontractor invoices,196208.74,
+JE-70461,31-Jan-2026,Cloud Hosting COGS,AWS / Databricks usage,24275.23,
+JE-70463,31-Jan-2026,6000 S&M Payroll,Sales & marketing payroll,90139.77,
+JE-70465,01/31/2026,Admin Salaries,G&A payroll,71741.27,
+JE-70470,2026-01-31,Depreciation,Monthly depreciation,45200,
+JE-70471,2026-01-31,Interest - Term Loan,Term loan interest,21800,
+JE-70480,2026/2/1,6200 Rent,Office rent - NYC + Chicago,86500,
+JE-70616,2026/2/1,6200 Rent,Office rent - NYC + Chicago,86500,
+JE-70481,02/05/2026,Software & Tools,Software subscriptions,43294.73,
+JE-70483,02/09/2026,6500 Travel,Client travel,16806.98,
+JE-70075,2026-02-15,Service Revenue,Invoice INV-10481 Meridian Freight,,104900
+JE-70076,2026-02-15,Service Revenue,Invoice INV-10484 Kestrel Software,,84150
+JE-70077,2026-02-15,Service Revenue,Invoice INV-10490 Granite Peak Construction,,67800
+JE-70078,2026-02-15,Revenue - Services,Invoice INV-10496 Orchard Valley Farms,,48900
+JE-70079,02/15/2026,4000 Services Revenue,Invoice INV-10500 Silverline Auto,,34800
+JE-70080,2026-02-15,Revenue - Services,Invoice INV-10504 Westbrook Analytics,,30150
+JE-70472,15-Feb-2026,Payroll - Delivery,Delivery payroll run,627716.47,
+JE-70476,2026-02-15,Sales Salaries,Sales & marketing payroll,88389.27,
+JE-70478,02/15/2026,6100 G&A Payroll,G&A payroll,71714.49,
+JE-70482,19-Feb-2026,Mktg Programs,Events and paid media,53262.7,
+JE-70081,20-Feb-2026,Professional Services Rev,Invoice INV-10477 Pinecrest Health,,167900
+JE-70082,02/20/2026,Professional Services Rev,Invoice INV-10494 Maple & Finch,,54700
+JE-70083,2026/2/20,Professional Services Rev,Invoice INV-10497 Prairie Wind Utilities,,44250
+JE-70084,02/27/2026,Revenue - Services,Invoice INV-10479 Corvid Manufacturing,,120600
+JE-70085,2026-02-27,4000 Services Revenue,Invoice INV-10480 Tallgrass Foods,,124950
+JE-70086,2026-02-27,Professional Services Rev,Invoice INV-10483 Sable Energy,,93100
+JE-70087,2026-02-27,Service Revenue,Invoice INV-10486 Lumen Retail,,76600
+JE-70088,02/27/2026,Professional Services Rev,Invoice INV-10491 Harbor Point Hotels,,66050
+JE-70089,27-Feb-2026,REV-SVC,Invoice INV-10493 Larkspur Education,,54200
+JE-70090,27-Feb-2026,Service Revenue,Invoice INV-10502 Union Square Legal,,32700
+JE-70091,2026-02-27,Service Revenue,Invoice INV-10503 Vantage Clinics,,33050
+JE-70092,02/27/2026,Service Revenue,Invoice INV-10509 Driftwood Studios,,20300
+JE-70093,2026-02-28,Professional Services Rev,Invoice INV-10475 Halverson Logistics,,150000
+JE-70094,2026-02-28,Service Revenue,Invoice INV-10476 Halverson Logistics,,64300
+JE-70095,02/28/2026,REV-SVC,Invoice INV-10478 Brightline Insurance,,141250
+JE-70096,02/28/2026,Revenue - Services,Invoice INV-10482 Oakmont Dental Group,,98850
+JE-70097,28-Feb-2026,REV-SVC,Invoice INV-10485 Ridgeway Bank,,76150
+JE-70098,2026-02-28,4000 Services Revenue,Invoice INV-10487 Northgate Property,,68600
+JE-70099,02/28/2026,Service Revenue,Invoice INV-10488 Bluewater Marine,,68950
+JE-70100,02/28/2026,REV-SVC,Invoice INV-10489 Copperleaf Pharma,,77850
+JE-70101,02/28/2026,Professional Services Rev,Invoice INV-10492 Ironbridge Capital,,59950
+JE-70102,2026-02-28,4000 Services Revenue,Invoice INV-10495 Nimbus Telecom,,45500
+JE-70103,28-Feb-2026,REV-SVC,Invoice INV-10498 Quarry Lane Media,,46750
+JE-70104,2026-02-28,Service Revenue,Invoice INV-10499 Redstone Aerospace,,42650
+JE-70105,2026/2/28,Professional Services Rev,Invoice INV-10501 Thistle Apparel,,39500
+JE-70106,2026-02-28,Service Revenue,Invoice INV-10505 Yellowpine Outfitters,,28400
+JE-70107,2026/2/28,4000 Services Revenue,Invoice INV-10506 Zephyr Travel,,26250
+JE-70108,2026/2/28,REV-SVC,Invoice INV-10507 Alder Creek Water,,22200
+JE-70109,2026-02-28,Service Revenue,Invoice INV-10508 Beacon Hill Partners,,24350
+JE-70473,2026/2/28,Payroll - Delivery,Delivery payroll run,597666.7,
+JE-70474,2026-02-28,5100 Subcontractors,Subcontractor invoices,175927.3,
+JE-70475,2026-02-28,Cloud Hosting COGS,AWS / Databricks usage,20739.07,
+JE-70477,02/28/2026,Sales Salaries,Sales & marketing payroll,91959.15,
+JE-70479,2026-02-28,Admin Salaries,G&A payroll,75083.03,
+JE-70484,28-Feb-2026,Depreciation,Monthly depreciation,45200,
+JE-70485,02/28/2026,Interest - Term Loan,Term loan interest,21800,
+JE-70494,03/01/2026,Occupancy,Office rent - NYC + Chicago,86500,
+JE-70495,2026-03-05,Software & Tools,Software subscriptions,41054.74,
+JE-70496,2026-03-09,6400 Marketing,Events and paid media,26676.22,
+JE-70110,2026-03-15,4000 Services Revenue,Invoice INV-10518 Meridian Freight,,97300
+JE-70111,2026-03-15,Professional Services Rev,Invoice INV-10529 Ironbridge Capital,,61050
+JE-70112,2026-03-15,REV-SVC,Invoice INV-10531 Larkspur Education,,56050
+JE-70113,2026-03-15,REV-SVC,Invoice INV-10533 Nimbus Telecom,,45300
+JE-70114,2026-03-15,4000 Services Revenue,Invoice INV-10540 Union Square Legal,,38450
+JE-70115,2026/3/15,REV-SVC,Invoice INV-10542 Westbrook Analytics,,33550
+JE-70486,2026-03-15,COGS Salaries,Delivery payroll run,613763.59,
+JE-70490,15-Mar-2026,6000 S&M Payroll,Sales & marketing payroll,89029.31,
+JE-70492,15-Mar-2026,Admin Salaries,G&A payroll,73346.99,
+JE-70497,2026-03-18,T&E,Client travel,21647.59,
+JE-70116,2026-03-20,Professional Services Rev,Invoice INV-10511 Halverson Logistics,,65050
+JE-70117,03/20/2026,Professional Services Rev,Invoice INV-10513 Brightline Insurance,,146650
+JE-70118,2026-03-20,REV-SVC,Invoice INV-10515 Corvid Manufacturing,,39050
+JE-70119,2026-03-20,Service Revenue,Invoice INV-10532 Maple & Finch,,48550
+JE-70120,2026-03-20,Service Revenue,Invoice INV-10541 Vantage Clinics,,31450
+JE-70121,2026/3/28,Professional Services Rev,Invoice INV-10514 Corvid Manufacturing,,91150
+JE-70122,03/28/2026,Service Revenue,Invoice INV-10517 Tallgrass Foods,,34000
+JE-70123,2026-03-28,4000 Services Revenue,Invoice INV-10520 Sable Energy,,94800
+JE-70124,2026-03-28,Revenue - Services,Invoice INV-10525 Bluewater Marine,,72850
+JE-70125,2026-03-28,REV-SVC,Invoice INV-10526 Copperleaf Pharma,,68100
+JE-70126,2026-03-28,4000 Services Revenue,Invoice INV-10528 Harbor Point Hotels,,63000
+JE-70127,28-Mar-2026,Professional Services Rev,Invoice INV-10535 Prairie Wind Utilities,,40200
+JE-70128,2026-03-28,Revenue - Services,Invoice INV-10543 Yellowpine Outfitters,,29800
+JE-70129,03/28/2026,Professional Services Rev,Invoice INV-10544 Zephyr Travel,,23750
+JE-70130,03/28/2026,Revenue - Services,Invoice INV-10843 Oakmont Dental Group,,90750
+JE-70131,2026-03-28,4000 Services Revenue,Invoice INV-10844 Kestrel Software,,83650
+JE-70132,30-Mar-2026,Revenue - Services,Invoice INV-10510 Halverson Logistics,,151750
+JE-70133,2026/3/30,Service Revenue,Invoice INV-10522 Ridgeway Bank,,78250
+JE-70134,03/30/2026,4000 Services Revenue,Invoice INV-10524 Northgate Property,,82050
+JE-70135,2026-03-30,REV-SVC,Invoice INV-10530 Juniper Labs,,64050
+JE-70136,2026-03-30,Professional Services Rev,Invoice INV-10537 Redstone Aerospace,,37200
+JE-70137,03/30/2026,Service Revenue,Invoice INV-10538 Silverline Auto,,39400
+JE-70138,2026-03-30,REV-SVC,Invoice INV-10546 Beacon Hill Partners,,25200
+JE-70139,03/31/2026,Revenue - Services,Invoice INV-10512 Pinecrest Health,,171450
+JE-70140,2026-03-31,Service Revenue,Invoice INV-10516 Tallgrass Foods,,79350
+JE-70141,31-Mar-2026,REV-SVC,Invoice INV-10523 Lumen Retail,,74300
+JE-70142,2026-03-31,4000 Services Revenue,Invoice INV-10527 Granite Peak Construction,,60800
+JE-70143,03/31/2026,Revenue - Services,Invoice INV-10534 Orchard Valley Farms,,47150
+JE-70144,2026-03-31,REV-SVC,Invoice INV-10536 Quarry Lane Media,,48700
+JE-70145,2026-03-31,Revenue - Services,Invoice INV-10539 Thistle Apparel,,41150
+JE-70146,31-Mar-2026,REV-SVC,Invoice INV-10545 Alder Creek Water,,23650
+JE-70147,2026/3/31,Professional Services Rev,Invoice INV-10547 Driftwood Studios,,17600
+JE-70487,03/31/2026,COGS Salaries,Delivery payroll run,627309.7,
+JE-70488,03/31/2026,Contract Labor - COGS,Subcontractor invoices,163903.94,
+JE-70489,2026-03-31,5200 Hosting,AWS / Databricks usage,25694.84,
+JE-70491,31-Mar-2026,Sales Salaries,Sales & marketing payroll,91151.23,
+JE-70493,2026-03-31,6100 G&A Payroll,G&A payroll,74529.79,
+JE-70498,03/31/2026,7000 Depreciation & Amortization,Monthly depreciation,45200,
+JE-70499,2026-03-31,7100 Interest Expense,Term loan interest,21800,
+JE-70508,2026-04-01,6200 Rent,Office rent - NYC + Chicago,86500,
+JE-70509,2026-04-05,Software & Tools,Software subscriptions,43879.39,
+JE-70148,04/15/2026,4000 Services Revenue,Invoice INV-10548 Halverson Logistics,,201900
+JE-70149,04/15/2026,Service Revenue,Invoice INV-10552 Tallgrass Foods,,82800
+JE-70150,04/15/2026,REV-SVC,Invoice INV-10554 Meridian Freight,,82050
+JE-70151,2026-04-15,Revenue - Services,Invoice INV-10560 Lumen Retail,,84750
+JE-70152,2026-04-15,4000 Services Revenue,Invoice INV-10572 Prairie Wind Utilities,,42550
+JE-70153,2026-04-15,Service Revenue,Invoice INV-10581 Zephyr Travel,,26600
+JE-70154,04/15/2026,Revenue - Services,Invoice INV-10582 Alder Creek Water,,27350
+JE-70500,2026-04-15,COGS Salaries,Delivery payroll run,667005.39,
+JE-70504,2026-04-15,Sales Salaries,Sales & marketing payroll,92058.52,
+JE-70506,2026-04-15,6100 G&A Payroll,G&A payroll,72849.36,
+JE-70510,2026/4/17,6400 Marketing,Events and paid media,54479.93,
+JE-70155,2026-04-20,4000 Services Revenue,Invoice INV-10567 Juniper Labs,,64100
+JE-70156,20-Apr-2026,Revenue - Services,Invoice INV-10573 Quarry Lane Media,,47000
+JE-70157,04/20/2026,4000 Services Revenue,Invoice INV-10578 Vantage Clinics,,31100
+JE-70511,23-Apr-2026,6500 Travel,Client travel,15186.37,
+JE-70158,28-Apr-2026,Service Revenue,Invoice INV-10550 Brightline Insurance,,170500
+JE-70159,2026-04-28,Service Revenue,Invoice INV-10556 Oakmont Dental Group,,108650
+JE-70160,2026-04-28,Revenue - Services,Invoice INV-10557 Sable Energy,,101200
+JE-70161,2026-04-28,4000 Services Revenue,Invoice INV-10566 Ironbridge Capital,,58650
+JE-70162,2026-04-28,REV-SVC,Invoice INV-10583 Beacon Hill Partners,,22250
+JE-70163,2026-04-28,Service Revenue,Invoice INV-10584 Driftwood Studios,,18400
+JE-70164,29-Apr-2026,REV-SVC,Invoice INV-10549 Pinecrest Health,,198500
+JE-70165,2026-04-29,REV-SVC,Invoice INV-10555 Meridian Freight,,35150
+JE-70166,2026-04-29,Professional Services Rev,Invoice INV-10559 Ridgeway Bank,,97450
+JE-70167,2026-04-29,Revenue - Services,Invoice INV-10561 Northgate Property,,81250
+JE-70168,2026-04-29,Revenue - Services,Invoice INV-10564 Granite Peak Construction,,75800
+JE-70169,04/29/2026,Revenue - Services,Invoice INV-10568 Larkspur Education,,60700
+JE-70170,2026/4/29,4000 Services Revenue,Invoice INV-10569 Maple & Finch,,57750
+JE-70171,2026-04-29,Service Revenue,Invoice INV-10570 Nimbus Telecom,,54700
+JE-70172,04/29/2026,Service Revenue,Invoice INV-10574 Redstone Aerospace,,44950
+JE-70173,29-Apr-2026,Professional Services Rev,Invoice INV-10577 Union Square Legal,,38700
+JE-70174,04/29/2026,Professional Services Rev,Invoice INV-10579 Westbrook Analytics,,30300
+JE-70175,29-Apr-2026,Professional Services Rev,Invoice INV-10580 Yellowpine Outfitters,,27400
+JE-70176,04/30/2026,REV-SVC,Invoice INV-10551 Corvid Manufacturing,,138000
+JE-70177,2026-04-30,Revenue - Services,Invoice INV-10553 Tallgrass Foods,,35500
+JE-70178,2026-04-30,4000 Services Revenue,Invoice INV-10558 Kestrel Software,,81350
+JE-70179,04/30/2026,Service Revenue,Invoice INV-10562 Bluewater Marine,,74200
+JE-70180,2026-04-30,4000 Services Revenue,Invoice INV-10563 Copperleaf Pharma,,70000
+JE-70181,2026-04-30,Revenue - Services,Invoice INV-10565 Harbor Point Hotels,,67800
+JE-70182,2026-04-30,Revenue - Services,Invoice INV-10571 Orchard Valley Farms,,52600
+JE-70183,2026-04-30,Service Revenue,Invoice INV-10575 Silverline Auto,,37600
+JE-70184,2026-04-30,REV-SVC,Invoice INV-10576 Thistle Apparel,,36650
+JE-70501,04/30/2026,Payroll - Delivery,Delivery payroll run,666642.18,
+JE-70502,04/30/2026,Contract Labor - COGS,Subcontractor invoices,230235.54,
+JE-70503,30-Apr-2026,Cloud Hosting COGS,AWS / Databricks usage,29178.74,
+JE-70505,2026-04-30,Sales Salaries,Sales & marketing payroll,93669.92,
+JE-70507,2026-04-30,G&A - Wages,G&A payroll,72210.15,
+JE-70512,2026-04-30,7000 Depreciation & Amortization,Monthly depreciation,45200,
+JE-70513,2026-04-30,Interest - Term Loan,Term loan interest,21800,
+JE-70522,01-May-2026,Rent Expense,Office rent - NYC + Chicago,86500,
+JE-70523,05-May-2026,Software & Tools,Software subscriptions,43236.91,
+JE-70524,2026-05-09,6400 Marketing,Events and paid media,51113.68,
+JE-70185,2026-05-15,Professional Services Rev,Invoice INV-10585 Halverson Logistics,,138150
+JE-70186,2026-05-15,REV-SVC,Invoice INV-10588 Brightline Insurance,,109550
+JE-70187,15-May-2026,Revenue - Services,Invoice INV-10595 Kestrel Software,,103350
+JE-70188,15-May-2026,Revenue - Services,Invoice INV-10597 Lumen Retail,,89250
+JE-70189,05/15/2026,REV-SVC,Invoice INV-10599 Bluewater Marine,,73150
+JE-70190,2026-05-15,Professional Services Rev,Invoice INV-10603 Ironbridge Capital,,63200
+JE-70191,15-May-2026,Professional Services Rev,Invoice INV-10607 Nimbus Telecom,,52200
+JE-70192,2026-05-15,Revenue - Services,Invoice INV-10611 Redstone Aerospace,,44000
+JE-70514,2026/5/15,COGS Salaries,Delivery payroll run,651543.67,
+JE-70518,05/15/2026,Sales Salaries,Sales & marketing payroll,89526.27,
+JE-70520,05/15/2026,6100 G&A Payroll,G&A payroll,72477.76,
+JE-70193,05/20/2026,Professional Services Rev,Invoice INV-10589 Brightline Insurance,,46950
+JE-70194,2026-05-20,Professional Services Rev,Invoice INV-10590 Corvid Manufacturing,,127550
+JE-70195,2026-05-20,Service Revenue,Invoice INV-10598 Northgate Property,,80700
+JE-70196,2026-05-20,Service Revenue,Invoice INV-10601 Granite Peak Construction,,68600
+JE-70197,2026-05-20,4000 Services Revenue,Invoice INV-10608 Orchard Valley Farms,,48350
+JE-70198,20-May-2026,REV-SVC,Invoice INV-10620 Beacon Hill Partners,,21600
+JE-70525,2026-05-25,T&E,Client travel,15900.59,
+JE-70199,28-May-2026,Revenue - Services,Invoice INV-10592 Meridian Freight,,98000
+JE-70200,2026-05-28,Professional Services Rev,Invoice INV-10606 Maple & Finch,,52100
+JE-70201,05/28/2026,4000 Services Revenue,Invoice INV-10609 Prairie Wind Utilities,,48600
+JE-70202,2026-05-28,Service Revenue,Invoice INV-10612 Silverline Auto,,40450
+JE-70203,2026/5/28,Professional Services Rev,Invoice INV-10617 Yellowpine Outfitters,,33150
+JE-70204,05/28/2026,REV-SVC,Invoice INV-10619 Alder Creek Water,,25150
+JE-70205,2026-05-30,Service Revenue,Invoice INV-10586 Halverson Logistics,,59200
+JE-70206,2026/5/30,Revenue - Services,Invoice INV-10593 Oakmont Dental Group,,108550
+JE-70207,2026-05-30,Professional Services Rev,Invoice INV-10600 Copperleaf Pharma,,75150
+JE-70208,2026-05-30,4000 Services Revenue,Invoice INV-10602 Harbor Point Hotels,,68500
+JE-70209,30-May-2026,Revenue - Services,Invoice INV-10605 Larkspur Education,,52550
+JE-70210,2026-05-30,Professional Services Rev,Invoice INV-10610 Quarry Lane Media,,44250
+JE-70211,05/30/2026,Professional Services Rev,Invoice INV-10613 Thistle Apparel,,36650
+JE-70212,2026/5/30,Professional Services Rev,Invoice INV-10614 Union Square Legal,,37550
+JE-70213,2026-05-30,Professional Services Rev,Invoice INV-10615 Vantage Clinics,,36400
+JE-70214,05/30/2026,Professional Services Rev,Invoice INV-10616 Westbrook Analytics,,28150
+JE-70215,2026-05-30,Revenue - Services,Invoice INV-10621 Driftwood Studios,,19050
+JE-70216,2026-05-31,REV-SVC,Invoice INV-10587 Pinecrest Health Partners,,212950
+JE-70217,2026/5/31,REV-SVC,Invoice INV-10591 Tallgrass Foods,,112850
+JE-70218,2026-05-31,Revenue - Services,Invoice INV-10594 Sable Energy,,94350
+JE-70219,2026-05-31,REV-SVC,Invoice INV-10596 Ridgeway Bank,,91650
+JE-70220,2026/5/31,4000 Services Revenue,Invoice INV-10604 Juniper Labs,,58000
+JE-70221,2026-05-31,4000 Services Revenue,Invoice INV-10618 Zephyr Travel,,29850
+JE-70515,05/31/2026,Payroll - Delivery,Delivery payroll run,672439.14,
+JE-70516,05/31/2026,Contract Labor - COGS,Subcontractor invoices,162996.85,
+JE-70517,2026-05-31,5200 Hosting,AWS / Databricks usage,22688.34,
+JE-70519,05/31/2026,6000 S&M Payroll,Sales & marketing payroll,90509.54,
+JE-70521,05/31/2026,G&A - Wages,G&A payroll,72462.26,
+JE-70526,05/31/2026,Depreciation,Monthly depreciation,45200,
+JE-70527,2026-05-31,Interest - Term Loan,Term loan interest,21800,
+JE-70536,2026-06-01,Rent Expense,Office rent - NYC + Chicago,86500,
+JE-70537,06/05/2026,Software & Tools,Software subscriptions,42229.41,
+JE-70222,06/15/2026,Revenue - Services,Invoice INV-10636 Lumen Retail,,92750
+JE-70223,06/15/2026,4000 Services Revenue,Invoice INV-10641 Harbor Point Hotels,,62800
+JE-70224,2026-06-15,Revenue - Services,Invoice INV-10646 Nimbus Telecom,,50400
+JE-70225,2026-06-15,4000 Services Revenue,Invoice INV-10653 Union Square Legal,,40300
+JE-70226,2026-06-15,Service Revenue,Invoice INV-10657 Zephyr Travel,,27800
+JE-70528,2026-06-15,Payroll - Delivery,Delivery payroll run,705361.05,
+JE-70532,2026-06-15,6000 S&M Payroll,Sales & marketing payroll,92880.61,
+JE-70534,2026-06-15,6100 G&A Payroll,G&A payroll,73348.52,
+JE-70227,2026-06-20,Revenue - Services,Invoice INV-10623 Halverson Logistics,,70600
+JE-70228,2026-06-20,Professional Services Rev,Invoice INV-10625 Pinecrest Health Partners,,62100
+JE-70229,2026-06-20,4000 Services Revenue,Invoice INV-10627 Brightline Insurance,,45350
+JE-70230,06/20/2026,Service Revenue,Invoice INV-10630 Tallgrass Foods,,136600
+JE-70231,2026-06-20,Revenue - Services,Invoice INV-10634 Kestrel Software,,99850
+JE-70232,2026-06-20,4000 Services Revenue,Invoice INV-10647 Orchard Valley Farms,,49800
+JE-70233,2026-06-20,Professional Services Rev,Invoice INV-10648 Prairie Wind Utilities,,42200
+JE-70234,2026-06-20,4000 Services Revenue,Invoice INV-10654 Vantage Clinics,,36400
+JE-70235,06/20/2026,Service Revenue,Invoice INV-10659 Beacon Hill Partners,,22950
+JE-70236,2026-06-20,REV-SVC,Invoice INV-10660 Cobalt Security,,22600
+JE-70538,2026-06-23,Mktg Programs,Events and paid media,36730.51,
+JE-70539,2026-06-25,T&E,Client travel,23204.4,
+JE-70237,2026-06-28,REV-SVC,Invoice INV-10624 Pinecrest Health Partners,,144950
+JE-70238,2026-06-28,Service Revenue,Invoice INV-10628 Corvid Manufacturing,,89300
+JE-70239,28-Jun-2026,Service Revenue,Invoice INV-10629 Corvid Manufacturing,,38250
+JE-70240,28-Jun-2026,Revenue - Services,Invoice INV-10631 Meridian Freight,,118500
+JE-70241,2026/6/28,REV-SVC,Invoice INV-10632 Oakmont Dental Group,,103200
+JE-70242,06/28/2026,Revenue - Services,Invoice INV-10637 Northgate Property,,86650
+JE-70243,2026-06-28,4000 Services Revenue,Invoice INV-10649 Quarry Lane Media,,43850
+JE-70244,2026-06-28,Service Revenue,Invoice INV-10651 Silverline Auto,,44200
+JE-70245,2026-06-28,Revenue - Services,Invoice INV-10655 Westbrook Analytics,,32450
+JE-70246,2026-06-29,Service Revenue,Invoice INV-10633 Sable Energy,,97350
+JE-70247,2026-06-29,Revenue - Services,Invoice INV-10635 Ridgeway Bank,,88950
+JE-70248,2026-06-29,4000 Services Revenue,Invoice INV-10638 Bluewater Marine,,76900
+JE-70249,2026-06-29,4000 Services Revenue,Invoice INV-10640 Granite Peak Construction,,74400
+JE-70250,2026-06-29,Professional Services Rev,Invoice INV-10643 Juniper Labs,,54800
+JE-70251,2026-06-29,REV-SVC,Invoice INV-10644 Larkspur Education,,54200
+JE-70252,2026-06-29,Professional Services Rev,Invoice INV-10656 Yellowpine Outfitters,,32200
+JE-70253,2026-06-30,REV-SVC,Invoice INV-10622 Halverson Logistics,,164700
+JE-70254,2026-06-30,4000 Services Revenue,Invoice INV-10626 Brightline Insurance,,105800
+JE-70255,06/30/2026,Revenue - Services,Invoice INV-10639 Copperleaf Pharma,,71000
+JE-70256,06/30/2026,Service Revenue,Invoice INV-10642 Ironbridge Capital,,68050
+JE-70257,2026-06-30,4000 Services Revenue,Invoice INV-10645 Maple & Finch,,56250
+JE-70258,2026-06-30,4000 Services Revenue,Invoice INV-10650 Redstone Aerospace,,47450
+JE-70259,2026-06-30,Revenue - Services,Invoice INV-10652 Thistle Apparel,,37500
+JE-70260,2026/6/30,4000 Services Revenue,Invoice INV-10658 Alder Creek Water,,25350
+JE-70529,2026-06-30,Payroll - Delivery,Delivery payroll run,703610.63,
+JE-70530,06/30/2026,Contract Labor - COGS,Subcontractor invoices,200041.59,
+JE-70531,30-Jun-2026,Cloud Hosting COGS,AWS / Databricks usage,29036.59,
+JE-70533,2026-06-30,Sales Salaries,Sales & marketing payroll,95658.7,
+JE-70535,2026-06-30,Admin Salaries,G&A payroll,75648.91,
+JE-70540,30-Jun-2026,Depreciation,Monthly depreciation,45200,
+JE-70541,30-Jun-2026,7100 Interest Expense,Term loan interest,21800,
+JE-70550,2026/7/1,Occupancy,Office rent - NYC + Chicago,86500,
+JE-70551,2026-07-05,Software & Tools,Software subscriptions,39626.8,
+JE-70614,2026-07-05,Software & Tools,Software subscriptions,39626.8,
+JE-70261,2026/7/15,4000 Services Revenue,Invoice INV-10669 Tallgrass Foods,,39750
+JE-70262,2026-07-15,Revenue - Services,Invoice INV-10670 Meridian Freight,,122900
+JE-70263,2026-07-15,4000 Services Revenue,Invoice INV-10673 Kestrel Software,,85150
+JE-70264,2026/7/15,REV-SVC,Invoice INV-10681 Ironbridge Capital,,62350
+JE-70265,2026/7/15,REV-SVC,Invoice INV-10686 Orchard Valley Farms,,50800
+JE-70266,2026-07-15,REV-SVC,Invoice INV-10690 Silverline Auto,,37250
+JE-70267,07/15/2026,REV-SVC,Invoice INV-10693 Vantage Clinics,,37050
+JE-70268,2026-07-15,4000 Services Revenue,Invoice INV-10694 Westbrook Analytics,,32800
+JE-70269,07/15/2026,Service Revenue,Invoice INV-10695 Yellowpine Outfitters,,27200
+JE-70270,2026-07-15,REV-SVC,Invoice INV-10698 Beacon Hill Partners,,23450
+JE-70542,2026-07-15,COGS Salaries,Delivery payroll run,690795.8,
+JE-70546,15-Jul-2026,6000 S&M Payroll,Sales & marketing payroll,95642.51,
+JE-70548,2026-07-15,G&A - Wages,G&A payroll,73935.83,
+JE-70553,2026-07-15,6500 Travel,Client travel,12609.19,
+JE-70552,07/16/2026,6400 Marketing,Events and paid media,30079.1,
+JE-70271,07/20/2026,REV-SVC,Invoice INV-10664 Brightline Insurance,,111850
+JE-70272,2026-07-20,4000 Services Revenue,Invoice INV-10667 Corvid Manufacturing,,37900
+JE-70273,07/20/2026,Professional Services Rev,Invoice INV-10668 Tallgrass Foods,,92750
+JE-70274,07/20/2026,4000 Services Revenue,Invoice INV-10671 Oakmont Dental Group,,114750
+JE-70275,2026/7/20,Revenue - Services,Invoice INV-10687 Prairie Wind Utilities,,48550
+JE-70276,2026-07-20,REV-SVC,Invoice INV-10696 Zephyr Travel,,24900
+JE-70277,07/20/2026,Revenue - Services,Invoice INV-10699 Cobalt Security,,22400
+JE-70278,2026-07-28,REV-SVC,Invoice INV-10661 Halverson Logistics,,253900
+JE-70279,2026-07-28,Professional Services Rev,Invoice INV-10662 Pinecrest Health Partners,,133100
+JE-70280,07/28/2026,Service Revenue,Invoice INV-10672 Sable Energy,,88200
+JE-70281,28-Jul-2026,Professional Services Rev,Invoice INV-10691 Thistle Apparel,,42300
+JE-70282,07/28/2026,4000 Services Revenue,Invoice INV-10692 Union Square Legal,,39550
+JE-70283,2026-07-30,4000 Services Revenue,Invoice INV-10665 Brightline Insurance,,47950
+JE-70284,2026-07-30,Revenue - Services,Invoice INV-10666 Corvid Manufacturing,,88400
+JE-70285,07/30/2026,Revenue - Services,Invoice INV-10676 Northgate Property,,87400
+JE-70286,2026-07-30,4000 Services Revenue,Invoice INV-10678 Copperleaf Pharma,,78100
+JE-70287,07/30/2026,4000 Services Revenue,Invoice INV-10680 Harbor Point Hotels,,68250
+JE-70288,07/30/2026,4000 Services Revenue,Invoice INV-10682 Juniper Labs,,64600
+JE-70289,07/30/2026,REV-SVC,Invoice INV-10684 Maple & Finch,,57800
+JE-70290,2026-07-30,Professional Services Rev,Invoice INV-10688 Quarry Lane Media,,44400
+JE-70291,2026/7/30,REV-SVC,Invoice INV-10689 Redstone Aerospace,,38950
+JE-70292,2026-07-31,Service Revenue,Invoice INV-10663 Pinecrest Health Partners,,57050
+JE-70293,2026-07-31,REV-SVC,Invoice INV-10674 Ridgeway Bank,,85050
+JE-70294,2026-07-31,4000 Services Revenue,Invoice INV-10675 Lumen Retail,,92550
+JE-70295,31-Jul-2026,REV-SVC,Invoice INV-10677 Bluewater Marine,,72400
+JE-70296,07/31/2026,Revenue - Services,Invoice INV-10679 Granite Peak Construction,,65150
+JE-70297,2026-07-31,4000 Services Revenue,Invoice INV-10683 Larkspur Education,,57800
+JE-70298,07/31/2026,Professional Services Rev,Invoice INV-10685 Nimbus Telecom,,57850
+JE-70299,2026-07-31,REV-SVC,Invoice INV-10697 Alder Creek Water,,28050
+JE-70543,31-Jul-2026,Payroll - Delivery,Delivery payroll run,683178.4,
+JE-70544,2026-07-31,5100 Subcontractors,Subcontractor invoices,221575.2,
+JE-70545,07/31/2026,Cloud Hosting COGS,AWS / Databricks usage,24009.44,
+JE-70547,2026-07-31,Sales Salaries,Sales & marketing payroll,90770.91,
+JE-70549,07/31/2026,6100 G&A Payroll,G&A payroll,72874.48,
+JE-70554,07/31/2026,7000 Depreciation & Amortization,Monthly depreciation,45200,
+JE-70555,2026-07-31,7100 Interest Expense,Term loan interest,21800,
+JE-70564,08/01/2026,6200 Rent,Office rent - NYC + Chicago,86500,
+JE-70565,2026-08-05,6300 Software,Software subscriptions,43447.62,
+JE-70567,2026/8/13,6500 Travel,Client travel,17014.62,
+JE-70300,08/15/2026,4000 Services Revenue,Invoice INV-10704 Corvid Manufacturing,,42800
+JE-70301,2026-08-15,Revenue - Services,Invoice INV-10706 Meridian Freight,,119750
+JE-70302,08/15/2026,Revenue - Services,Invoice INV-10707 Oakmont Dental Group,,95250
+JE-70303,2026/8/15,REV-SVC,Invoice INV-10709 Kestrel Software,,93100
+JE-70304,2026-08-15,4000 Services Revenue,Invoice INV-10711 Lumen Retail,,91900
+JE-70305,2026-08-15,Professional Services Rev,Invoice INV-10725 Redstone Aerospace,,41450
+JE-70306,2026-08-15,Service Revenue,Invoice INV-10733 Beacon Hill Partners,,26050
+JE-70556,2026-08-15,Payroll - Delivery,Delivery payroll run,657224.73,
+JE-70560,2026-08-15,Sales Salaries,Sales & marketing payroll,91255.26,
+JE-70562,08/15/2026,Admin Salaries,G&A payroll,74535.47,
+JE-70566,08/15/2026,6400 Marketing,Events and paid media,44800.63,
+JE-70307,2026-08-20,Revenue - Services,Invoice INV-10705 Tallgrass Foods,,118300
+JE-70308,2026-08-20,Service Revenue,Invoice INV-10714 Copperleaf Pharma,,71950
+JE-70309,08/20/2026,Professional Services Rev,Invoice INV-10716 Harbor Point Hotels,,71050
+JE-70310,08/20/2026,REV-SVC,Invoice INV-10722 Orchard Valley Farms,,50800
+JE-70311,2026-08-20,Revenue - Services,Invoice INV-10724 Quarry Lane Media,,44150
+JE-70312,2026-08-20,Service Revenue,Invoice INV-10729 Vantage Clinics,,32500
+JE-70313,2026-08-28,Revenue - Services,Invoice INV-10700 Halverson Logistics,,226600
+JE-70314,2026-08-28,Service Revenue,Invoice INV-10701 Pinecrest Health Partners,,186400
+JE-70315,2026-08-28,4000 Services Revenue,Invoice INV-10702 Brightline Insurance,,163000
+JE-70316,2026/8/28,4000 Services Revenue,Invoice INV-10710 Ridgeway Bank,,88550
+JE-70317,2026-08-28,REV-SVC,Invoice INV-10712 Northgate Property,,84400
+JE-70318,2026/8/28,Professional Services Rev,Invoice INV-10720 Maple & Finch,,52250
+JE-70319,2026-08-28,Revenue - Services,Invoice INV-10721 Nimbus Telecom,,50950
+JE-70320,2026-08-28,Professional Services Rev,Invoice INV-10723 Prairie Wind Utilities,,53950
+JE-70321,2026-08-28,Service Revenue,Invoice INV-10727 Thistle Apparel,,37700
+JE-70322,2026-08-28,REV-SVC,Invoice INV-10730 Westbrook Analytics,,31100
+JE-70323,2026-08-28,4000 Services Revenue,Invoice INV-10731 Yellowpine Outfitters,,34200
+JE-70324,2026-08-30,4000 Services Revenue,Invoice INV-10708 Sable Energy,,93150
+JE-70325,2026-08-30,REV-SVC,Invoice INV-10715 Granite Peak Construction,,72150
+JE-70326,08/30/2026,Revenue - Services,Invoice INV-10718 Juniper Labs,,55400
+JE-70327,2026-08-30,Professional Services Rev,Invoice INV-10719 Larkspur Education,,55700
+JE-70328,2026-08-30,Service Revenue,Invoice INV-10726 Silverline Auto,,38950
+JE-70329,30-Aug-2026,Professional Services Rev,Invoice INV-10728 Union Square Legal,,41300
+JE-70330,2026-08-30,4000 Services Revenue,Invoice INV-10734 Cobalt Security,,20500
+JE-70331,31-Aug-2026,REV-SVC,Invoice INV-10703 Corvid Manufacturing,,99850
+JE-70332,08/31/2026,4000 Services Revenue,Invoice INV-10713 Bluewater Marine,,87400
+JE-70333,08/31/2026,4000 Services Revenue,Invoice INV-10717 Ironbridge Capital,,62800
+JE-70334,2026-08-31,Service Revenue,Invoice INV-10732 Alder Creek Water,,26900
+JE-70443,2026/8/31,Revenue - Services,Manual JE - accrue Halverson renewal (pending SOW),,186400
+JE-70557,2026-08-31,5000 Delivery Payroll,Delivery payroll run,680944.51,
+JE-70558,2026-08-31,5100 Subcontractors,Subcontractor invoices,206096.53,
+JE-70559,2026-08-31,5200 Hosting,AWS / Databricks usage,20551.1,
+JE-70561,08/31/2026,6000 S&M Payroll,Sales & marketing payroll,91819.59,
+JE-70563,2026/8/31,G&A - Wages,G&A payroll,71927.01,
+JE-70568,2026-08-31,7000 Depreciation & Amortization,Monthly depreciation,45200,
+JE-70569,2026-08-31,Interest - Term Loan,Term loan interest,21800,
+JE-70578,2026-09-01,Rent Expense,Office rent - NYC + Chicago,86500,
+JE-70613,09/01/2026,Rent Expense,Office rent - NYC + Chicago,86500,
+JE-70579,2026-09-05,6300 Software,Software subscriptions,39156.87,
+JE-70335,2026-09-15,Revenue - Services,Invoice INV-10736 Halverson Logistics,,73300
+JE-70336,09/15/2026,Revenue - Services,Invoice INV-10737 Pinecrest Health Partners,,124700
+JE-70337,2026-09-15,Service Revenue,Invoice INV-10754 Ironbridge Capital,,71800
+JE-70338,09/15/2026,REV-SVC,Invoice INV-10758 Nimbus Telecom,,54800
+JE-70339,2026-09-15,Professional Services Rev,Invoice INV-10764 Thistle Apparel,,37300
+JE-70570,09/15/2026,5000 Delivery Payroll,Delivery payroll run,706230.95,
+JE-70574,2026-09-15,Sales Salaries,Sales & marketing payroll,95427.64,
+JE-70576,09/15/2026,6100 G&A Payroll,G&A payroll,75335.56,
+JE-70581,16-Sep-2026,6500 Travel,Client travel,20623.18,
+JE-70580,2026-09-18,Mktg Programs,Events and paid media,31012.29,
+JE-70340,2026-09-20,REV-SVC,Invoice INV-10740 Corvid Manufacturing,,135300
+JE-70341,20-Sep-2026,Professional Services Rev,Invoice INV-10749 Northgate Property,,85400
+JE-70342,2026-09-20,Revenue - Services,Invoice INV-10752 Granite Peak Construction,,71050
+JE-70343,2026-09-20,4000 Services Revenue,Invoice INV-10765 Union Square Legal,,39500
+JE-70344,2026-09-28,4000 Services Revenue,Invoice INV-10746 Kestrel Software,,89350
+JE-70345,2026-09-28,REV-SVC,Invoice INV-10750 Bluewater Marine,,81800
+JE-70346,28-Sep-2026,Service Revenue,Invoice INV-10751 Copperleaf Pharma,,72450
+JE-70347,2026-09-28,Professional Services Rev,Invoice INV-10753 Harbor Point Hotels,,65350
+JE-70348,09/28/2026,4000 Services Revenue,Invoice INV-10760 Prairie Wind Utilities,,45700
+JE-70349,09/28/2026,REV-SVC,Invoice INV-10762 Redstone Aerospace,,43350
+JE-70350,09/28/2026,Service Revenue,Invoice INV-10767 Westbrook Analytics,,36600
+JE-70351,09/28/2026,Revenue - Services,Invoice INV-10769 Alder Creek Water,,26100
+JE-70352,2026-09-29,Service Revenue,Invoice INV-10735 Halverson Logistics,,171000
+JE-70353,29-Sep-2026,Revenue - Services,Invoice INV-10738 Pinecrest Health Partners,,53450
+JE-70354,09/29/2026,REV-SVC,Invoice INV-10757 Maple & Finch,,61350
+JE-70355,29-Sep-2026,Service Revenue,Invoice INV-10759 Orchard Valley Farms,,52950
+JE-70356,09/29/2026,REV-SVC,Invoice INV-10766 Vantage Clinics,,31800
+JE-70357,2026-09-29,Revenue - Services,Invoice INV-10768 Yellowpine Outfitters,,32200
+JE-70358,09/29/2026,4000 Services Revenue,Invoice INV-10770 Beacon Hill Partners,,22750
+JE-70359,2026-09-29,4000 Services Revenue,Invoice INV-10771 Cobalt Security,,24350
+JE-70360,2026-09-30,Revenue - Services,Invoice INV-10739 Brightline Insurance,,176300
+JE-70361,2026-09-30,Professional Services Rev,Invoice INV-10741 Tallgrass Foods,,122550
+JE-70362,2026-09-30,Professional Services Rev,Invoice INV-10742 Meridian Freight,,88500
+JE-70363,2026-09-30,4000 Services Revenue,Invoice INV-10743 Meridian Freight,,37950
+JE-70364,09/30/2026,4000 Services Revenue,Invoice INV-10744 Oakmont Dental Group,,106000
+JE-70365,2026-09-30,Service Revenue,Invoice INV-10745 Sable Energy,,103800
+JE-70366,2026-09-30,Service Revenue,Invoice INV-10747 Ridgeway Bank,,103100
+JE-70367,2026-09-30,4000 Services Revenue,Invoice INV-10748 Lumen Retail,,99150
+JE-70368,2026-09-30,Professional Services Rev,Invoice INV-10755 Juniper Labs,,63050
+JE-70369,2026-09-30,Service Revenue,Invoice INV-10756 Larkspur Education,,59150
+JE-70370,09/30/2026,Revenue - Services,Invoice INV-10761 Quarry Lane Media,,41800
+JE-70371,09/30/2026,Service Revenue,Invoice INV-10763 Silverline Auto,,41800
+JE-70571,09/30/2026,Payroll - Delivery,Delivery payroll run,712132.69,
+JE-70572,2026/9/30,5100 Subcontractors,Subcontractor invoices,228429.23,
+JE-70573,09/30/2026,5200 Hosting,AWS / Databricks usage,24334.0,
+JE-70575,2026-09-30,Sales Salaries,Sales & marketing payroll,90276.49,
+JE-70577,2026-09-30,Admin Salaries,G&A payroll,75106.36,
+JE-70582,2026-09-30,Depreciation,Monthly depreciation,45200,
+JE-70583,2026-09-30,Interest - Term Loan,Term loan interest,21800,
+JE-70592,2026-10-01,6200 Rent,Office rent - NYC + Chicago,86500,
+JE-70593,2026-10-05,SaaS Subscriptions,Software subscriptions,40680.41,
+JE-70372,2026-10-15,Service Revenue,Invoice INV-10772 Halverson Logistics,,151450
+JE-70373,2026-10-15,Service Revenue,Invoice INV-10774 Pinecrest Health Partners,,204950
+JE-70374,15-Oct-2026,REV-SVC,Invoice INV-10775 Brightline Insurance,,166750
+JE-70375,2026/10/15,Revenue - Services,Invoice INV-10778 Meridian Freight,,81000
+JE-70376,2026-10-15,4000 Services Revenue,Invoice INV-10783 Ridgeway Bank,,105350
+JE-70377,2026-10-15,Professional Services Rev,Invoice INV-10790 Ironbridge Capital,,62600
+JE-70378,10/15/2026,Professional Services Rev,Invoice INV-10792 Larkspur Education,,63250
+JE-70379,2026-10-15,4000 Services Revenue,Invoice INV-10797 Quarry Lane Media,,44950
+JE-70380,15-Oct-2026,REV-SVC,Invoice INV-10802 Vantage Clinics,,33150
+JE-70381,2026-10-15,Professional Services Rev,Invoice INV-10806 Beacon Hill Partners,,22450
+JE-70584,2026-10-15,5000 Delivery Payroll,Delivery payroll run,701626.44,
+JE-70588,2026-10-15,6000 S&M Payroll,Sales & marketing payroll,91206.67,
+JE-70590,10/15/2026,6100 G&A Payroll,G&A payroll,72864.72,
+JE-70595,2026-10-16,6500 Travel,Client travel,19844.2,
+JE-70594,2026-10-18,6400 Marketing,Events and paid media,36172.0,
+JE-70382,2026-10-20,Service Revenue,Invoice INV-10785 Northgate Property,,84500
+JE-70383,2026-10-20,Professional Services Rev,Invoice INV-10787 Copperleaf Pharma,,87750
+JE-70384,2026-10-20,Revenue - Services,Invoice INV-10788 Granite Peak Construction,,76300
+JE-70385,10/20/2026,Revenue - Services,Invoice INV-10789 Harbor Point Hotels,,77250
+JE-70386,10/20/2026,4000 Services Revenue,Invoice INV-10793 Maple & Finch,,54800
+JE-70387,2026-10-20,REV-SVC,Invoice INV-10794 Nimbus Telecom,,51050
+JE-70388,2026-10-20,REV-SVC,Invoice INV-10798 Redstone Aerospace,,40650
+JE-70389,2026-10-20,Professional Services Rev,Invoice INV-10803 Westbrook Analytics,,34600
+JE-70390,10/20/2026,REV-SVC,Invoice INV-10807 Cobalt Security,,22050
+JE-70391,28-Oct-2026,REV-SVC,Invoice INV-10773 Halverson Logistics,,64900
+JE-70392,2026-10-28,Professional Services Rev,Invoice INV-10776 Corvid Manufacturing,,148700
+JE-70393,28-Oct-2026,Revenue - Services,Invoice INV-10777 Tallgrass Foods,,126900
+JE-70394,2026-10-28,Service Revenue,Invoice INV-10779 Meridian Freight,,34700
+JE-70395,10/28/2026,4000 Services Revenue,Invoice INV-10781 Sable Energy,,96350
+JE-70396,2026-10-28,Revenue - Services,Invoice INV-10795 Orchard Valley Farms,,55400
+JE-70397,2026/10/28,REV-SVC,Invoice INV-10800 Thistle Apparel,,41850
+JE-70398,2026-10-28,REV-SVC,Invoice INV-10805 Alder Creek Water,,24950
+JE-70399,30-Oct-2026,Professional Services Rev,Invoice INV-10784 Lumen Retail,,91250
+JE-70400,10/30/2026,4000 Services Revenue,Invoice INV-10786 Bluewater Marine,,88700
+JE-70401,2026-10-31,Service Revenue,Invoice INV-10780 Oakmont Dental Group,,103200
+JE-70402,2026/10/31,Professional Services Rev,Invoice INV-10782 Kestrel Software,,100600
+JE-70403,2026-10-31,Professional Services Rev,Invoice INV-10791 Juniper Labs,,60050
+JE-70404,2026-10-31,Service Revenue,Invoice INV-10796 Prairie Wind Utilities,,43800
+JE-70405,31-Oct-2026,Service Revenue,Invoice INV-10799 Silverline Auto,,46300
+JE-70406,2026-10-31,REV-SVC,Invoice INV-10801 Union Square Legal,,37750
+JE-70407,2026/10/31,Professional Services Rev,Invoice INV-10804 Yellowpine Outfitters,,32300
+JE-70585,10/31/2026,COGS Salaries,Delivery payroll run,685959.21,
+JE-70586,2026-10-31,Subcontractor Costs,Subcontractor invoices,231405.64,
+JE-70587,31-Oct-2026,5200 Hosting,AWS / Databricks usage,26788.24,
+JE-70589,10/31/2026,6000 S&M Payroll,Sales & marketing payroll,89478.25,
+JE-70591,2026-10-31,Admin Salaries,G&A payroll,70040.98,
+JE-70596,10/31/2026,7000 Depreciation & Amortization,Monthly depreciation,45200,
+JE-70597,10/31/2026,7100 Interest Expense,Term loan interest,21800,
+JE-70606,2026-11-01,Occupancy,Office rent - NYC + Chicago,86500,
+JE-70607,2026-11-05,SaaS Subscriptions,Software subscriptions,43933.03,
+JE-70408,2026-11-15,Revenue - Services,Invoice INV-10819 Lumen Retail,,98450
+JE-70409,2026-11-15,Revenue - Services,Invoice INV-10823 Granite Peak Construction,,70800
+JE-70410,2026-11-15,Professional Services Rev,Invoice INV-10827 Larkspur Education,,59400
+JE-70411,2026-11-15,Service Revenue,Invoice INV-10829 Nimbus Telecom,,52750
+JE-70598,2026-11-15,5000 Delivery Payroll,Delivery payroll run,706863.83,
+JE-70602,2026-11-15,Sales Salaries,Sales & marketing payroll,93109.69,
+JE-70604,2026-11-15,6100 G&A Payroll,G&A payroll,71314.77,
+JE-70412,11/20/2026,4000 Services Revenue,Invoice INV-10814 Meridian Freight,,116450
+JE-70413,2026-11-20,Service Revenue,Invoice INV-10820 Northgate Property,,91650
+JE-70414,2026-11-20,Service Revenue,Invoice INV-10825 Ironbridge Capital,,73500
+JE-70415,20-Nov-2026,4000 Services Revenue,Invoice INV-10826 Juniper Labs,,68950
+JE-70416,2026/11/20,Service Revenue,Invoice INV-10832 Quarry Lane Media,,51600
+JE-70417,11/20/2026,4000 Services Revenue,Invoice INV-10833 Redstone Aerospace,,40300
+JE-70418,2026-11-20,Professional Services Rev,Invoice INV-10834 Silverline Auto,,45150
+JE-70419,2026/11/20,4000 Services Revenue,Invoice INV-10839 Yellowpine Outfitters,,34550
+JE-70420,11/20/2026,Revenue - Services,Invoice INV-10840 Alder Creek Water,,24550
+JE-70608,21-Nov-2026,Mktg Programs,Events and paid media,50971.81,
+JE-70609,2026/11/25,6500 Travel,Client travel,21623.94,
+JE-70421,28-Nov-2026,4000 Services Revenue,Invoice INV-10808 Halverson Logistics,,185300
+JE-70422,2026-11-28,Service Revenue,Invoice INV-10813 Tallgrass Foods,,136950
+JE-70423,28-Nov-2026,Professional Services Rev,Invoice INV-10817 Kestrel Software,,96850
+JE-70424,2026-11-28,4000 Services Revenue,Invoice INV-10821 Bluewater Marine,,78350
+JE-70425,11/28/2026,Service Revenue,Invoice INV-10824 Harbor Point Hotels,,75850
+JE-70426,28-Nov-2026,4000 Services Revenue,Invoice INV-10828 Maple & Finch,,54300
+JE-70427,11/28/2026,Professional Services Rev,Invoice INV-10837 Vantage Clinics,,32950
+JE-70428,11/29/2026,Professional Services Rev,Invoice INV-10809 Halverson Logistics,,79400
+JE-70429,2026-11-29,Revenue - Services,Invoice INV-10812 Corvid Manufacturing,,123350
+JE-70430,11/29/2026,Professional Services Rev,Invoice INV-10815 Oakmont Dental Group,,123700
+JE-70431,2026-11-29,Service Revenue,Invoice INV-10816 Sable Energy,,103050
+JE-70432,2026-11-29,Professional Services Rev,Invoice INV-10818 Ridgeway Bank,,95300
+JE-70433,2026-11-29,Professional Services Rev,Invoice INV-10830 Orchard Valley Farms,,56700
+JE-70434,11/29/2026,Service Revenue,Invoice INV-10831 Prairie Wind Utilities,,50650
+JE-70435,29-Nov-2026,Service Revenue,Invoice INV-10835 Thistle Apparel,,39650
+JE-70436,2026-11-29,Professional Services Rev,Invoice INV-10841 Beacon Hill Partners,,22000
+JE-70437,2026-11-29,Professional Services Rev,Invoice INV-10842 Cobalt Security,,22150
+JE-70438,2026-11-30,4000 Services Revenue,Invoice INV-10810 Pinecrest Health Partners,,194500
+JE-70439,2026/11/30,Professional Services Rev,Invoice INV-10811 Brightline Insurance,,153200
+JE-70440,2026-11-30,Revenue - Services,Invoice INV-10822 Copperleaf Pharma,,74800
+JE-70441,2026/11/30,Revenue - Services,Invoice INV-10836 Union Square Legal,,38450
+JE-70442,2026-11-30,Revenue - Services,Invoice INV-10838 Westbrook Analytics,,32600
+JE-70599,2026-11-30,COGS Salaries,Delivery payroll run,704436.37,
+JE-70600,11/30/2026,Contract Labor - COGS,Subcontractor invoices,236609.35,
+JE-70601,11/30/2026,5200 Hosting,AWS / Databricks usage,29893.79,
+JE-70603,11/30/2026,6000 S&M Payroll,Sales & marketing payroll,90940.35,
+JE-70605,2026-11-30,Admin Salaries,G&A payroll,72869.09,
+JE-70610,11/30/2026,7000 Depreciation & Amortization,Monthly depreciation,45200,
+JE-70611,2026-11-30,7100 Interest Expense,Term loan interest,21800,
+JE-70612,2026-11-30,Contract Labor - COGS,Subcontractor invoices,236609.35,

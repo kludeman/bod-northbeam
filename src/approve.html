@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northbeam baseline: approval</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#1b2430; --muted:#5b6675; --line:#d9dee5; --bg:#f6f7f9; --card:#fff; --ok:#1d7a46; --warn:#b4540a; --bad:#b3261e; --accent:#1f4f8f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 -apple-system,Segoe UI,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); padding-bottom:150px; }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:14px 24px; position:sticky; top:0; z-index:5; }
+  header h1 { margin:0; font-size:18px; }
+  header .sub { color:var(--muted); font-size:13px; }
+  main { max-width:1180px; margin:0 auto; padding:16px 24px; }
+  h2 { font-size:16px; margin:28px 0 8px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin:10px 0; }
+  .card.blank { border-left:4px solid var(--bad); }
+  .card.ok { border-left:4px solid var(--ok); }
+  .muted { color:var(--muted); }
+  .small { font-size:12px; }
+  table { border-collapse:collapse; width:100%; margin:8px 0; }
+  th,td { text-align:left; padding:5px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; color:var(--muted); font-weight:600; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  input.date { width:9.5em; }
+  .line { display:flex; gap:10px; align-items:center; padding:4px 0; border-bottom:1px solid var(--line); }
+  .line .lab { flex:1; }
+  .bad { color:var(--bad); font-size:12px; }
+  .warn { background:#fff6ea; border:1px solid var(--warn); border-radius:6px; padding:6px 10px; margin:6px 0; color:var(--warn); }
+  .badge { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; font-weight:600; }
+  .rec { background:#e6f3ec; color:var(--ok); }
+  .norec { background:#fdeceb; color:var(--bad); }
+  .tag { background:#eef1f5; color:var(--muted); }
+  .opt { display:block; padding:6px 8px; border:1px solid var(--line); border-radius:6px; margin:4px 0; cursor:pointer; }
+  .opt.sel { border-color:var(--accent); background:#eef4fb; }
+  .opt input { margin-right:8px; }
+  .why { color:var(--muted); font-size:12px; margin-left:26px; }
+  select, input[type=text] { font:inherit; padding:4px 6px; border:1px solid var(--line); border-radius:5px; }
+  tr.review td { background:#fff6ea; }
+  .note { margin-top:6px; width:100%; }
+  footer { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--line); padding:10px 24px; z-index:6; }
+  footer .inner { max-width:1180px; margin:0 auto; display:flex; gap:16px; align-items:flex-start; }
+  footer ul { margin:0; padding-left:18px; max-height:70px; overflow:auto; font-size:12px; color:var(--bad); flex:1; }
+  button { font:inherit; padding:8px 18px; border:0; border-radius:6px; background:var(--accent); color:#fff; cursor:pointer; }
+  button:disabled { background:#aeb7c4; cursor:not-allowed; }
+  button.link { background:none; color:var(--accent); padding:0; text-decoration:underline; }
+  .approved { background:#e6f3ec; border:1px solid var(--ok); border-radius:8px; padding:12px 16px; margin:12px 0; }
+  details summary { cursor:pointer; color:var(--accent); }
+  code { background:#eef1f5; padding:1px 4px; border-radius:3px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Northbeam baseline: approve the mapping and decisions</h1>
+  <div class="sub" id="sub">Loading...</div>
+</header>
+<main id="main"></main>
+<footer><div class="inner" id="foot"></div></footer>
+
+<script>
+"use strict";
+// Everything from the server is rendered as text nodes. The data files are untrusted, so no markup is ever built from them.
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const k of kids.flat(Infinity)) { if (k == null || k === false) continue; e.append(k.nodeType ? k : document.createTextNode(String(k))); }
+  return e;
+}
+// replaceChildren does not flatten arrays; h() does. Use fill() wherever a list of nodes is passed.
+function fill(el, ...kids) { el.replaceChildren(...kids.flat(Infinity).filter(k => k != null && k !== false)); }
+let S = null, TOKEN = null, saveTimer = null;
+
+async function api(path, body) {
+  const opt = body === undefined ? {} : { method: "POST", headers: { "X-Token": TOKEN, "Content-Type": "application/json" }, body: JSON.stringify(body) };
+  const r = await fetch(path, opt);
+  return { status: r.status, data: await r.json() };
+}
+async function load() { const r = await api("/api/state"); S = r.data; TOKEN = S.token; render(); }
+
+function activeLines(it) { return (it.lines_when == null || it.current.choice === it.lines_when) ? it.lines : []; }
+function itemDone(it) {
+  if (it.options.length && !it.current.choice) return false;
+  return activeLines(it).every(l => !!it.current.lines[l.key]);
+}
+function pending() { return S.items.filter(i => !itemDone(i)).length + S.mapping.filter(m => !m.current.bucket || !m.current.sub_bucket).length; }
+const money = v => { const n = Number(v); return (v === "" || v == null || isNaN(n)) ? (v ?? "") : n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    const payload = { mapping: {}, decisions: {}, notes: {} };
+    S.mapping.forEach(m => payload.mapping[m.label] = m.current);
+    S.items.forEach(i => { payload.decisions[i.id] = i.current; payload.notes[i.id] = i.note || ""; });
+    const r = await api("/api/save", payload);
+    // Take only the server's verdict. Replacing S would orphan the objects the cards are editing, and every later edit would be lost.
+    if (r.status === 200) { S.problems = r.data.problems; S.warnings = r.data.warnings; S.stats = r.data.stats; renderFoot(); renderSub(); }
+  }, 250);
+}
+
+function optLabel(it, o) {
+  if (o.startsWith("merge_into:")) return "Same customer: merge into '" + o.slice(11) + "'";
+  const m = {
+    keep_separate: "Keep them as separate customers",
+    reconciling_item: "Keep it in the GL and show it as a known reconciling item",
+    exclude_from_gl_side: "Exclude it from the GL side of the reconciliation",
+    enter_dates: "Enter the paid date for each invoice (preferred)",
+    exclude_from_receivables: "Workaround: leave these invoices out of receivables",
+    treat_as_unpaid: "Workaround: treat these invoices as unpaid",
+    keep_earlier_only: "Keep the earlier entry, drop the later",
+    keep: "Keep: a real posting", drop: "Drop: a duplicate", map: "Map to the billing customer", leave: "Leave unmapped",
+    confirm_quarantine: "Yes, quarantine it", not_an_injection: "No, it is ordinary text",
+    accept_as_is: "Accept these rows as they are", correct_in_source: "The source needs correcting first"
+  };
+  return m[o] || o;
+}
+
+const NUM = new Set(["debit", "credit", "amount"]);
+function entriesTable(it) {
+  if (!it.entries || !it.entries.length) return null;
+  const gl = it.entries[0].source === "gl";
+  const cols = gl ? ["entry_id", "date", "account", "description", "debit", "credit"] : ["invoice_id", "customer", "invoice_date", "amount", "status", "paid_date"];
+  return h("div", {}, h("div", { class: "small muted" }, "The entries as they appear in the source file:"),
+    h("table", {}, h("tr", {}, cols.map(c => h("th", { class: NUM.has(c) ? "num" : "" }, c))),
+      it.entries.map(e => h("tr", {}, cols.map(c => h("td", { class: NUM.has(c) ? "num" : "" }, NUM.has(c) ? money(e[c]) : (e[c] ?? "")))))));
+}
+function readingsTable(it) {
+  const rows = Object.keys(it.readings || {});
+  if (!rows.length) return null;
+  const byId = Object.fromEntries((it.entries || []).map(e => [e.entry_id, e]));
+  return h("div", {}, h("div", { class: "small muted" }, "What the file says, how it reads as US month/day/year, and what the neighbouring entries suggest:"),
+    h("table", {}, h("tr", {}, ["Entry", "Description", "Date in the file", "Reads as (month/day)", "Would read as (day/month)", "Neighbouring IDs point to", "Monthly pattern points to", "Verdict"].map(c => h("th", {}, c))),
+      rows.map(r => { const x = it.readings[r], e = byId[r] || {};
+        return h("tr", {}, h("td", {}, r), h("td", {}, e.description || "", " (", e.account || "", ")"), h("td", {}, e.date || ""),
+          h("td", {}, x["as_M/D/Y"]), h("td", {}, x["as_D/M/Y"]), h("td", {}, x.id_neighbours || ""), h("td", {}, x.cadence || ""), h("td", {}, x.verdict)); })));
+}
+
+function lineRow(it, l, draw) {
+  const cur = it.current.lines;
+  if (l.input === "date") {
+    const bad = cur[l.key] && !/^\d{4}-\d{2}-\d{2}$/.test(cur[l.key]);
+    return h("div", { class: "line" }, h("span", { class: "lab" }, l.label),
+      h("input", { type: "date", class: "date", value: cur[l.key] || "", min: l.min || false, max: l.max || false,
+        onchange: ev => { cur[l.key] = ev.target.value; draw(); scheduleSave(); } }),
+      l.min || l.max ? h("span", { class: "small muted" }, (l.min ? "on/after " + l.min : "") + (l.min && l.max ? ", " : "") + (l.max ? "on/before " + l.max : "")) : null,
+      bad ? h("span", { class: "bad" }, "YYYY-MM-DD") : null);
+  }
+  return h("div", { class: "line" }, h("span", { class: "lab" }, l.label),
+    l.options.map(o => h("label", { class: "opt" + (cur[l.key] === o ? " sel" : ""), style: "margin:0" },
+      h("input", { type: "radio", name: it.id + "-" + l.key, checked: cur[l.key] === o ? "" : false, onchange: () => { cur[l.key] = o; draw(); scheduleSave(); } }),
+      optLabel(it, o))));
+}
+
+function itemCard(it) {
+  const cardEl = h("div", { class: "card" });
+  const draw = () => {
+    cardEl.className = "card " + (itemDone(it) ? "ok" : "blank");
+    const hasRec = it.has_recommendation;
+    const lines = activeLines(it);
+    const allDropped = it.category === "duplicate_content" && it.lines.every(l => it.current.lines[l.key] === "drop");
+    fill(cardEl,
+      h("div", {}, h("b", {}, it.id + " · " + it.topic), " ", h("span", { class: "badge tag" }, "from " + it.finding)),
+      h("p", {}, h("b", {}, "You need to: "), it.you_need_to),
+      hasRec ? h("p", {}, h("span", { class: "badge rec" }, it.recommended ? "Recommended: " + optLabel(it, it.recommended) : "Pre-filled with the recommendation"), " ", h("span", { class: "muted" }, it.recommendation_reason || ""))
+             : h("p", {}, h("span", { class: "badge norec" }, "No clear leaning"), " ", h("span", { class: "muted" }, "your call; nothing is pre-selected")),
+      readingsTable(it), entriesTable(it),
+      (!it.entries || !it.entries.length) ? h("ul", {}, it.evidence.map(e => h("li", { class: "small" }, e))) : null,
+      it.options.map(o => h("label", { class: "opt" + (it.current.choice === o ? " sel" : "") },
+        h("input", { type: "radio", name: it.id, checked: it.current.choice === o ? "" : false, onchange: () => { it.current.choice = o; draw(); scheduleSave(); renderFoot(); renderSub(); } }),
+        optLabel(it, o), o === it.recommended ? h("span", { class: "badge rec", style: "margin-left:8px" }, "recommended") : null)),
+      lines.map(l => lineRow(it, l, () => { draw(); renderFoot(); renderSub(); })),
+      allDropped ? h("div", { class: "warn" }, "Both entries are marked as not real, so both postings will be removed. Is that intended?") : null,
+      h("input", { type: "text", class: "note", placeholder: "Optional note", value: it.note || "", oninput: ev => { it.note = ev.target.value; scheduleSave(); } })
+    );
+  };
+  draw();
+  return cardEl;
+}
+
+function mappingTable() {
+  const subSel = (m) => {
+    const s = h("select", { onchange: ev => { m.current.sub_bucket = ev.target.value; scheduleSave(); renderFoot(); renderSub(); } },
+      h("option", { value: "" }, "choose..."), (S.buckets[m.current.bucket] || []).map(x => h("option", { value: x, selected: m.current.sub_bucket === x ? "" : false }, x)));
+    return s;
+  };
+  const rows = [...S.mapping].sort((a, b) => (b.needs_review - a.needs_review));
+  return h("table", {}, h("tr", {}, ["Account label", "Lines", "Debits", "Credits", "What the lines say", "Model's view", "Bucket", "Sub-bucket"].map(c => h("th", { class: ["Lines", "Debits", "Credits"].includes(c) ? "num" : "" }, c))),
+    rows.map(m => {
+      const tr = h("tr", { class: m.needs_review ? "review" : "" });
+      const sub = h("td", {}, subSel(m));
+      const bsel = h("select", { onchange: ev => { m.current.bucket = ev.target.value; m.current.sub_bucket = ""; sub.replaceChildren(subSel(m)); scheduleSave(); renderFoot(); renderSub(); } },
+        h("option", { value: "" }, "choose..."), Object.keys(S.buckets).map(b => h("option", { value: b, selected: m.current.bucket === b ? "" : false }, b)));
+      tr.append(h("td", {}, h("b", {}, m.label), m.needs_review ? h("div", { class: "badge norec" }, "needs your choice") : null,
+                  m.needs_review && m.bucket ? h("div", { class: "small" }, "Mapper proposed: " + m.bucket + " / " + m.sub_bucket) : null,
+                  m.verifier_suggests ? h("div", { class: "small" }, "Verifier suggests: " + m.verifier_suggests) : null),
+        h("td", { class: "num" }, m.lines), h("td", { class: "num" }, money(m.debit_total)), h("td", { class: "num" }, money(m.credit_total)),
+        h("td", { class: "small" }, (m.sample_descriptions || []).join("; ")),
+        h("td", { class: "small" }, m.rationale, m.code_check ? h("div", {}, h("b", {}, "Computed: "), m.code_check) : null, m.verifier_note ? h("div", { class: "muted" }, "Verifier model: " + m.verifier_note) : null),
+        h("td", {}, bsel), sub);
+      return tr;
+    }));
+}
+
+function renderSub() {
+  const p = pending();
+  document.getElementById("sub").textContent = "Run " + S.run_id + " · " + S.items.length + " decisions, " + S.mapping.length + " account labels · " +
+    (S.approved ? "APPROVED" : p ? p + " still need your choice" : "all answered, ready to approve");
+}
+
+function renderFoot() {
+  const f = document.getElementById("foot");
+  if (S.approved) { f.replaceChildren(h("div", {}, "Approved. Close this page, then run: ", h("code", {}, "run.py resume <run folder>")), h("button", { class: "link", onclick: reopen }, "Re-open for changes")); return; }
+  const name = h("input", { type: "text", id: "who", placeholder: "Your name", value: (document.getElementById("who") || {}).value || "", oninput: () => { btn.disabled = !!S.problems.length || !name.value.trim(); } });
+  const btn = h("button", { onclick: approve }, "Approve");
+  btn.disabled = !!S.problems.length || !name.value.trim();
+  f.replaceChildren(
+    h("div", { style: "flex:1" }, S.problems.length ? h("div", {}, h("b", {}, S.problems.length + " thing(s) left before you can approve:"), h("ul", {}, S.problems.map(p => h("li", {}, p)))) : h("b", { style: "color:var(--ok)" }, "Everything is answered. Approving freezes this mapping and these decisions, and records your name, the time and a content hash.")),
+    h("div", {}, name, " ", btn));
+}
+async function approve() {
+  const r = await api("/api/approve", { approved_by: document.getElementById("who").value });
+  if (r.status === 200) { const keep = S.token; S = r.data; S.token = keep; render(); } else { alert((r.data.problems || [r.data.error]).join("\n")); }
+}
+async function reopen() { const r = await api("/api/reopen", {}); const keep = S.token; S = r.data; S.token = keep; render(); }
+
+function render() {
+  const m = document.getElementById("main");
+  fill(m,
+    S.approved ? h("div", { class: "approved" }, h("b", {}, "Approved by " + S.approved.approved_by), " at " + S.approved.approved_at, h("div", { class: "small" }, "Content hash: " + S.approved.sha256),
+      h("div", { class: "small" }, "Accepted unchanged: " + (S.approved.stats.mapping_accepted_unchanged + S.approved.stats.decisions_accepted_unchanged) + " · edited by you: " + (S.approved.stats.mapping_edited + S.approved.stats.decisions_edited) + " · filled in by you: " + (S.approved.stats.mapping_filled_by_you + S.approved.stats.decisions_filled_by_you))) : null,
+    h("h2", {}, "A. Decisions"),
+    h("p", { class: "muted" }, "Pre-selected answers follow the recommendation. Red cards have no clear leaning and need your choice. Nothing is calculated until you approve."),
+    S.items.map(itemCard),
+    h("h2", {}, "B. Account mapping"),
+    h("p", { class: "muted" }, "Every GL account label needs a KPI bucket. Highlighted rows need your choice; the rest were proposed with high confidence and checked by code."),
+    mappingTable(),
+    h("h2", {}, "C. KPI definitions the calculation will use (read-only)"),
+    h("details", {}, h("summary", {}, "Show definitions"), h("table", {}, Object.entries(S.field_mapping).map(([k, v]) => h("tr", {}, h("td", {}, h("b", {}, k)), h("td", {}, v))))),
+    h("h2", {}, "For information (no action)"),
+    h("ul", {}, S.for_information.map(i => h("li", { class: "small" }, "[" + i.handling + "] " + i.id + " " + i.source + ": " + i.summary + (i.rows.length ? " Rows: " + i.rows.join(", ") + (i.more_rows ? " (+" + i.more_rows + " more)" : "") : ""))))
+  );
+  renderSub(); renderFoot();
+}
+load();
+</script>
+</body>
+</html>

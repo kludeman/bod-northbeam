@@ -1,0 +1,570 @@
+{
+  "agent": "mapper",
+  "payload": {
+    "buckets": {
+      "revenue": [
+        "services_revenue"
+      ],
+      "cost_of_delivery": [
+        "delivery_payroll",
+        "subcontractors",
+        "hosting"
+      ],
+      "operating_expense": [
+        "sales_marketing_payroll",
+        "ga_payroll",
+        "rent",
+        "software",
+        "marketing",
+        "travel",
+        "other_opex"
+      ],
+      "excluded_from_ebitda": [
+        "depreciation_amortization",
+        "interest",
+        "taxes"
+      ],
+      "unmapped": [
+        "none"
+      ]
+    },
+    "kpi_definitions": {
+      "revenue": "Services revenue recognised in the month.",
+      "cost_of_delivery": "Delivery payroll, subcontractors and hosting.",
+      "operating_expense": "Everything else operating, below cost of delivery.",
+      "excluded_from_ebitda": "Depreciation, amortization, interest and taxes.",
+      "gross_margin": "(revenue - cost of delivery) / revenue",
+      "ebitda": "revenue - cost of delivery - operating expenses"
+    },
+    "feedback_from_verifier": null,
+    "labels": [
+      {
+        "label": "4000 Services Revenue",
+        "lines": 98,
+        "debit_total": "0.00",
+        "credit_total": "6737150.00",
+        "sample_descriptions": [
+          "Invoice INV-10405 Brightline Insurance",
+          "Invoice INV-10406 Corvid Manufacturing",
+          "Invoice INV-10407 Corvid Manufacturing"
+        ]
+      },
+      {
+        "label": "5000 Delivery Payroll",
+        "lines": 5,
+        "debit_total": "3434447.61",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Delivery payroll run"
+        ]
+      },
+      {
+        "label": "5100 Subcontractors",
+        "lines": 4,
+        "debit_total": "832028.26",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Subcontractor invoices"
+        ]
+      },
+      {
+        "label": "5200 Hosting",
+        "lines": 7,
+        "debit_total": "171720.37",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "AWS / Databricks usage"
+        ]
+      },
+      {
+        "label": "6000 S&M Payroll",
+        "lines": 10,
+        "debit_total": "911580.50",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Sales & marketing payroll"
+        ]
+      },
+      {
+        "label": "6100 G&A Payroll",
+        "lines": 10,
+        "debit_total": "728154.72",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "G&A payroll"
+        ]
+      },
+      {
+        "label": "6200 Rent",
+        "lines": 6,
+        "debit_total": "519000.00",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Office rent - NYC + Chicago"
+        ]
+      },
+      {
+        "label": "6300 Software",
+        "lines": 4,
+        "debit_total": "165244.98",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Software subscriptions"
+        ]
+      },
+      {
+        "label": "6400 Marketing",
+        "lines": 6,
+        "debit_total": "243321.56",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Events and paid media"
+        ]
+      },
+      {
+        "label": "6500 Travel",
+        "lines": 8,
+        "debit_total": "139790.79",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Client travel"
+        ]
+      },
+      {
+        "label": "7000 Depreciation & Amortization",
+        "lines": 6,
+        "debit_total": "271200.00",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Monthly depreciation"
+        ]
+      },
+      {
+        "label": "7100 Interest Expense",
+        "lines": 5,
+        "debit_total": "109000.00",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Term loan interest"
+        ]
+      },
+      {
+        "label": "Admin Salaries",
+        "lines": 9,
+        "debit_total": "660808.66",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "G&A payroll"
+        ]
+      },
+      {
+        "label": "COGS Salaries",
+        "lines": 8,
+        "debit_total": "5216647.78",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Delivery payroll run"
+        ]
+      },
+      {
+        "label": "Cloud Hosting COGS",
+        "lines": 5,
+        "debit_total": "127239.07",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "AWS / Databricks usage"
+        ]
+      },
+      {
+        "label": "Contract Labor - COGS",
+        "lines": 8,
+        "debit_total": "1605727.63",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Subcontractor invoices"
+        ]
+      },
+      {
+        "label": "Depreciation",
+        "lines": 6,
+        "debit_total": "271200.00",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Monthly depreciation"
+        ]
+      },
+      {
+        "label": "G&A - Wages",
+        "lines": 5,
+        "debit_total": "363432.92",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "G&A payroll"
+        ]
+      },
+      {
+        "label": "Interest - Term Loan",
+        "lines": 7,
+        "debit_total": "152600.00",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Term loan interest"
+        ]
+      },
+      {
+        "label": "Mktg Programs",
+        "lines": 6,
+        "debit_total": "271904.12",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Events and paid media"
+        ]
+      },
+      {
+        "label": "Occupancy",
+        "lines": 5,
+        "debit_total": "432500.00",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Office rent - NYC + Chicago"
+        ]
+      },
+      {
+        "label": "Payroll - Delivery",
+        "lines": 11,
+        "debit_total": "7256528.50",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Delivery payroll run"
+        ]
+      },
+      {
+        "label": "Professional Services Rev",
+        "lines": 92,
+        "debit_total": "0.00",
+        "credit_total": "6017150.00",
+        "sample_descriptions": [
+          "Invoice INV-10402 Pinecrest Health",
+          "Invoice INV-10414 Kestrel Software",
+          "Invoice INV-10415 Ridgeway Bank"
+        ]
+      },
+      {
+        "label": "REV-SVC",
+        "lines": 82,
+        "debit_total": "0.00",
+        "credit_total": "5678600.00",
+        "sample_descriptions": [
+          "Invoice INV-10401 Halverson Logistics",
+          "Invoice INV-10409 Tallgrass Foods",
+          "Invoice INV-10412 Oakmont Dental Group"
+        ]
+      },
+      {
+        "label": "Rent Expense",
+        "lines": 4,
+        "debit_total": "346000.00",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Office rent - NYC + Chicago"
+        ]
+      },
+      {
+        "label": "Revenue - Services",
+        "lines": 85,
+        "debit_total": "0.00",
+        "credit_total": "6340850.00",
+        "sample_descriptions": [
+          "Invoice INV-10403 Pinecrest Health",
+          "Invoice INV-10408 Tallgrass Foods",
+          "Invoice INV-10420 Granite Peak Construction"
+        ]
+      },
+      {
+        "label": "SaaS Subscriptions",
+        "lines": 2,
+        "debit_total": "84613.44",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Software subscriptions"
+        ]
+      },
+      {
+        "label": "Sales Salaries",
+        "lines": 14,
+        "debit_total": "1288372.61",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Sales & marketing payroll"
+        ]
+      },
+      {
+        "label": "Service Revenue",
+        "lines": 86,
+        "debit_total": "0.00",
+        "credit_total": "5676100.00",
+        "sample_descriptions": [
+          "Invoice INV-10404 Brightline Insurance",
+          "Invoice INV-10411 Meridian Freight",
+          "Invoice INV-10419 Copperleaf Pharma"
+        ]
+      },
+      {
+        "label": "Software & Tools",
+        "lines": 7,
+        "debit_total": "292948.78",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Software subscriptions"
+        ]
+      },
+      {
+        "label": "Subcontractor Costs",
+        "lines": 1,
+        "debit_total": "231405.64",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Subcontractor invoices"
+        ]
+      },
+      {
+        "label": "T&E",
+        "lines": 4,
+        "debit_total": "81910.04",
+        "credit_total": "0.00",
+        "sample_descriptions": [
+          "Client travel"
+        ]
+      }
+    ]
+  },
+  "response": {
+    "mappings": [
+      {
+        "label": "4000 Services Revenue",
+        "bucket": "revenue",
+        "sub_bucket": "services_revenue",
+        "confidence": "high",
+        "rationale": "Label says services revenue, the lines are customer invoices, and the account is entirely credits."
+      },
+      {
+        "label": "5000 Delivery Payroll",
+        "bucket": "cost_of_delivery",
+        "sub_bucket": "delivery_payroll",
+        "confidence": "high",
+        "rationale": "Label and description both say delivery payroll, and the account is debit-only."
+      },
+      {
+        "label": "5100 Subcontractors",
+        "bucket": "cost_of_delivery",
+        "sub_bucket": "subcontractors",
+        "confidence": "high",
+        "rationale": "Label and description refer to subcontractor invoices, and the account is debit-only."
+      },
+      {
+        "label": "5200 Hosting",
+        "bucket": "cost_of_delivery",
+        "sub_bucket": "hosting",
+        "confidence": "high",
+        "rationale": "Label says hosting and the description is AWS / Databricks usage, with debits only."
+      },
+      {
+        "label": "6000 S&M Payroll",
+        "bucket": "operating_expense",
+        "sub_bucket": "sales_marketing_payroll",
+        "confidence": "high",
+        "rationale": "Label and description both say sales and marketing payroll, and the account is debit-only."
+      },
+      {
+        "label": "6100 G&A Payroll",
+        "bucket": "operating_expense",
+        "sub_bucket": "ga_payroll",
+        "confidence": "high",
+        "rationale": "Label and description both say G&A payroll, and the account is debit-only."
+      },
+      {
+        "label": "6200 Rent",
+        "bucket": "operating_expense",
+        "sub_bucket": "rent",
+        "confidence": "high",
+        "rationale": "Label says rent and the description is office rent, with debits only."
+      },
+      {
+        "label": "6300 Software",
+        "bucket": "operating_expense",
+        "sub_bucket": "software",
+        "confidence": "high",
+        "rationale": "Label says software and the description is software subscriptions, with debits only."
+      },
+      {
+        "label": "6400 Marketing",
+        "bucket": "operating_expense",
+        "sub_bucket": "marketing",
+        "confidence": "high",
+        "rationale": "Label says marketing and the description is events and paid media, with debits only."
+      },
+      {
+        "label": "6500 Travel",
+        "bucket": "operating_expense",
+        "sub_bucket": "travel",
+        "confidence": "high",
+        "rationale": "Label says travel and the description is client travel, with debits only."
+      },
+      {
+        "label": "7000 Depreciation & Amortization",
+        "bucket": "excluded_from_ebitda",
+        "sub_bucket": "depreciation_amortization",
+        "confidence": "high",
+        "rationale": "Label and description both say depreciation, and the account is debit-only."
+      },
+      {
+        "label": "7100 Interest Expense",
+        "bucket": "excluded_from_ebitda",
+        "sub_bucket": "interest",
+        "confidence": "high",
+        "rationale": "Label says interest expense and the description is term loan interest, with debits only."
+      },
+      {
+        "label": "Admin Salaries",
+        "bucket": "operating_expense",
+        "sub_bucket": "ga_payroll",
+        "confidence": "high",
+        "rationale": "Description is G&A payroll, which matches administrative salaries, and the account is debit-only."
+      },
+      {
+        "label": "COGS Salaries",
+        "bucket": "cost_of_delivery",
+        "sub_bucket": "delivery_payroll",
+        "confidence": "high",
+        "rationale": "Description is the delivery payroll run and the label points to cost of goods sold salaries, with debits only."
+      },
+      {
+        "label": "Cloud Hosting COGS",
+        "bucket": "cost_of_delivery",
+        "sub_bucket": "hosting",
+        "confidence": "high",
+        "rationale": "Label says cloud hosting and the description is AWS / Databricks usage, with debits only."
+      },
+      {
+        "label": "Contract Labor - COGS",
+        "bucket": "cost_of_delivery",
+        "sub_bucket": "subcontractors",
+        "confidence": "high",
+        "rationale": "Description is subcontractor invoices and the label says contract labor in cost of goods sold, with debits only."
+      },
+      {
+        "label": "Depreciation",
+        "bucket": "excluded_from_ebitda",
+        "sub_bucket": "depreciation_amortization",
+        "confidence": "high",
+        "rationale": "Label and description both say depreciation, and the account is debit-only."
+      },
+      {
+        "label": "G&A - Wages",
+        "bucket": "operating_expense",
+        "sub_bucket": "ga_payroll",
+        "confidence": "high",
+        "rationale": "Label says G&A wages and the description is G&A payroll, with debits only."
+      },
+      {
+        "label": "Interest - Term Loan",
+        "bucket": "excluded_from_ebitda",
+        "sub_bucket": "interest",
+        "confidence": "high",
+        "rationale": "Label and description both refer to term loan interest, and the account is debit-only."
+      },
+      {
+        "label": "Mktg Programs",
+        "bucket": "operating_expense",
+        "sub_bucket": "marketing",
+        "confidence": "high",
+        "rationale": "Label is marketing programs and the description is events and paid media, with debits only."
+      },
+      {
+        "label": "Occupancy",
+        "bucket": "operating_expense",
+        "sub_bucket": "rent",
+        "confidence": "high",
+        "rationale": "Occupancy matches the description of office rent, and the account is debit-only."
+      },
+      {
+        "label": "Payroll - Delivery",
+        "bucket": "cost_of_delivery",
+        "sub_bucket": "delivery_payroll",
+        "confidence": "high",
+        "rationale": "Label and description both say delivery payroll, and the account is debit-only."
+      },
+      {
+        "label": "Professional Services Rev",
+        "bucket": "revenue",
+        "sub_bucket": "services_revenue",
+        "confidence": "high",
+        "rationale": "Label says services revenue, the lines are customer invoices, and the account is entirely credits."
+      },
+      {
+        "label": "REV-SVC",
+        "bucket": "revenue",
+        "sub_bucket": "services_revenue",
+        "confidence": "high",
+        "rationale": "Abbreviated label for service revenue, the lines are customer invoices, and the account is entirely credits."
+      },
+      {
+        "label": "Rent Expense",
+        "bucket": "operating_expense",
+        "sub_bucket": "rent",
+        "confidence": "high",
+        "rationale": "Label says rent and the description is office rent, with debits only."
+      },
+      {
+        "label": "Revenue - Services",
+        "bucket": "revenue",
+        "sub_bucket": "services_revenue",
+        "confidence": "high",
+        "rationale": "Label says services revenue, the lines are customer invoices, and the account is entirely credits."
+      },
+      {
+        "label": "SaaS Subscriptions",
+        "bucket": "operating_expense",
+        "sub_bucket": "software",
+        "confidence": "high",
+        "rationale": "Description is software subscriptions and the label says SaaS subscriptions, with debits only."
+      },
+      {
+        "label": "Sales Salaries",
+        "bucket": "operating_expense",
+        "sub_bucket": "sales_marketing_payroll",
+        "confidence": "high",
+        "rationale": "Description is sales and marketing payroll and the label says sales salaries, with debits only."
+      },
+      {
+        "label": "Service Revenue",
+        "bucket": "revenue",
+        "sub_bucket": "services_revenue",
+        "confidence": "high",
+        "rationale": "Label says service revenue, the lines are customer invoices, and the account is entirely credits."
+      },
+      {
+        "label": "Software & Tools",
+        "bucket": "operating_expense",
+        "sub_bucket": "software",
+        "confidence": "high",
+        "rationale": "Label says software and the description is software subscriptions, with debits only."
+      },
+      {
+        "label": "Subcontractor Costs",
+        "bucket": "cost_of_delivery",
+        "sub_bucket": "subcontractors",
+        "confidence": "high",
+        "rationale": "Label and description both refer to subcontractors, and the account is debit-only."
+      },
+      {
+        "label": "T&E",
+        "bucket": "operating_expense",
+        "sub_bucket": "travel",
+        "confidence": "high",
+        "rationale": "T&E means travel and entertainment, the description is client travel, and the account is debit-only."
+      }
+    ],
+    "summary": "Every label has a clear name, a matching description and the expected debit or credit side, so I am confident in all of them. Several labels share a description and are mapped to the same bucket as different names for one account, such as the revenue labels, the delivery payroll labels and the depreciation labels. A person might glance at Occupancy and T&E, since their names are less literal, and at Admin Salaries and Sales Salaries, which I placed in operating expense payroll based on their descriptions. No instructions were found in the data."
+  }
+}
