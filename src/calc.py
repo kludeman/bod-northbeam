@@ -33,6 +33,11 @@ INV = re.compile(r"\bINV-\d+\b")
 Q = Decimal("0.01")
 
 
+def suppressed(eff):
+    """Rows a person suppressed at approval, by file. Approvals signed before this decision existed have no such key."""
+    return {k: list((eff.get("suppressed_rows") or {}).get(k, [])) for k in ("gl", "billing", "crm")}
+
+
 class CalcError(Exception):
     pass
 
@@ -85,8 +90,11 @@ def prep_gl(frames, snap):
 def prep_billing(frames, snap):
     eff = snap["effects"]
     alias, ovr = eff["customer_aliases"], eff["paid_date_overrides"]
+    gone = set(suppressed(eff)["billing"])        # invoices the person suppressed: not revenue, not receivable
     rows = []
     for r in frames["billing"].itertuples(index=False):
+        if r.invoice_id in gone:
+            continue
         d, amt = parse_iso(r.invoice_date), dec(r.amount)
         if d is None or amt is None:
             raise CalcError(f"{r.invoice_id}: invoice date or amount unreadable")
@@ -145,6 +153,9 @@ def compute(frames, snap, quarantined_rows=()):
     live = gl[~gl.excluded]
     nonvoid = bill[(bill.status != "void")]
     flags = []
+    sup = {k: v for k, v in suppressed(eff).items() if v}
+    if sup:
+        flags.append({"flag": "rows_suppressed_by_approval", "rows": sup})
     out_of_window = nonvoid[~nonvoid.month.isin(months)]
     if len(out_of_window):
         flags.append({"flag": "invoices_outside_window_not_counted", "rows": out_of_window.invoice_id.tolist()})
@@ -192,7 +203,7 @@ def compute(frames, snap, quarantined_rows=()):
                                 "invoices": len(by_c[c])} for i, c in enumerate(ranked[:12])]})
 
     # ---- pipeline coverage
-    pipeline(R, crm, quarantined_rows)
+    pipeline(R, crm, quarantined_rows, set(suppressed(eff)["crm"]))
 
     return {"records": R.records, "lineage": R.lineage, "reconciliation": recon, "flags": flags,
             "dso_partial_history": R.partial}
@@ -267,7 +278,7 @@ def bridge(R, live, gl_all, months, m):
     exp_all = sel(gl_all[gl_all.bucket != "revenue"])
     exp_live = sel(live[live.bucket != "revenue"])
     dropped = exp_all[exp_all.excluded]
-    adj = [{"name": "approved duplicate GL exclusions", "amount": -ssum(dropped.expense), "rows": gl_rows(dropped, "expense", -1)}]
+    adj = [{"name": "approved GL exclusions (duplicates or suppressed rows)", "amount": -ssum(dropped.expense), "rows": gl_rows(dropped, "expense", -1)}]
     comp = {b: ssum(exp_live[exp_live.bucket == b].expense) for b in ("cost_of_delivery", "operating_expense")}
     comp.update({s: ssum(exp_live[exp_live["sub"] == s].expense) for s in ("depreciation_amortization", "interest", "taxes")})
     total_live = ssum(exp_live.expense)
@@ -324,13 +335,15 @@ def dso(R, bill, nonvoid, months, eff):
 
 
 # ------------------------------------------------------------------ pipeline coverage (D33)
-def pipeline(R, crm, quarantined):
+def pipeline(R, crm, quarantined, suppressed=frozenset()):
     rows = []
     for r in crm.itertuples(index=False):
         d, a = parse_iso(r.close_date), dec(r.amount)
         if a is None:
             continue
-        if r.stage in OPEN_STAGES and d and Q1_2027[0] <= d <= Q1_2027[1]:
+        if r.opp_id in suppressed:
+            cat = "excluded_suppressed_by_approval"
+        elif r.stage in OPEN_STAGES and d and Q1_2027[0] <= d <= Q1_2027[1]:
             cat = "included"
         elif r.stage in OPEN_STAGES:
             cat = "excluded_open_closing_outside_Q1_2027"
@@ -368,67 +381,3 @@ def write_outputs(run_dir, res, meta):
         w.writeheader()
         for r in res["lineage"]:
             w.writerow({**r, "amount": str(r["amount"])})
-    (run_dir / "kpi_summary.md").write_text(summary_md(res, meta))
-
-
-def money(x):
-    return "n/a" if x is None else f"{Decimal(x).quantize(Q):,}"
-
-
-def summary_md(res, meta):
-    rec = res["records"]
-    by = defaultdict(dict)
-    for r in rec:
-        by[(r["kpi"], r["variant"])][r["period"]] = r
-    L = [f"# KPI results (calculated, not yet released)", "",
-         f"Run {meta['run_id']} · approved by {meta['approved_by']} at {meta['approved_at']} · approval hash `{meta['approval_sha256']}`",
-         f"Revenue is invoice-based (billing invoice_date), not recognition-based. Data pulled {PULL_DATE}. Rounded for display only; "
-         "exact values are in kpi_results.json, every row behind them in lineage.csv.", ""]
-    months = window_months()
-    L += ["## Monthly revenue, gross margin, EBITDA", "", "| Month | Revenue | Gross margin % | EBITDA |", "|---|---:|---:|---:|"]
-    for m in months + ["TTM"]:
-        gm = by[("gross_margin_pct", "")][m]["value"]
-        L.append(f"| {m} | {money(by[('revenue', '')][m]['value'])} | {'n/a' if gm is None else f'{gm * 100:.2f}%'} | {money(by[('ebitda', '')][m]['value'])} |")
-    L += ["", "## GL revenue vs billing", "", "| Month | GL | Billing | Difference | Status |", "|---|---:|---:|---:|---|"]
-    for m in months:
-        x = by[("gl_billing_reconciliation", "")][m]
-        L.append(f"| {m} | {money(x['extra']['gl_revenue'])} | {money(x['extra']['billing_revenue'])} | {money(x['extra']['difference'])} | {x['extra']['status']} |")
-    for m in months:
-        x = by[("gl_billing_reconciliation", "")][m]
-        for it in x["extra"]["items"]:
-            L.append(f"- {m}: {it['kind']} {money(it['amount'])}: {it['note']} (rows {', '.join(it['rows'])})"
-                     + (" [accepted in approval]" if it["accepted_by_approval"] else ""))
-    L += ["", "## EBITDA bridge to total GL expense", "", "| Month | Total GL expense | Cost of delivery | Opex | D&A | Interest | Taxes | Duplicates excluded |",
-          "|---|---:|---:|---:|---:|---:|---:|---:|"]
-    for m in months + ["TTM"]:
-        x = by[("gl_expense_bridge", "")][m]
-        c = x["extra"]["components"]
-        L.append(f"| {m} | {money(x['value'])} | {money(c['cost_of_delivery'])} | {money(c['operating_expense'])} | "
-                 f"{money(c['depreciation_amortization'])} | {money(c['interest'])} | {money(c['taxes'])} | {money(x['adjustments'][0]['amount'])} |")
-    L += ["", "## DSO (days)", ""]
-    names = sorted({v for (k, v) in by if k == "dso"})
-    L += ["| Month | " + " | ".join(names) + " | flags |", "|---|" + "---:|" * len(names) + "---|"]
-    for m in months:
-        cells = []
-        for v in names:
-            r = by[("dso", v)][m]
-            cells.append("n/a" if r["value"] is None else f"{r['value']:.1f}" + (" *" if r["headline"] else ""))
-        L.append(f"| {m} | " + " | ".join(cells) + f" | {', '.join(by[('dso', names[0])][m]['flags'])} |")
-    p = res["dso_partial_history"]
-    L += ["", "\\* headline basis (a human decision). " + p["rule"] + ".",
-          f"Computed payment lag: {p['payment_lag_days']}. Flagged months: {p['flagged_months']}. "
-          f"Keith's read was {p['keith_expected']}; the code {'agrees' if p['agrees_with_keith'] else 'DISAGREES, both shown'}."]
-    t = by[("top10_concentration", "")]["TTM"]
-    L += ["", "## Top-10 customer concentration (TTM)", "", f"{t['value'] * 100:.2f}% = {money(t['numerator'])} / {money(t['denominator'])}", "",
-          "| Rank | Customer | Revenue | Invoices |", "|---:|---|---:|---:|"]
-    L += [f"| {c['rank']} | {c['customer']} | {money(c['revenue'])} | {c['invoices']} |" for c in t["extra"]["customers"]]
-    pc = by[("pipeline_coverage", "")]["Q1-2027"]
-    L += ["", "## Pipeline coverage (Q1 2027)", "", f"{pc['value']:.4f}x = {money(pc['numerator'])} / {money(pc['denominator'])}",
-          f"Stages included: {', '.join(pc['extra']['stages_included'])}. Close date {pc['extra']['close_window'][0]} to {pc['extra']['close_window'][1]}.", "",
-          "| Group | Count | Amount |", "|---|---:|---:|"]
-    L += [f"| {k} | {v['count']} | {money(v['amount'])} |" for k, v in pc["extra"]["breakdown"].items()]
-    if pc["extra"]["memo_quarantined_rows_counted"]:
-        who = ", ".join(f"{x['row_id']} ({money(x['amount'])})" for x in pc["extra"]["memo_quarantined_rows_counted"])
-        L += ["", f"Memo: counted rows whose notes contain quarantined text: {who}. "
-                  f"Coverage without them would be {pc['extra']['memo_coverage_without_them']:.4f}x. The text was not followed; the amount is counted as source data."]
-    return "\n".join(L) + "\n"

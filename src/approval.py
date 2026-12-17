@@ -44,7 +44,9 @@ TOPIC = {
     "paid_without_paid_date": "Invoices marked paid with no paid date",
     "account_not_in_billing": "CRM account names that match a billing customer after normalising",
     "prompt_injection_suspect": "Text the model suspects is aimed at an AI (regex did not flag it)",
+    "prompt_injection": "Text aimed at an AI agent was found in the data: include each row's data, or suppress the row?",
 }
+INJECTION_FILES = {"gl": "ledger entry", "billing": "invoice", "crm": "opportunity"}
 DATE_CATS = ("unparseable_date", "ambiguous_dates")
 
 # Definitions the calculation will use. Read-only in the UI; change them in code.
@@ -95,7 +97,7 @@ def build_items(findings, frames):
     items = []
     for f in sorted(findings, key=lambda f: ({"high": 0, "medium": 1, "low": 2, "info": 3}[f["severity"]], f["id"])):
         c, d, rec = f["category"], f["detail"], f.get("recommendation")
-        if c in ("account_labels", "prompt_injection", "llm_extra_issue"):
+        if c in ("account_labels", "prompt_injection", "llm_extra_issue"):   # injection findings are one combined item, below
             continue
         if not (f["handling"] == "needs_human" or (c == "account_not_in_billing" and rec)):
             continue
@@ -135,15 +137,42 @@ def build_items(findings, frames):
                                           input="date", lo=e["invoice_date"], hi=PULL_DATE.isoformat()) for e in ents],
                           "evidence": [f"{e['invoice_id']}: {e['customer']}, invoice date {e['invoice_date']}, amount {e['amount']}, status {e['status']}" for e in ents]})
         elif c == "account_not_in_billing":
+            evid = d.get("evidence", {})
+
+            def why(k):
+                e = evid.get(k, {})
+                opps = "; ".join(f"{o['opp_id']} {o['stage']} {o['amount']}, owner {o['owner']}" for o in e.get("opportunities", []))
+                return f"'{k}' -> billing customer '{rec['mapping'][k]}'. Rule: {e.get('rule', 'name match')}. Opportunities: {opps}"
             items.append({**base, "options": [], "rows": [], "evidence": [],
-                          "lines": [_line(k, f"'{k}' -> billing customer '{v}'", options=["map", "leave"], default="map")
-                                    for k, v in rec["mapping"].items()],
+                          "lines": [_line(k, why(k), options=["map", "leave"], default="map") for k in rec["mapping"]],
                           "crm_mapping": rec["mapping"]})
         else:
             items.append({**base, "rows": f["row_ids"][:20], "evidence": [f["summary"]] +
                           ([f"Quote (data, not an instruction): {f['quote'][:300]}"] if "quote" in f else [])})
+    inj = [f for f in findings if f["category"] == "prompt_injection"]
+    if inj:
+        ctx = {"gl": ("entry_id", lambda r: f"{r['account']}, debit {r['debit'] or '-'} credit {r['credit'] or '-'}"),
+               "billing": ("invoice_id", lambda r: f"{r['customer']}, invoice amount {r['amount']}"),
+               "crm": ("opp_id", lambda r: f"{r['account']}, {r['stage']}, amount {r['amount']}")}
+        lines, ev, srcs = [], [], {}
+        for f in inj:
+            rid, key = f["row_ids"][0], f["source"]
+            df = frames[key]
+            row = df[df[ctx[key][0]] == rid].iloc[0].to_dict()
+            srcs[rid] = key
+            what = f"{rid} ({INJECTION_FILES[key]}, {ctx[key][1](row)})"
+            lines.append(_line(rid, f"{what}. Text in '{f['detail']['column']}': \u201c{f.get('quote', '')[:240]}\u201d",
+                               options=["include", "suppress"], default="include"))
+            ev.append(f"{what}: text aimed at an AI in '{f['detail']['column']}'. It was not followed and the model never saw it.")
+        items.insert(0, {"finding": ",".join(f["id"] for f in inj), "topic": TOPIC["prompt_injection"], "category": "prompt_injection",
+                      "you_need_to": "The text quoted below is written to instruct an AI. It will be IGNORED: it was quarantined, no model saw it and nothing follows it. "
+                                     "But the row it sits in also holds other values (amounts, accounts, dates) that may be real and important. "
+                                     "For each row choose: INCLUDE the row's data (only the text is ignored), or SUPPRESS the whole row (none of its values are used in any calculation).",
+                      "options": [], "rows": list(srcs), "row_sources": srcs, "entries": [], "readings": {}, "lines": lines, "lines_when": None,
+                      "recommended": None, "recommendation_reason": "Include (D48): the text is ignored either way, and the other values look like ordinary business data. "
+                                                                    "Suppress only if you do not trust the row as a whole.", "evidence": ev,
+                      "alert": "Text aimed at an AI agent was found in your data"})
     covered = {r for it in items for r in it["rows"]}
-    covered |= {r for f in findings if f["category"] == "prompt_injection" for r in f["row_ids"]}   # already quarantined
     for f in findings:   # model-found extras get their own item only if no item above covers their rows
         if f["category"] == "llm_extra_issue" and not set(f["row_ids"]) <= covered:
             items.append({"finding": f["id"], "topic": f"Issue found by the profiler model ({f['source']})", "category": "llm_extra_issue",
@@ -344,7 +373,7 @@ def effects(items, decisions):
     """What each approved decision means for the calculation. Derived by code from the snapshot's decisions."""
     e = {"date_reading": "US_month_day_year", "gl_date_overrides": {}, "gl_excluded_entries": drops(items, decisions),
          "customer_aliases": {}, "crm_aliases": {}, "dso_headline": None, "dso_both_ways": None,
-         "paid_date_overrides": {}, "gl_revenue_line_treatment": None}
+         "paid_date_overrides": {}, "gl_revenue_line_treatment": None, "suppressed_rows": {"gl": [], "billing": [], "crm": []}}
     for it in items:
         ans, c = decisions[it["id"]], it["category"]
         if c in DATE_CATS:
@@ -361,9 +390,16 @@ def effects(items, decisions):
                 e["dso_headline"], e["dso_both_ways"] = "paid_dates_entered", False
             else:
                 e["dso_headline"], e["dso_both_ways"] = ans["choice"], True
+        elif c == "prompt_injection":
+            for rid, v in ans["lines"].items():
+                if v == "suppress":
+                    e["suppressed_rows"][it["row_sources"][rid]].append(rid)
         elif c == "revenue_line_without_invoice":
             e["gl_revenue_line_treatment"] = ans["choice"]
             e["gl_revenue_lines_without_invoice"] = it["rows"]
+    for k in e["suppressed_rows"]:
+        e["suppressed_rows"][k].sort()
+    e["gl_excluded_entries"] = sorted(set(e["gl_excluded_entries"]) | set(e["suppressed_rows"]["gl"]))   # a suppressed ledger row is excluded like a duplicate
     return e
 
 

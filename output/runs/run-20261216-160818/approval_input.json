@@ -131,74 +131,88 @@
   },
   "decisions": {
     "B1": {
+      "choice": "",
+      "lines": {
+        "OPP-3185": "include"
+      }
+    },
+    "B2": {
       "choice": "reconciling_item",
       "lines": {}
     },
-    "B2": {
+    "B3": {
       "choice": "enter_dates",
       "lines": {
-        "INV-10686": "2026-08-20",
-        "INV-10698": "2026-08-19"
+        "INV-10686": "2026-08-14",
+        "INV-10698": "2026-08-20"
       }
     },
-    "B3": {
+    "B4": {
       "choice": "",
       "lines": {
         "JE-70466": "keep",
         "JE-70615": "drop"
       }
     },
-    "B4": {
+    "B5": {
       "choice": "",
       "lines": {
         "JE-70480": "keep",
         "JE-70616": "drop"
       }
     },
-    "B5": {
+    "B6": {
       "choice": "",
       "lines": {
         "JE-70551": "keep",
         "JE-70614": "drop"
       }
     },
-    "B6": {
+    "B7": {
       "choice": "",
       "lines": {
         "JE-70578": "keep",
         "JE-70613": "drop"
       }
     },
-    "B7": {
+    "B8": {
       "choice": "",
       "lines": {
         "JE-70600": "keep",
         "JE-70612": "drop"
       }
     },
-    "B8": {
+    "B9": {
       "choice": "merge_into:Pinecrest Health Partners",
       "lines": {}
     },
-    "B9": {
+    "B10": {
       "choice": "",
       "lines": {
+        "HLG": "map",
         "Halverson Logistics Group, Inc.": "map",
+        "Kestrel": "map",
         "Maple and Finch LLC": "map",
         "Oakmont Dental": "map",
         "Ridgeway Bank N.A.": "map"
       }
+    },
+    "B11": {
+      "choice": "accept_as_is",
+      "lines": {}
     }
   },
   "notes": {
-    "B1": "",
-    "B2": "",
-    "B3": "",
+    "B1": "Sketchy...need to have a serious talk with Marcus Lee about this",
+    "B2": "Accounting approved",
+    "B3": "looked up dates (well, pretend we did) - Keith",
     "B4": "",
     "B5": "",
     "B6": "",
     "B7": "",
-    "B8": "",
-    "B9": ""
+    "B8": "same date same amount I imagine this is a dup?  ",
+    "B9": "",
+    "B10": "",
+    "B11": ""
   }
 }

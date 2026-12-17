@@ -71,6 +71,20 @@ def rec(res, kid):
     return [r for r in res["records"] if r["kpi_id"] == kid][0]
 
 
+@pytest.mark.parametrize("sup", [{"gl": [], "billing": [], "crm": ["O1"]}, {"gl": [], "billing": ["INV-5"], "crm": []}, {"gl": ["JE4"], "billing": [], "crm": []}])
+def test_the_independent_check_applies_suppressions_on_its_own_and_agrees(tmp_path, sup):
+    f = synthetic()
+    s = snap(suppressed_rows=sup, gl_excluded_entries=sorted({"JE7"} | set(sup["gl"])))
+    d, r = tmp_path / "d", tmp_path / "r"
+    d.mkdir(); r.mkdir()
+    write_csvs(d, f)
+    calc.write_outputs(r, calc.compute(f, s, []), {"run_id": "r", "approved_by": "t", "approved_at": "n", "approval_sha256": "x", "inputs": {}, "pull_date": "p"})
+    rep = verify_calc.check(d, s, json.loads((r / "kpi_results.json").read_text()), list(csv.DictReader(open(r / "lineage.csv"))))
+    assert rep["problems"] == []                                                             # two separate implementations agree
+    forgot = verify_calc.check(d, snap(), json.loads((r / "kpi_results.json").read_text()), list(csv.DictReader(open(r / "lineage.csv"))))
+    assert forgot["verdict"] == "mismatch"                                                   # and ignoring the suppression is caught
+
+
 def test_a_changed_value_is_caught_by_link_1_and_by_the_recompute(world):
     rep = tamper(world, lambda res, lin: rec(res, "gross_margin_pct|2025-12|").update(value="0.5"))
     assert rep["verdict"] == "mismatch"

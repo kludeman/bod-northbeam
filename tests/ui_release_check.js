@@ -17,7 +17,8 @@ const byId = {};
 const document = { createElement: t => new El(t), createTextNode: t => new Txt(t), getElementById: id => (byId["main"] && byId["main"].all(e => e.attrs.id === id)[0]) || (byId[id] ??= new El("div")) };
 const errors = [];
 process.on("unhandledRejection", e => errors.push(String(e)));
-new Function("document", "fetch", "alert", js)(document, (p, o) => fetch(`http://127.0.0.1:${port}` + p, o), m => errors.push("alert " + m));
+const location = { href: "", replace(u) { this.href = u; } };
+new Function("document", "fetch", "alert", "location", js)(document, (p, o) => fetch(`http://127.0.0.1:${port}` + p, o), m => errors.push("alert " + m), location);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const find = (pred) => byId["main"].all(pred)[0];
 (async () => {
@@ -29,6 +30,6 @@ const find = (pred) => byId["main"].all(pred)[0];
   out.disabledWithoutName = "disabled" in btn().attrs;
   const name = find(e => e.tag === "input" && e.attrs.type === "text"); name.on.input({ target: { value: who } });
   out.disabledWithNameAndBox = "disabled" in btn().attrs;
-  if (!out.disabledWithNameAndBox) { btn().on.click(); await wait(1200); out.afterText = byId["main"].textContent; }
+  if (!out.disabledWithNameAndBox) { btn().on.click(); await wait(1200); out.redirect = location.href; }
   console.log(JSON.stringify(out));
 })();

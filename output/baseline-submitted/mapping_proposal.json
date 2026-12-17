@@ -115,7 +115,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label says services revenue, the lines are customer invoices, and the account is entirely credits.",
+      "rationale": "Label says services revenue, lines are customer invoices, and the account is entirely credits.",
       "needs_review": false
     },
     {
@@ -138,7 +138,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label and description both say delivery payroll, and the account is debit-only.",
+      "rationale": "Label and the description 'Delivery payroll run' agree, and the account is entirely debits.",
       "needs_review": false
     },
     {
@@ -160,7 +160,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label and description refer to subcontractor invoices, and the account is debit-only.",
+      "rationale": "Label and the description 'Subcontractor invoices' agree, and the account is debit-only.",
       "needs_review": false
     },
     {
@@ -185,7 +185,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label says hosting and the description is AWS / Databricks usage, with debits only.",
+      "rationale": "Label is hosting and the description refers to AWS / Databricks usage; debit-only.",
       "needs_review": false
     },
     {
@@ -213,7 +213,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label and description both say sales and marketing payroll, and the account is debit-only.",
+      "rationale": "Label and the description 'Sales & marketing payroll' agree; debit-only.",
       "needs_review": false
     },
     {
@@ -241,7 +241,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label and description both say G&A payroll, and the account is debit-only.",
+      "rationale": "Label and the description 'G&A payroll' agree; debit-only.",
       "needs_review": false
     },
     {
@@ -265,7 +265,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label says rent and the description is office rent, with debits only.",
+      "rationale": "Label is rent and the description is office rent; debit-only.",
       "needs_review": false
     },
     {
@@ -287,7 +287,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label says software and the description is software subscriptions, with debits only.",
+      "rationale": "Label is software and the description is software subscriptions; debit-only.",
       "needs_review": false
     },
     {
@@ -311,7 +311,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label says marketing and the description is events and paid media, with debits only.",
+      "rationale": "Label is marketing and the description is events and paid media; debit-only.",
       "needs_review": false
     },
     {
@@ -337,7 +337,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label says travel and the description is client travel, with debits only.",
+      "rationale": "Label is travel and the description is client travel; debit-only.",
       "needs_review": false
     },
     {
@@ -361,7 +361,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label and description both say depreciation, and the account is debit-only.",
+      "rationale": "Label and the description 'Monthly depreciation' agree; debit-only.",
       "needs_review": false,
       "code_check": "7000 Depreciation & Amortization, Depreciation have identical line counts and totals but no month in common: the same account under two labels in different months, not a double posting"
     },
@@ -385,7 +385,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label says interest expense and the description is term loan interest, with debits only.",
+      "rationale": "Label is interest expense and the description is term loan interest; debit-only.",
       "needs_review": false
     },
     {
@@ -412,7 +412,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Description is G&A payroll, which matches administrative salaries, and the account is debit-only.",
+      "rationale": "Admin salaries with the description 'G&A payroll', the same as the G&A payroll account under another name; debit-only.",
       "needs_review": false
     },
     {
@@ -438,7 +438,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Description is the delivery payroll run and the label points to cost of goods sold salaries, with debits only.",
+      "rationale": "Description is 'Delivery payroll run' and the label says cost of goods sold salaries; debit-only.",
       "needs_review": false
     },
     {
@@ -461,7 +461,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label says cloud hosting and the description is AWS / Databricks usage, with debits only.",
+      "rationale": "Cloud hosting label with the AWS / Databricks usage description; debit-only.",
       "needs_review": false
     },
     {
@@ -487,7 +487,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Description is subcontractor invoices and the label says contract labor in cost of goods sold, with debits only.",
+      "rationale": "Contract labor in cost of goods sold, with the description 'Subcontractor invoices'; debit-only.",
       "needs_review": false
     },
     {
@@ -511,7 +511,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label and description both say depreciation, and the account is debit-only.",
+      "rationale": "Label and the description 'Monthly depreciation' agree; debit-only.",
       "needs_review": false,
       "code_check": "7000 Depreciation & Amortization, Depreciation have identical line counts and totals but no month in common: the same account under two labels in different months, not a double posting"
     },
@@ -535,7 +535,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label says G&A wages and the description is G&A payroll, with debits only.",
+      "rationale": "G&A wages with the description 'G&A payroll'; debit-only.",
       "needs_review": false
     },
     {
@@ -560,7 +560,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label and description both refer to term loan interest, and the account is debit-only.",
+      "rationale": "Label and the description both refer to term loan interest; debit-only.",
       "needs_review": false
     },
     {
@@ -584,7 +584,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label is marketing programs and the description is events and paid media, with debits only.",
+      "rationale": "Marketing programs with the description 'Events and paid media'; debit-only.",
       "needs_review": false
     },
     {
@@ -607,7 +607,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Occupancy matches the description of office rent, and the account is debit-only.",
+      "rationale": "Occupancy with the description 'Office rent - NYC + Chicago'; debit-only.",
       "needs_review": false
     },
     {
@@ -636,7 +636,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label and description both say delivery payroll, and the account is debit-only.",
+      "rationale": "Label and the description 'Delivery payroll run' agree; debit-only.",
       "needs_review": false
     },
     {
@@ -748,7 +748,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label says services revenue, the lines are customer invoices, and the account is entirely credits.",
+      "rationale": "Services revenue label, customer invoice descriptions, and the account is entirely credits.",
       "needs_review": false
     },
     {
@@ -850,7 +850,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Abbreviated label for service revenue, the lines are customer invoices, and the account is entirely credits.",
+      "rationale": "Abbreviated services revenue label, customer invoice descriptions, and credit-only.",
       "needs_review": false
     },
     {
@@ -872,7 +872,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label says rent and the description is office rent, with debits only.",
+      "rationale": "Rent expense with the description 'Office rent - NYC + Chicago'; debit-only.",
       "needs_review": false
     },
     {
@@ -977,7 +977,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label says services revenue, the lines are customer invoices, and the account is entirely credits.",
+      "rationale": "Services revenue label, customer invoice descriptions, and credit-only.",
       "needs_review": false
     },
     {
@@ -997,7 +997,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Description is software subscriptions and the label says SaaS subscriptions, with debits only.",
+      "rationale": "SaaS subscriptions with the description 'Software subscriptions'; debit-only.",
       "needs_review": false
     },
     {
@@ -1029,7 +1029,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Description is sales and marketing payroll and the label says sales salaries, with debits only.",
+      "rationale": "Sales salaries with the description 'Sales & marketing payroll'; debit-only.",
       "needs_review": false
     },
     {
@@ -1135,7 +1135,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label says service revenue, the lines are customer invoices, and the account is entirely credits.",
+      "rationale": "Service revenue label, customer invoice descriptions, and credit-only.",
       "needs_review": false
     },
     {
@@ -1160,7 +1160,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label says software and the description is software subscriptions, with debits only.",
+      "rationale": "Software and tools with the description 'Software subscriptions'; debit-only.",
       "needs_review": false
     },
     {
@@ -1179,7 +1179,7 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "Label and description both refer to subcontractors, and the account is debit-only.",
+      "rationale": "Label and the description 'Subcontractor invoices' agree; debit-only.",
       "needs_review": false
     },
     {
@@ -1201,9 +1201,9 @@
       "model_confidence": "high",
       "confidence": "high",
       "sign_check": true,
-      "rationale": "T&E means travel and entertainment, the description is client travel, and the account is debit-only.",
+      "rationale": "Travel and entertainment with the description 'Client travel'; debit-only.",
       "needs_review": false
     }
   ],
-  "summary": "Every label has a clear name, a matching description and the expected debit or credit side, so I am confident in all of them. Several labels share a description and are mapped to the same bucket as different names for one account, such as the revenue labels, the delivery payroll labels and the depreciation labels. A person might glance at Occupancy and T&E, since their names are less literal, and at Admin Salaries and Sales Salaries, which I placed in operating expense payroll based on their descriptions. No instructions were found in the data."
+  "summary": "Every label has wording, descriptions and debit/credit side that agree, so all are mapped with high confidence. Several labels are alternate names for the same account, such as the revenue labels, the delivery payroll labels, and the two depreciation labels. A person should confirm that Occupancy and Rent Expense both belong in rent, and that T&E is purely travel. No instructions were found in the descriptions."
 }

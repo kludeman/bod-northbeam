@@ -54,7 +54,7 @@ function canRelease() { return S.ready && form.ack && form.who.trim() && (S.verd
 
 async function release() {
   const r = await api("/api/release", { released_by: form.who, note: form.note });
-  if (r.status === 200) { const keep = S.token; S = r.data; S.token = keep; render(); }
+  if (r.status === 200) { location.href = "/"; }
   else alert((r.data.problems || [r.data.error]).join("\n"));
 }
 
@@ -65,7 +65,7 @@ function render() {
     return fill(m, h("div", { class: "done" }, h("b", {}, "Released by " + S.released.released_by), " at " + S.released.released_at,
       h("div", { class: "small" }, "Result bundle hash: " + S.released.bundle_sha256), h("div", { class: "small" }, "Mapping approval hash: " + S.released.approval_sha256),
       S.released.note ? h("div", {}, "Note: " + S.released.note) : null,
-      h("p", {}, "Close this page and run ", h("code", {}, "run.py resume <run folder>"), " to publish ", h("code", {}, "output/baseline/"), ".")));
+      h("p", {}, h("a", { href: "/" }, "Go to the progress page"))));
   }
   if (!S.ready && S.reason) return fill(m, h("div", { class: "card" }, h("b", {}, "Not ready: "), S.reason));
   fill(m,
@@ -74,7 +74,9 @@ function render() {
         " · link 2 (numerator = rows + adjustments): " + S.checks.records_checked_link2 + " · link 3 (rows exist in the source with the stated amount): " + S.checks.lineage_rows_checked_link3),
       S.problems.length ? h("ul", {}, S.problems.map(p => h("li", { class: "bad" }, p))) : null),
     h("div", { class: "card" }, h("b", {}, "Read before you release"), h("ul", {}, S.attention.map(a => h("li", {}, a)))),
-    h("div", { class: "card" }, h("b", {}, "The results (display rounding only; exact values and every source row are in the files)"), h("pre", {}, S.summary_md)),
+    h("div", { class: "card" }, h("b", {}, "The report you are signing"), " ", h("a", { href: "/report", target: "_blank" }, "(open in a new tab)"),
+      h("p", { class: "small muted" }, "Amounts are rounded for display; exact values are in kpi_results.json and every source row is in lineage.csv."),
+      h("iframe", { src: "/report", sandbox: "", style: "width:100%;height:560px;border:1px solid var(--line);border-radius:6px;background:#fff" })),
     h("div", { class: "card" },
       h("label", {}, h("input", { type: "checkbox", checked: form.ack ? "" : false, onchange: ev => { form.ack = ev.target.checked; refresh(); } }), " I have read the points above and the results."),
       S.verdict === "findings" ? h("p", { class: "bad" }, "The independent check has findings: some gaps are not covered by an approved decision. Say why you are releasing anyway.") : null,

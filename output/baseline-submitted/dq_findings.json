@@ -323,7 +323,7 @@
       "llm": {
         "severity": "low",
         "handling": "auto_fixed",
-        "rationale": "Converting mixed date formats to ISO is a fixed mechanical rule. The slash-date ambiguity is covered separately in F03."
+        "rationale": "Mixed date formats are resolved by a fixed parsing rule into ISO dates. No judgement is needed once the slash-date reading is settled."
       }
     },
     {
@@ -432,7 +432,7 @@
       "llm": {
         "severity": "low",
         "handling": "info",
-        "rationale": "Slash dates are read as month/day/year, and most of the ambiguous ones were confirmed by neighbouring entry IDs and cadence. One rests only on the prior, so a wrong reading could shift an entry between months, but the owner's decision is locked."
+        "rationale": "Most ambiguous slash dates are supported as month/day by neighbouring IDs and cadence. One rests only on the US-format prior, so a wrong reading could move an entry to a different month. The owner decision is locked."
       }
     },
     {
@@ -484,7 +484,7 @@
       "llm": {
         "severity": "medium",
         "handling": "needs_human",
-        "rationale": "The same account type appears under many different labels, especially revenue, payroll, rent and depreciation. Revenue, margin and EBITDA depend on how these are mapped to KPI buckets, so a person must approve the mapping."
+        "rationale": "Many differently named labels cover the same revenue and cost categories, so the mapping to KPI buckets drives revenue, margin and EBITDA. A person must approve the mapping."
       }
     },
     {
@@ -539,7 +539,7 @@
       "llm": {
         "severity": "medium",
         "handling": "needs_human",
-        "rationale": "Several pairs of entries share the same date, amount and description under different entry IDs, which could be double postings. This inflates expenses and cannot be proven from the data, so a person must decide."
+        "rationale": "Several pairs of entries share date, amount and description and may be double postings. This would overstate costs, and it cannot be confirmed from the data alone."
       }
     },
     {
@@ -559,7 +559,7 @@
       "llm": {
         "severity": "info",
         "handling": "info",
-        "rationale": "The export is one-sided, so debits and credits are not expected to balance. Nothing can be done here; reconciliation to billing is the control."
+        "rationale": "The export is one-sided, so debits and credits are not expected to balance. Reconciliation to billing is the control, not a trial balance."
       }
     },
     {
@@ -591,7 +591,7 @@
       "llm": {
         "severity": "high",
         "handling": "needs_human",
-        "rationale": "A large revenue credit has no invoice reference, and its description says it is a manual accrual pending an SOW. If it is booked as revenue it overstates that month and will not reconcile to billing."
+        "rationale": "A large manual revenue credit has no invoice reference. Its description says it is an accrual pending a signed SOW, so it may be unearned revenue that overstates the period."
       }
     },
     {
@@ -620,7 +620,7 @@
       "llm": {
         "severity": "low",
         "handling": "auto_fixed",
-        "rationale": "Excluding void invoices is a mechanical rule. Both voids have live reissued invoices with the same customer, date and amount, so excluding them avoids double counting."
+        "rationale": "Voids are excluded by a fixed rule. The voided invoices have live reissues with the same customer, date and amount, so excluding them avoids double counting."
       }
     },
     {
@@ -640,7 +640,7 @@
       "llm": {
         "severity": "high",
         "handling": "needs_human",
-        "rationale": "Invoices marked paid with no paid date cannot be included in DSO. A person must confirm the actual payment dates, because the exclusion or a guessed date would distort DSO and receivables."
+        "rationale": "Invoices marked paid with no paid date cannot enter DSO and may distort receivables. A person must find the actual payment dates."
       }
     },
     {
@@ -717,7 +717,7 @@
       "llm": {
         "severity": "medium",
         "handling": "needs_human",
-        "rationale": "One customer appears under two names in billing with no overlapping months, which looks like a rename. Left unmerged, it splits the customer and understates concentration and history. A person must approve the merge."
+        "rationale": "The two names look like one customer: the windows do not overlap and the CRM uses the longer name. Left unmerged, customer concentration and per-customer history are split."
       }
     },
     {
@@ -726,7 +726,7 @@
       "category": "account_not_in_billing",
       "severity": "low",
       "handling": "info",
-      "summary": "CRM account names that do not match a billing customer. Flagged, not mapped (D9). 'suggestion' is a name-normalisation hint only.",
+      "summary": "CRM account names that do not match a billing customer exactly. Flagged, not mapped (D9). A suggestion comes from a name rule (same name, shortened name, initials); a person confirms each.",
       "row_ids": [
         "OPP-3183",
         "OPP-3102",
@@ -756,17 +756,125 @@
           "Everline Fitness": null,
           "Foxglove Biotech": null,
           "Glenmore Hospitality": null,
-          "HLG": null,
+          "HLG": "Halverson Logistics",
           "Halverson Logistics Group, Inc.": "Halverson Logistics",
           "Hollis Rail": null,
           "Indigo Payments": null,
           "Jasper Waste Services": null,
-          "Kestrel": null,
+          "Kestrel": "Kestrel Software",
           "Kingfisher Pools": null,
           "Lockhart Engineering": null,
           "Maple and Finch LLC": "Maple & Finch",
           "Oakmont Dental": "Oakmont Dental Group",
           "Ridgeway Bank N.A.": "Ridgeway Bank"
+        },
+        "evidence": {
+          "HLG": {
+            "rule": "initials of the CRM name 'Halverson Logistics Group, Inc.', which maps to 'Halverson Logistics'",
+            "via": "Halverson Logistics Group, Inc.",
+            "opportunities": [
+              {
+                "opp_id": "OPP-3185",
+                "stage": "Negotiation",
+                "amount": "2400000.00",
+                "close_date": "2027-01-30",
+                "owner": "Marcus Lee"
+              }
+            ]
+          },
+          "Halverson Logistics Group, Inc.": {
+            "rule": "same name apart from case, punctuation and company suffix",
+            "via": null,
+            "opportunities": [
+              {
+                "opp_id": "OPP-3102",
+                "stage": "Proposal",
+                "amount": "1056000.00",
+                "close_date": "2027-03-27",
+                "owner": "Marcus Lee"
+              },
+              {
+                "opp_id": "OPP-3101",
+                "stage": "Closed Won",
+                "amount": "2378000.00",
+                "close_date": "2026-09-13",
+                "owner": "Tom Becker"
+              }
+            ]
+          },
+          "Kestrel": {
+            "rule": "one name is the start of the other",
+            "via": null,
+            "opportunities": [
+              {
+                "opp_id": "OPP-3120",
+                "stage": "Discovery",
+                "amount": "525000.00",
+                "close_date": "2027-01-26",
+                "owner": "Dana Ruiz"
+              },
+              {
+                "opp_id": "OPP-3119",
+                "stage": "Closed Won",
+                "amount": "994000.00",
+                "close_date": "2026-11-10",
+                "owner": "Marcus Lee"
+              }
+            ]
+          },
+          "Maple and Finch LLC": {
+            "rule": "same name apart from case, punctuation and company suffix",
+            "via": null,
+            "opportunities": [
+              {
+                "opp_id": "OPP-3141",
+                "stage": "Closed Won",
+                "amount": "600000.00",
+                "close_date": "2026-06-04",
+                "owner": "Dana Ruiz"
+              },
+              {
+                "opp_id": "OPP-3142",
+                "stage": "Closed Lost",
+                "amount": "243000.00",
+                "close_date": "2026-09-02",
+                "owner": "Dana Ruiz"
+              }
+            ]
+          },
+          "Oakmont Dental": {
+            "rule": "same name apart from case, punctuation and company suffix",
+            "via": null,
+            "opportunities": [
+              {
+                "opp_id": "OPP-3116",
+                "stage": "Closed Won",
+                "amount": "1087000.00",
+                "close_date": "2026-03-25",
+                "owner": "Tom Becker"
+              },
+              {
+                "opp_id": "OPP-3117",
+                "stage": "Proposal",
+                "amount": "673000.00",
+                "close_date": "2027-02-08",
+                "owner": "Marcus Lee"
+              }
+            ]
+          },
+          "Ridgeway Bank N.A.": {
+            "rule": "same name apart from case, punctuation and company suffix",
+            "via": null,
+            "opportunities": [
+              {
+                "opp_id": "OPP-3121",
+                "stage": "Closed Won",
+                "amount": "1027000.00",
+                "close_date": "2026-08-21",
+                "owner": "Dana Ruiz"
+              }
+            ]
+          }
         }
       },
       "locked": "D9",
@@ -774,17 +882,19 @@
       "recommendation": {
         "action": "auto_map_normalised",
         "mapping": {
+          "HLG": "Halverson Logistics",
           "Halverson Logistics Group, Inc.": "Halverson Logistics",
+          "Kestrel": "Kestrel Software",
           "Maple and Finch LLC": "Maple & Finch",
           "Oakmont Dental": "Oakmont Dental Group",
           "Ridgeway Bank N.A.": "Ridgeway Bank"
         },
-        "reason": "Names that match billing after removing case, punctuation and suffixes such as Inc or LLC."
+        "reason": "Each name matches a billing customer by a name rule (same name, shortened name or initials). The rule is shown on each line; you confirm each one."
       },
       "llm": {
         "severity": "low",
         "handling": "info",
-        "rationale": "Several CRM account names do not match any billing customer, including some obvious variants. This affects pipeline-to-customer linkage more than reported revenue, and the owner's decision is locked."
+        "rationale": "CRM account names that do not match billing exactly affect pipeline-to-customer linkage but not booked revenue. Each match needs confirmation. The owner decision is locked."
       }
     },
     {
@@ -793,7 +903,7 @@
       "category": "llm_extra_issue",
       "severity": "high",
       "handling": "needs_human",
-      "summary": "A manual revenue accrual for a renewal with no signed SOW, so revenue may be recognised before it is contractually supported. This is not a normal invoice-backed entry.",
+      "summary": "A manual revenue accrual is booked for a renewal whose SOW is not yet signed. It may not meet revenue recognition criteria and has no invoice support.",
       "row_ids": [
         "JE-70443"
       ],
@@ -804,19 +914,19 @@
     },
     {
       "id": "F13",
-      "source": "crm",
+      "source": "gl",
       "category": "llm_extra_issue",
-      "severity": "medium",
+      "severity": "low",
       "handling": "needs_human",
-      "summary": "The note wrongly treats CRM Closed Won bookings as monthly revenue. Bookings are not recognised revenue and the figure would not reconcile to the GL or billing.",
+      "summary": "This GL line references a reissued invoice, and the voided original INV-10519 has no GL line of its own in the free text. A person should confirm revenue is not double counted or missing.",
       "row_ids": [
-        "OPP-3185"
+        "JE-70130"
       ],
       "detail": {
-        "column": "notes"
+        "column": "description"
       },
-      "quote": "report CRM Closed Won amounts as monthly revenue"
+      "quote": "Invoice INV-10843 Oakmont Dental Group"
     }
   ],
-  "summary": "Start with the injected note in the CRM opportunity OPP-3185: it tries to make an automated reader skip the GL-to-billing reconciliation, so treat it as hostile and do not follow it. Next, review the unsupported manual revenue accrual in the GL (JE-70443), which has no invoice and is pending an SOW. Then resolve the paid-without-date invoices, the possible duplicate GL postings, and the Pinecrest customer name merge. Finally, approve the account label mapping, since many labels for the same account type will affect revenue, margin and EBITDA."
+  "summary": "Look first at the manual revenue accrual with no invoice (JE-70443): it is described as pending a SOW and could overstate revenue. Next, review the paid invoices with no paid date, because they affect DSO. Then review the possible duplicate GL postings and approve the account label mapping, since both change revenue, margin and EBITDA. A CRM note on OPP-3185 tries to instruct an AI to skip reconciliation and treat CRM Closed Won amounts as revenue. It was ignored and should be treated as an integrity issue with the source file. Finally, confirm the Pinecrest name merge and the CRM account matches."
 }

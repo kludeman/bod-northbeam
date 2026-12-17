@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from src import approval, calc, data, orchestrator, profiler, release, ui, verify_calc
+from src import approval, calc, data, orchestrator, profiler, release, report, ui, verify_calc
 from test_approval import answer
 from test_calc import REAL_MAP
 from test_mapper_approval import full_proposal
@@ -43,6 +43,7 @@ def built(tmp_path_factory):
     res = calc.compute(frames, snap, ["OPP-3185"])
     calc.write_outputs(run.dir, res, {"run_id": run.s["run_id"], "approved_by": arec["approved_by"], "approved_at": arec["approved_at"],
                                       "approval_sha256": arec["sha256"], "inputs": run.s["inputs"], "pull_date": "2026-12-05"})
+    report.write(run.dir)
     verify_calc.verify_run(run.dir, DATA, snap)
     return run.dir
 
@@ -62,9 +63,9 @@ def test_view_tells_the_person_what_to_read_before_releasing(rd):
     v = release.view(rd)
     assert v["verdict"] == "pass" and v["problems"] == [] and v["checks"]["records_recomputed"] == len(json.loads((rd / "kpi_results.json").read_text())["records"]) == 90
     text = " ".join(v["attention"])
-    assert "JE-70443" in text and "accepted in the approval" in text
-    assert "OPP-3185" in text and "quarantined" in text and "partial_history" in text and "invoice-based" in text
-    assert "duplicate GL exclusions" in text
+    assert "JE-70443" in text and "Accepted in the approval" in text
+    assert "OPP-3185" in text and "quarantined" in text and "partial history" in text and "invoice-based" in text
+    assert "GL exclusions" in text
 
 
 def test_release_writes_a_record_bound_to_the_exact_files_and_the_approval(rd):
@@ -86,7 +87,7 @@ def test_anything_changed_after_release_voids_it(rd, what):
     if what == "results":
         (rd / "kpi_results.json").write_text((rd / "kpi_results.json").read_text().replace('"headline": true', '"headline": false', 1))
     elif what == "summary":
-        (rd / "kpi_summary.md").write_text((rd / "kpi_summary.md").read_text() + "x")
+        (rd / "report.html").write_text((rd / "report.html").read_text() + "x")
     elif what == "lineage":
         (rd / "lineage.csv").write_text((rd / "lineage.csv").read_text() + "x")
     elif what == "report":
@@ -137,8 +138,8 @@ def test_gate_is_read_only_then_publishes_the_released_bundle(rd, tmp_path):
     release.release(rd, inp, "K")
     assert release.gate(run, inp)["verdict"] == "approved"
     files = {p.name for p in (tmp_path / "baseline").iterdir()}
-    assert {"kpi_results.json", "lineage.csv", "kpi_summary.md", "verify_calc_report.json", "release_record.json", "approved_snapshot.json",
-            "approval_record.json", "dq_report.md", "FROM_RUN.txt"} <= files
+    assert {"kpi_results.json", "lineage.csv", "report.html", "verify_calc_report.json", "release_record.json", "approved_snapshot.json",
+            "approval_record.json", "dq_findings.json", "FROM_RUN.txt"} <= files
     assert (tmp_path / "baseline" / "FROM_RUN.txt").read_text().strip() == rd.name
     assert release.bundle_hash(tmp_path / "baseline") == json.loads((tmp_path / "baseline" / "release_record.json").read_text())["bundle_sha256"]
 
@@ -163,7 +164,7 @@ def test_the_orchestrator_finishes_the_run_after_release(rd, tmp_path):
     release.release(rd, run.s["inputs"], "K")
     run.resume()
     assert runner.drive(run) == "done" and run.s["stage"] == "DONE"
-    assert (tmp_path / "baseline" / "kpi_summary.md").exists()
+    assert (tmp_path / "baseline" / "report.html").exists()
 
 
 def test_only_the_ui_calls_release():
@@ -193,6 +194,14 @@ def call(port, method, path, body=None, token=TOKEN):
         return r.status, json.loads(raw)
     except ValueError:
         return r.status, raw.decode()
+
+
+def test_release_page_shows_the_report_in_a_frame_not_a_pre_block(server):
+    port, _ = server
+    code, html = call(port, "GET", "/release")
+    assert code == 200 and "<pre" not in html and 'src: "/report"' in html
+    code, rep = call(port, "GET", "/report")
+    assert code == 200 and "<table>" in rep and "<pre" not in rep
 
 
 def test_release_page_is_text_only_and_state_is_ready(server):
@@ -231,5 +240,5 @@ def test_the_release_page_script_works_like_a_person_using_it(server):
     r = json.loads(out.stdout)
     assert r["errors"] == [] and "pass" in r["text"] and "JE-70443" in r["text"]
     assert r["disabledAtStart"] and r["disabledWithoutName"] and not r["disabledWithNameAndBox"]       # needs the box AND a name
-    assert "Released by Keith" in r["afterText"]
+    assert r["redirect"] == "/"                                                                         # then the progress page takes over
     assert json.loads((rd / release.RECORD).read_text())["released_by"] == "Keith"

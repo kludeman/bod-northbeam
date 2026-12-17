@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northbeam baseline: progress</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#1b2430; --muted:#5b6675; --line:#d9dee5; --bg:#f6f7f9; --ok:#1d7a46; --warn:#b4540a; --bad:#b3261e; --accent:#1f4f8f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 -apple-system,Segoe UI,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:14px 24px; }
+  header h1 { margin:0; font-size:18px; } .sub { color:var(--muted); font-size:13px; }
+  main { max-width:1100px; margin:0 auto; padding:16px 24px 60px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin:12px 0; }
+  .card.turn { border-left:4px solid var(--accent); } .card.bad { border-left:4px solid var(--bad); } .card.good { border-left:4px solid var(--ok); }
+  table { border-collapse:collapse; width:100%; background:#fff; margin:6px 0; }
+  th, td { padding:6px 10px; border-bottom:1px solid #e6e9ee; text-align:left; }
+  th { background:#eef1f5; font-size:12px; color:#44505f; }
+  td.st { width:150px; white-space:nowrap; }
+  .done { color:var(--ok); font-weight:600; } .active { color:var(--accent); font-weight:600; } .todo { color:var(--muted); }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--accent); margin-right:6px; animation:pulse 1s infinite alternate; }
+  @keyframes pulse { from { opacity:.2 } to { opacity:1 } }
+  .muted { color:var(--muted); } .small { font-size:12px; } code { background:#eef1f5; padding:1px 5px; border-radius:3px; }
+  a.btn { display:inline-block; padding:8px 18px; background:var(--accent); color:#fff; border-radius:6px; text-decoration:none; }
+  iframe { width:100%; height:78vh; border:1px solid var(--line); border-radius:8px; background:#fff; }
+</style>
+</head>
+<body>
+<header><h1>Northbeam KPI baseline</h1><div class="sub" id="sub">Starting...</div></header>
+<main id="main"></main>
+<script>
+"use strict";
+// Everything from the server is rendered as text nodes. Never markup built from data.
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const k of kids.flat(Infinity)) { if (k == null || k === false) continue; e.append(k.nodeType ? k : document.createTextNode(String(k))); }
+  return e;
+}
+function fill(el, ...kids) { el.replaceChildren(...kids.flat(Infinity).filter(k => k != null && k !== false)); }
+let timer = null, framed = false;
+
+function steps(S) {
+  return h("table", {}, h("tr", {}, h("th", {}, "Step"), h("th", {}, "Status")),
+    S.steps.map(x => h("tr", {}, h("td", {}, x.label),
+      h("td", { class: "st " + x.state }, x.state === "active" ? [h("span", { class: "dot" }), "Working"] : x.state === "done" ? "Done" : "Waiting"))));
+}
+
+function render(S) {
+  document.getElementById("sub").textContent = "Run " + S.run_id;
+  const m = document.getElementById("main");
+  if (S.state === "your_turn") {
+    fill(m, h("div", { class: "card turn" }, h("b", {}, S.message), h("p", {}, h("a", { class: "btn", href: S.go }, "Open the form"))), steps(S));
+    return setTimeout(() => location.replace(S.go), 800);
+  }
+  if (S.state === "attention") {
+    return fill(m, h("div", { class: "card bad" }, h("b", {}, S.message), h("p", {}, S.detail || ""),
+      h("p", { class: "muted" }, "Fix the cause, then continue this run with: ", h("code", {}, S.resume))), steps(S));
+  }
+  if (S.state === "stalled") {
+    return fill(m, h("div", { class: "card bad" }, h("b", {}, S.message)), steps(S));
+  }
+  if (S.state === "done") {
+    clearInterval(timer);
+    if (framed) return;
+    framed = true;
+    const r = S.released || {}, a = S.approved || {};
+    return fill(m, h("div", { class: "card good" }, h("b", {}, "Done. The baseline is released and published."),
+      h("table", {}, [["Mapping approved by", (a.approved_by || "") + " at " + (a.approved_at || "")], ["Released by", (r.released_by || "") + " at " + (r.released_at || "")],
+        ["Published to", S.published_to || ""], ["Release hash", r.bundle_sha256 || ""], ["Note at release", r.note || "(none)"]].map(x => h("tr", {}, h("td", {}, x[0]), h("td", {}, x[1])))),
+      h("p", { class: "small muted" }, "The report below is the file that was signed. It is saved as report.html in the published folder; open it from there any time, "
+        + "even after this page stops. Every source row behind every number is in lineage.csv in the same folder.")),
+      h("iframe", { src: "/report", sandbox: "" }));
+  }
+  fill(m, h("div", { class: "card" }, h("b", {}, S.message), S.detail ? h("div", { class: "muted small" }, S.detail) : null), steps(S));
+}
+
+async function poll() {
+  try {
+    const r = await fetch("/api/status");
+    if (r.ok) render(await r.json());
+  } catch (e) { /* server briefly busy: try again */ }
+}
+poll();
+timer = setInterval(poll, 1500);
+</script>
+</body>
+</html>

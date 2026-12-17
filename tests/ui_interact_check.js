@@ -16,7 +16,8 @@ class Txt { constructor(t) { this.nodeType = 3; this.t = String(t); } get textCo
 El.prototype.nodeType = 1;
 const byId = {};
 const document = { createElement: t => new El(t), createTextNode: t => new Txt(t), getElementById: id => (byId[id] ??= new El("div")) };
-new Function("document", "fetch", "alert", js)(document, (p, o) => fetch(`http://127.0.0.1:${port}` + p, o), () => {});
+const location = { href: "", replace(u) { this.href = u; } };
+new Function("document", "fetch", "alert", "location", js)(document, (p, o) => fetch(`http://127.0.0.1:${port}` + p, o), () => {}, location);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const card = () => byId["main"].all(e => /\bcard\b/.test(e.className)).find(c => c.textContent.includes("Invoices marked paid with no paid date"));
 (async () => {

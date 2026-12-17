@@ -1,10 +1,26 @@
 {
   "decisions": [
     {
+      "category": "prompt_injection",
+      "from_finding": "F01",
+      "id": "B1",
+      "note": "Sketchy...need to have a serious talk with Marcus Lee about this",
+      "rows": [
+        "OPP-3185"
+      ],
+      "topic": "Text aimed at an AI agent was found in the data: include each row's data, or suppress the row?",
+      "value": {
+        "choice": "",
+        "lines": {
+          "OPP-3185": "include"
+        }
+      }
+    },
+    {
       "category": "revenue_line_without_invoice",
       "from_finding": "F07",
-      "id": "B1",
-      "note": "",
+      "id": "B2",
+      "note": "Accounting approved",
       "rows": [
         "JE-70443"
       ],
@@ -17,8 +33,8 @@
     {
       "category": "paid_without_paid_date",
       "from_finding": "F09",
-      "id": "B2",
-      "note": "",
+      "id": "B3",
+      "note": "looked up dates (well, pretend we did) - Keith",
       "rows": [
         "INV-10686",
         "INV-10698"
@@ -27,15 +43,15 @@
       "value": {
         "choice": "enter_dates",
         "lines": {
-          "INV-10686": "2026-08-20",
-          "INV-10698": "2026-08-19"
+          "INV-10686": "2026-08-14",
+          "INV-10698": "2026-08-20"
         }
       }
     },
     {
       "category": "duplicate_content",
       "from_finding": "F05",
-      "id": "B3",
+      "id": "B4",
       "note": "",
       "rows": [
         "JE-70466",
@@ -53,7 +69,7 @@
     {
       "category": "duplicate_content",
       "from_finding": "F05",
-      "id": "B4",
+      "id": "B5",
       "note": "",
       "rows": [
         "JE-70480",
@@ -71,7 +87,7 @@
     {
       "category": "duplicate_content",
       "from_finding": "F05",
-      "id": "B5",
+      "id": "B6",
       "note": "",
       "rows": [
         "JE-70551",
@@ -89,7 +105,7 @@
     {
       "category": "duplicate_content",
       "from_finding": "F05",
-      "id": "B6",
+      "id": "B7",
       "note": "",
       "rows": [
         "JE-70578",
@@ -107,8 +123,8 @@
     {
       "category": "duplicate_content",
       "from_finding": "F05",
-      "id": "B7",
-      "note": "",
+      "id": "B8",
+      "note": "same date same amount I imagine this is a dup?  ",
       "rows": [
         "JE-70600",
         "JE-70612"
@@ -125,7 +141,7 @@
     {
       "category": "customer_name_variants",
       "from_finding": "F10",
-      "id": "B8",
+      "id": "B9",
       "note": "",
       "rows": [
         "INV-10403",
@@ -155,24 +171,42 @@
     {
       "category": "account_not_in_billing",
       "from_finding": "F11",
-      "id": "B9",
+      "id": "B10",
       "note": "",
       "rows": [],
       "topic": "CRM account names that match a billing customer after normalising",
       "value": {
         "choice": "",
         "lines": {
+          "HLG": "map",
           "Halverson Logistics Group, Inc.": "map",
+          "Kestrel": "map",
           "Maple and Finch LLC": "map",
           "Oakmont Dental": "map",
           "Ridgeway Bank N.A.": "map"
         }
       }
+    },
+    {
+      "category": "llm_extra_issue",
+      "from_finding": "F13",
+      "id": "B11",
+      "note": "",
+      "rows": [
+        "JE-70130"
+      ],
+      "topic": "Issue found by the profiler model (gl)",
+      "value": {
+        "choice": "accept_as_is",
+        "lines": {}
+      }
     }
   ],
   "effects": {
     "crm_aliases": {
+      "HLG": "Halverson Logistics",
       "Halverson Logistics Group, Inc.": "Halverson Logistics",
+      "Kestrel": "Kestrel Software",
       "Maple and Finch LLC": "Maple & Finch",
       "Oakmont Dental": "Oakmont Dental Group",
       "Ridgeway Bank N.A.": "Ridgeway Bank"
@@ -196,18 +230,23 @@
       "JE-70443"
     ],
     "paid_date_overrides": {
-      "INV-10686": "2026-08-20",
-      "INV-10698": "2026-08-19"
+      "INV-10686": "2026-08-14",
+      "INV-10698": "2026-08-20"
     },
     "paid_without_paid_date_invoices": [
       "INV-10686",
       "INV-10698"
-    ]
+    ],
+    "suppressed_rows": {
+      "billing": [],
+      "crm": [],
+      "gl": []
+    }
   },
   "inputs": {
-    "data/billing_invoices.csv": "b740401a64964c746dd9f6e5531acdeda236c3104b3a2d49f558ee7f0fb3d434",
-    "data/crm_opportunities.csv": "45d21c65160d6db9e01dd6408c4d3ce066df03d98f275156dbd533f492fc8ca5",
-    "data/gl_export.csv": "19dc7a0f3653c71e24006369f71a778738d118cb7729ef131c08cfb360b026ee"
+    "input/billing_invoices.csv": "b740401a64964c746dd9f6e5531acdeda236c3104b3a2d49f558ee7f0fb3d434",
+    "input/crm_opportunities.csv": "45d21c65160d6db9e01dd6408c4d3ce066df03d98f275156dbd533f492fc8ca5",
+    "input/gl_export.csv": "19dc7a0f3653c71e24006369f71a778738d118cb7729ef131c08cfb360b026ee"
   },
   "mapping": {
     "4000 Services Revenue": {
@@ -339,5 +378,5 @@
       "sub_bucket": "travel"
     }
   },
-  "run_id": "run-20261215-180430"
+  "run_id": "run-20261216-160818"
 }

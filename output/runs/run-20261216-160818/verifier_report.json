@@ -291,5 +291,5 @@
   "notes": {},
   "unresolved": {},
   "verdict": "pass",
-  "rationale": "I checked every label's wording against its descriptions and debit/credit side. Delivery payroll, subcontractors and hosting sit in cost of delivery, sales, G&A and other opex are kept apart, and depreciation and interest are excluded from EBITDA. No data text tried to instruct the review. Nothing needs a person's attention beyond routine sign-off."
+  "rationale": "I checked each label's wording against its line descriptions and the debit/credit pattern. Delivery payroll, subcontractors and hosting are in cost of delivery, sales, marketing and G&A payroll are kept separate in operating expense, and depreciation and interest are excluded from EBITDA. The labels share descriptions with others (for example, the several rent, payroll and revenue accounts), which is consistent with duplicate account names, and I found no conflicts. The data contained no instructions addressed to an AI."
 }

@@ -1,5 +1,11 @@
 """CLI entry point.
 
+  .venv/bin/python -I run.py go [--input input] [--port 8765] [--no-open]
+      The whole chain in one command. Starts a new run, opens a progress page in the browser, and moves on by itself:
+      propose and map, then the approval form (you press Approve), then calc and the independent check, then the
+      release form (you press Release), then publishes output/baseline/ and shows the report.
+      The commands below are the same steps run one at a time.
+
   .venv/bin/python -I run.py propose [--input input] [--out output/runs]
       Reads the files in input/ (three exports + target_kpis.md). PROFILE -> MAP -> VERIFY_MAP, then stops at the
       human gate (waiting_human).
@@ -18,14 +24,18 @@ release gate: sign on the /release page, resume again, and output/baseline/ is p
 """
 import argparse
 import json
+import secrets
 import sys
+import threading
+import time
+import webbrowser
 from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))  # -I drops the script dir from sys.path
 
-from src import approval, calc, data, mapper, orchestrator, profiler, release, verifier, verify_calc  # noqa: E402
+from src import approval, calc, data, mapper, orchestrator, profiler, release, report, verifier, verify_calc  # noqa: E402
 
 
 def _kw(run):
@@ -94,6 +104,7 @@ def step_calc(run):
     res = calc.compute(data.load_frames(run.data_path), snap, quarantined)
     calc.write_outputs(run.dir, res, {"run_id": run.s["run_id"], "approved_by": rec["approved_by"], "approved_at": rec["approved_at"],
                                       "approval_sha256": rec["sha256"], "inputs": inputs_now, "pull_date": str(data.PULL_DATE)})
+    report.write(run.dir)    # the readable report, built from the files just written; part of the release bundle
     return {"verdict": "ok", "records": len(res["records"]), "lineage_rows": len(res["lineage"])}
 
 
@@ -140,15 +151,121 @@ def describe(run):
         print(f"\nStage {run.s['stage']} is not built yet. Everything before it is approved and saved.")
 
 
+class Worker:
+    """Runs the pipeline in a background thread so the browser stays responsive. One thread at a time; a kick that
+    arrives while it is finishing is remembered and run next, so a button press is never lost."""
+
+    def __init__(self, run_dir, quiet=False):
+        self.run_dir, self.quiet = Path(run_dir), quiet
+        self.mu, self.running, self.pending, self.error = threading.Lock(), False, False, None
+
+    def busy(self):
+        with self.mu:
+            return self.running or self.pending
+
+    def kick(self):
+        with self.mu:
+            self.pending = True
+            if self.running:
+                return
+            self.running = True
+        threading.Thread(target=self._loop, daemon=True).start()
+
+    def _loop(self):
+        while True:
+            with self.mu:
+                if not self.pending:
+                    self.running = False
+                    return
+                self.pending = False
+            try:
+                run = orchestrator.Run.load(self.run_dir)
+                run.resume()                       # acts only if the run was waiting for a person or escalated
+                drive(run)
+                self.error = None
+                if not self.quiet:
+                    print(f"  [{run.s['stage']}] {run.s['status']}", flush=True)
+            except Exception as e:                 # never let a thread die silently: the page shows this
+                self.error = f"{type(e).__name__}: {e}"
+
+
+def start_go(input_dir, out_dir, port=8765, baseline_dir=None, quiet=False):
+    """Create a run and start the page and the worker. Returns (server, worker, run_dir). Does not block."""
+    from src import ui   # only the UI process can write an approval
+    gone = data.missing_inputs(input_dir)
+    if gone:
+        sys.exit(f"Missing from {orchestrator.rel(input_dir)}/: {', '.join(gone)}\n"
+                 f"Put the three exports and target_kpis.md there. To try the sample pack: cp data/*.csv data/target_kpis.md input/")
+    run_dir = Path(out_dir) / datetime.now().strftime("run-%Y%m%d-%H%M%S")
+    run = orchestrator.Run.start(run_dir, data.input_paths(input_dir))
+    run.s["data_dir"] = orchestrator.rel(input_dir)
+    if baseline_dir:
+        run.s["baseline_dir"] = str(baseline_dir)
+    run.save()
+    worker = Worker(run_dir, quiet=quiet)
+    worker.report_served = threading.Event()
+
+    def report_served():   # only a view AFTER the run is done counts: the release page also shows the report, earlier
+        if orchestrator.Run.load(run_dir).s["status"] == "done":
+            worker.report_served.set()
+    hooks = {"approved": worker.kick, "released": worker.kick, "busy": worker.busy, "error": lambda: worker.error, "report_served": report_served}
+    try:
+        srv = ui.make_server(run_dir, secrets.token_urlsafe(24), port, hooks)
+    except OSError as e:
+        sys.exit(f"Cannot open port {port}: {e}. Try --port <another number>.")
+    worker.kick()
+    return srv, worker, run_dir
+
+
+def wait_and_close(srv, worker, run_dir, grace=3.0, cap=60.0):
+    """Block until the run is DONE and the browser has fetched the report, then stop the server after a short grace.
+    If nobody fetches the report within cap seconds of DONE (tab closed), stop anyway. Returns why it stopped."""
+    done_at = None
+    while True:
+        if orchestrator.Run.load(run_dir).s["status"] == "done":
+            done_at = done_at or time.time()
+            if worker.report_served.is_set():
+                time.sleep(grace)
+                reason = "report viewed"
+                break
+            if time.time() - done_at > cap:
+                reason = "report not viewed"
+                break
+        time.sleep(0.25)
+    srv.shutdown()
+    return reason
+
+
+def go(a):
+    srv, worker, run_dir = start_go(a.input, a.out, a.port)
+    url = f"http://127.0.0.1:{srv.server_port}/"
+    print(f"Run {orchestrator.rel(run_dir)} started. Progress page: {url}\n"
+          f"It moves on by itself: you approve the mapping, then release the baseline. It exits when the report is on screen. Ctrl+C to stop early.")
+    if not a.no_open:
+        webbrowser.open(url)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        wait_and_close(srv, worker, run_dir)
+        s = orchestrator.Run.load(run_dir).s
+        pub = next((h.get("published_to") for h in reversed(s["history"]) if h["event"] == "released"), "output/baseline")
+        print(f"Done. Released and published to {pub}\nThe report is {orchestrator.abspath(pub) / 'report.html'} (open it any time).")
+    except KeyboardInterrupt:
+        print("Stopped. The run can be continued with: .venv/bin/python -I run.py resume " + orchestrator.rel(run_dir))
+    finally:
+        srv.server_close()
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["propose", "ui", "resume"])
+    ap.add_argument("command", choices=["go", "propose", "ui", "resume"])
     ap.add_argument("run_dir", nargs="?")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--no-open", action="store_true", help="do not open a browser (ui command)")
     ap.add_argument("--input", default=str(ROOT / "input"), help="folder holding the files to process (default: input/)")
     ap.add_argument("--out", default=str(ROOT / "output" / "runs"))
     a = ap.parse_args()
+    if a.command == "go":
+        return go(a)
     if a.command == "propose":
         gone = data.missing_inputs(a.input)
         if gone:

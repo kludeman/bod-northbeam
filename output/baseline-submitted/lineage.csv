@@ -2051,7 +2051,7 @@ gl_expense_bridge|2026-01|,numerator,gl,JE-70463,90139.77,6000 S&M Payroll [sale
 gl_expense_bridge|2026-01|,numerator,gl,JE-70465,71741.27,Admin Salaries [ga_payroll]
 gl_expense_bridge|2026-01|,numerator,gl,JE-70470,45200,Depreciation [depreciation_amortization]
 gl_expense_bridge|2026-01|,numerator,gl,JE-70471,21800,Interest - Term Loan [interest]
-gl_expense_bridge|2026-01|,adjustment,gl,JE-70615,-86500,approved duplicate GL exclusions
+gl_expense_bridge|2026-01|,adjustment,gl,JE-70615,-86500,approved GL exclusions (duplicates or suppressed rows)
 gross_margin_pct|2026-02|,numerator,billing,INV-10481,104900.00,Meridian Freight
 gross_margin_pct|2026-02|,numerator,billing,INV-10484,84150.00,Kestrel Software
 gross_margin_pct|2026-02|,numerator,billing,INV-10490,67800.00,Granite Peak Construction
@@ -2188,7 +2188,7 @@ gl_expense_bridge|2026-02|,numerator,gl,JE-70477,91959.15,Sales Salaries [sales_
 gl_expense_bridge|2026-02|,numerator,gl,JE-70479,75083.03,Admin Salaries [ga_payroll]
 gl_expense_bridge|2026-02|,numerator,gl,JE-70484,45200,Depreciation [depreciation_amortization]
 gl_expense_bridge|2026-02|,numerator,gl,JE-70485,21800,Interest - Term Loan [interest]
-gl_expense_bridge|2026-02|,adjustment,gl,JE-70616,-86500,approved duplicate GL exclusions
+gl_expense_bridge|2026-02|,adjustment,gl,JE-70616,-86500,approved GL exclusions (duplicates or suppressed rows)
 gross_margin_pct|2026-03|,numerator,billing,INV-10518,97300.00,Meridian Freight
 gross_margin_pct|2026-03|,numerator,billing,INV-10529,61050.00,Ironbridge Capital
 gross_margin_pct|2026-03|,numerator,billing,INV-10531,56050.00,Larkspur Education
@@ -2910,7 +2910,7 @@ gl_expense_bridge|2026-07|,numerator,gl,JE-70547,90770.91,Sales Salaries [sales_
 gl_expense_bridge|2026-07|,numerator,gl,JE-70549,72874.48,6100 G&A Payroll [ga_payroll]
 gl_expense_bridge|2026-07|,numerator,gl,JE-70554,45200,7000 Depreciation & Amortization [depreciation_amortization]
 gl_expense_bridge|2026-07|,numerator,gl,JE-70555,21800,7100 Interest Expense [interest]
-gl_expense_bridge|2026-07|,adjustment,gl,JE-70614,-39626.8,approved duplicate GL exclusions
+gl_expense_bridge|2026-07|,adjustment,gl,JE-70614,-39626.8,approved GL exclusions (duplicates or suppressed rows)
 gross_margin_pct|2026-08|,numerator,billing,INV-10704,42800.00,Corvid Manufacturing
 gross_margin_pct|2026-08|,numerator,billing,INV-10706,119750.00,Meridian Freight
 gross_margin_pct|2026-08|,numerator,billing,INV-10707,95250.00,Oakmont Dental Group
@@ -3188,7 +3188,7 @@ gl_expense_bridge|2026-09|,numerator,gl,JE-70575,90276.49,Sales Salaries [sales_
 gl_expense_bridge|2026-09|,numerator,gl,JE-70577,75106.36,Admin Salaries [ga_payroll]
 gl_expense_bridge|2026-09|,numerator,gl,JE-70582,45200,Depreciation [depreciation_amortization]
 gl_expense_bridge|2026-09|,numerator,gl,JE-70583,21800,Interest - Term Loan [interest]
-gl_expense_bridge|2026-09|,adjustment,gl,JE-70613,-86500,approved duplicate GL exclusions
+gl_expense_bridge|2026-09|,adjustment,gl,JE-70613,-86500,approved GL exclusions (duplicates or suppressed rows)
 gross_margin_pct|2026-10|,numerator,billing,INV-10772,151450.00,Halverson Logistics
 gross_margin_pct|2026-10|,numerator,billing,INV-10774,204950.00,Pinecrest Health Partners
 gross_margin_pct|2026-10|,numerator,billing,INV-10775,166750.00,Brightline Insurance
@@ -3463,7 +3463,7 @@ gl_expense_bridge|2026-11|,numerator,gl,JE-70605,72869.09,Admin Salaries [ga_pay
 gl_expense_bridge|2026-11|,numerator,gl,JE-70610,45200,7000 Depreciation & Amortization [depreciation_amortization]
 gl_expense_bridge|2026-11|,numerator,gl,JE-70611,21800,7100 Interest Expense [interest]
 gl_expense_bridge|2026-11|,numerator,gl,JE-70612,236609.35,Contract Labor - COGS [subcontractors]
-gl_expense_bridge|2026-11|,adjustment,gl,JE-70612,-236609.35,approved duplicate GL exclusions
+gl_expense_bridge|2026-11|,adjustment,gl,JE-70612,-236609.35,approved GL exclusions (duplicates or suppressed rows)
 gross_margin_pct|TTM|,numerator,billing,INV-10401,186050.00,Halverson Logistics
 gross_margin_pct|TTM|,numerator,billing,INV-10412,102650.00,Oakmont Dental Group
 gross_margin_pct|TTM|,numerator,billing,INV-10414,97650.00,Kestrel Software
@@ -5155,11 +5155,11 @@ gl_expense_bridge|TTM|,numerator,gl,JE-70605,72869.09,Admin Salaries [ga_payroll
 gl_expense_bridge|TTM|,numerator,gl,JE-70610,45200,7000 Depreciation & Amortization [depreciation_amortization]
 gl_expense_bridge|TTM|,numerator,gl,JE-70611,21800,7100 Interest Expense [interest]
 gl_expense_bridge|TTM|,numerator,gl,JE-70612,236609.35,Contract Labor - COGS [subcontractors]
-gl_expense_bridge|TTM|,adjustment,gl,JE-70615,-86500,approved duplicate GL exclusions
-gl_expense_bridge|TTM|,adjustment,gl,JE-70616,-86500,approved duplicate GL exclusions
-gl_expense_bridge|TTM|,adjustment,gl,JE-70614,-39626.8,approved duplicate GL exclusions
-gl_expense_bridge|TTM|,adjustment,gl,JE-70613,-86500,approved duplicate GL exclusions
-gl_expense_bridge|TTM|,adjustment,gl,JE-70612,-236609.35,approved duplicate GL exclusions
+gl_expense_bridge|TTM|,adjustment,gl,JE-70615,-86500,approved GL exclusions (duplicates or suppressed rows)
+gl_expense_bridge|TTM|,adjustment,gl,JE-70616,-86500,approved GL exclusions (duplicates or suppressed rows)
+gl_expense_bridge|TTM|,adjustment,gl,JE-70614,-39626.8,approved GL exclusions (duplicates or suppressed rows)
+gl_expense_bridge|TTM|,adjustment,gl,JE-70613,-86500,approved GL exclusions (duplicates or suppressed rows)
+gl_expense_bridge|TTM|,adjustment,gl,JE-70612,-236609.35,approved GL exclusions (duplicates or suppressed rows)
 dso|2025-12|paid_dates_entered,numerator,billing,INV-10401,186050.00,"Halverson Logistics, invoiced 2025-12-15, paid"
 dso|2025-12|paid_dates_entered,numerator,billing,INV-10412,102650.00,"Oakmont Dental Group, invoiced 2025-12-15, paid"
 dso|2025-12|paid_dates_entered,numerator,billing,INV-10414,97650.00,"Kestrel Software, invoiced 2025-12-15, paid"

@@ -206,6 +206,30 @@ def test_no_paid_invoices_means_no_lag_so_every_month_is_flagged():
     assert p["payment_lag_days"]["p90"] is None and len(p["flagged_months"]) == 12 and "no lag can be computed" in p["rule"]
 
 
+def test_a_suppressed_opportunity_leaves_pipeline_coverage_and_is_listed():
+    res = calc.compute(synthetic(), snap(suppressed_rows={"gl": [], "billing": [], "crm": ["O1"]}), quarantined_rows=["O1"])
+    p = get(res, "pipeline_coverage", "Q1-2027")
+    assert p["numerator"] == D("200") and p["extra"]["breakdown"]["included"]["ids"] == ["O2"]
+    assert p["extra"]["breakdown"]["excluded_suppressed_by_approval"]["ids"] == ["O1"]
+    assert sum(v["count"] for v in p["extra"]["breakdown"].values()) == 6                    # every row is still accounted for
+    assert p["extra"]["memo_quarantined_rows_counted"] == [] and "includes_row_with_quarantined_text" not in p["flags"]
+    assert {"flag": "rows_suppressed_by_approval", "rows": {"crm": ["O1"]}} in res["flags"]
+
+
+def test_a_suppressed_invoice_is_not_revenue_or_receivable():
+    res = calc.compute(synthetic(), snap(suppressed_rows={"gl": [], "billing": ["INV-2"], "crm": []}))
+    assert get(res, "revenue", "2025-12")["value"] == D("1700.00")                           # 1000 + 700, INV-2 (400) gone
+    assert get(res, "dso", "2025-12", "treated_as_unpaid")["numerator"] == D("1700.00")
+    r = get(res, "gl_billing_reconciliation", "2025-12")["extra"]
+    assert any(i["kind"] == "gl_line_invoice_not_in_billing" and "INV-2" in i["rows"] for i in r["items"])     # the GL line is now unexplained, and says so
+
+
+def test_an_approval_signed_before_suppression_existed_still_calculates():
+    s = snap()
+    s["effects"].pop("suppressed_rows", None)
+    assert get(calc.compute(synthetic(), s), "revenue", "2025-12")["value"] == D("2100.00")
+
+
 def test_alias_merge_changes_the_ranking_and_is_listed(syn):
     t = get(syn, "top10_concentration", "TTM")
     assert t["extra"]["customers"][0] == {"rank": 1, "customer": "A", "revenue": D("1100.00"), "invoices": 2}   # A 1000 + A2 100
@@ -270,7 +294,7 @@ def test_no_float_anywhere_in_the_results(syn):
     walk(syn["lineage"])
 
 
-def test_outputs_are_written_with_exact_values_and_a_plain_summary(syn, tmp_path):
+def test_outputs_are_written_with_exact_values(syn, tmp_path):
     meta = {"run_id": "r", "approved_by": "t", "approved_at": "now", "approval_sha256": "abc", "inputs": {}, "pull_date": "2026-12-05"}
     calc.write_outputs(tmp_path, syn, meta)
     out = json.loads((tmp_path / "kpi_results.json").read_text())
@@ -278,8 +302,7 @@ def test_outputs_are_written_with_exact_values_and_a_plain_summary(syn, tmp_path
     assert [r["value"] for r in out["records"] if r["kpi_id"] == "gross_margin_pct|2025-12|"][0] == str(D("1700.00") / D("2100.00"))
     rows = list(csv.DictReader(open(tmp_path / "lineage.csv")))
     assert len(rows) == len(syn["lineage"]) and {"kpi_id", "role", "source", "row_id", "amount", "note"} <= set(rows[0])
-    md = (tmp_path / "kpi_summary.md").read_text()
-    assert "invoice-based" in md and "not yet released" in md and "80.95%" in md and "O1 (100.00)" in md                      # 1700/2100 rounded for display only
+    assert not (tmp_path / "kpi_summary.md").exists()                                                 # the readable report is report.py's job (D51)
 
 
 # ------------------------------------------------------------------ real data under a test approval

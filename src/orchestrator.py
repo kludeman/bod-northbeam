@@ -13,6 +13,7 @@ Rules enforced here, not in the agents:
 """
 import hashlib
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -82,7 +83,9 @@ class Run:
         return abspath(self.s["data_dir"])
 
     def save(self):
-        (self.dir / "state.json").write_text(json.dumps(self.s, indent=2))
+        tmp = self.dir / "state.json.tmp"      # write then rename: a page reading the state never sees half a file
+        tmp.write_text(json.dumps(self.s, indent=2))
+        os.replace(tmp, self.dir / "state.json")
 
     def log(self, event, **detail):
         self.s["history"].append({"at": now(), "stage": self.s["stage"], "event": event, **detail})

@@ -92,7 +92,11 @@ def recompute(data_dir, snap):
     # billing
     inv = []
     alias = eff["customer_aliases"]
+    sup = eff.get("suppressed_rows") or {}      # absent in approvals signed before this decision existed
+    gone_inv, gone_opp = set(sup.get("billing", [])), set(sup.get("crm", []))
     for r in bill:
+        if r["invoice_id"] in gone_inv:
+            continue
         paid = date.fromisoformat(eff["paid_date_overrides"][r["invoice_id"]]) if eff["paid_date_overrides"].get(r["invoice_id"]) \
             else (date.fromisoformat(r["paid_date"]) if r["paid_date"].strip() else None)
         inv.append({"id": r["invoice_id"], "cust": alias.get(r["customer"], r["customer"]), "d": date.fromisoformat(r["invoice_date"]),
@@ -139,7 +143,7 @@ def recompute(data_dir, snap):
     top = sorted(tot.values(), reverse=True)[:10]
     put("top10_concentration|TTM|", sum(top, ZERO) / sum(tot.values(), ZERO), sum(top, ZERO), sum(tot.values(), ZERO), "ratio")
     # pipeline
-    q = sum((num(r["amount"]) for r in crm if r["stage"] in OPEN and "2027-01-01" <= r["close_date"] <= "2027-03-31"), ZERO)
+    q = sum((num(r["amount"]) for r in crm if r["opp_id"] not in gone_opp and r["stage"] in OPEN and "2027-01-01" <= r["close_date"] <= "2027-03-31"), ZERO)
     put("pipeline_coverage|Q1-2027|", q / D("3500000"), q, D("3500000"), "ratio")
     return out
 

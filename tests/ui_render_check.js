@@ -21,14 +21,15 @@ const byId = {};
 const document = { createElement: t => new El(t), createTextNode: t => new Txt(t), getElementById: id => (byId[id] ??= new El("div")) };
 const errors = [];
 process.on("unhandledRejection", e => errors.push(String(e)));
-new Function("document", "fetch", "alert", js)(document, (p, o) => fetch(`http://127.0.0.1:${port}` + p, o), m => errors.push("alert " + m));
+const location = { href: "", replace(u) { this.href = u; } };
+new Function("document", "fetch", "alert", "location", js)(document, (p, o) => fetch(`http://127.0.0.1:${port}` + p, o), m => errors.push("alert " + m), location);
 setTimeout(() => {
   const cards = byId["main"].all(e => /\bcard\b/.test(e.className));
   const find = s => cards.find(c => c.textContent.includes(s));
   const dso = find("Invoices marked paid with no paid date"), dup = find("Possible duplicate GL posting");
   const dsoLabels = dso.all(e => e.tag === "label").map(l => l.textContent);
   console.log(JSON.stringify({
-    errors, cards: cards.length, red: cards.filter(c => /blank/.test(c.className)).length,
+    errors, cards: cards.length, alertCards: cards.filter(c => /\balert\b/.test(c.className) && c.textContent.includes("aimed at an AI")).length, red: cards.filter(c => /blank/.test(c.className)).length,
     sub: byId["sub"].textContent, footer: byId["foot"].textContent,
     dsoNoLeaning: dso.textContent.includes("No clear leaning"), dsoOptions: dsoLabels.length,
     dsoPreferredFirst: /preferred/.test(dsoLabels[0] || ""),

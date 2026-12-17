@@ -297,7 +297,7 @@ def test_flow_reject_loop_then_gate_then_approval(flow):
     run.s["baseline_dir"] = str(flow["tmp"] / "baseline")                        # never the real output/baseline
     assert runner.drive(run) == "waiting_human" and run.s["stage"] == "APPROVE_RELEASE"   # calc ran, results independently verified
     assert json.loads((run.dir / "verify_calc_report.json").read_text())["problems"] == []
-    assert all((run.dir / f).exists() for f in ("kpi_results.json", "lineage.csv", "kpi_summary.md"))
+    assert all((run.dir / f).exists() for f in ("kpi_results.json", "lineage.csv", "report.html"))
     meta = json.loads((run.dir / "kpi_results.json").read_text())["meta"]
     assert meta["approval_sha256"] == rec["sha256"] and meta["approved_by"] == "K"       # the results name the approval they came from
     assert not (flow["tmp"] / "baseline").exists()                                       # nothing published before the second signature
@@ -306,7 +306,7 @@ def test_flow_reject_loop_then_gate_then_approval(flow):
     release.release(run.dir, run.s["inputs"], "K2", "")                                  # the person signs the release in the UI
     run.resume()
     assert runner.drive(run) == "done" and run.s["stage"] == "DONE"
-    assert (flow["tmp"] / "baseline" / "kpi_summary.md").exists()
+    assert (flow["tmp"] / "baseline" / "report.html").exists()
     ev = [h for h in run.s["history"] if h["event"] == "approval accepted"][-1]
     assert ev["sha256"] == rec["sha256"] and ev["approved_by"] == "K"
 

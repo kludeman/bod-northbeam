@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "records_checked_link1": 78,
+    "records_checked_link2": 78,
+    "lineage_rows_checked_link3": 6957,
+    "records_recomputed": 78
+  },
+  "problems": [],
+  "reconciliation_gaps": [
+    {
+      "month": "2026-08",
+      "difference": "186400.00",
+      "items": [
+        [
+          "gl_line_without_invoice_reference",
+          [
+            "JE-70443"
+          ],
+          true
+        ]
+      ],
+      "unexplained": []
+    }
+  ],
+  "verdict": "pass"
+}

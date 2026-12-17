@@ -41,6 +41,50 @@ def norm_name(s):
     return " ".join(toks)
 
 
+LEGAL_SUFFIX = {"inc", "llc", "ltd", "co", "corp", "na", "the"}
+
+
+def _words(s):
+    return [t for t in re.sub(r"[^a-z0-9 ]", "", s.lower().replace("&", " and ")).split() if t not in LEGAL_SUFFIX and t != "and"]
+
+
+def _initials(s):
+    w = _words(s)
+    return "".join(t[0] for t in w) if len(w) >= 2 else ""
+
+
+def crm_suggestions(crm_accounts, billing_names):
+    """For CRM account names that are not exactly a billing customer, suggest which billing customer they might be.
+    Suggestions only; a person confirms each one. Returns {name: (billing name or None, rule or None, via CRM name or None)}.
+    Rules, in order: same name apart from case/punctuation/suffix; one name is the start of the other (unique);
+    initials (an abbreviation like HLG) of a billing name, or of another CRM name that already maps to one."""
+    billing_names = set(billing_names)
+    bnorm = {norm_name(c): c for c in billing_names}
+    names = sorted(set(crm_accounts) - billing_names)
+    out = {}
+    for a in names:
+        n = norm_name(a)
+        if n in bnorm:
+            out[a] = (bnorm[n], "same name apart from case, punctuation and company suffix", None)
+            continue
+        nt = n.split()
+        hits = [b for b in sorted(billing_names) if nt and norm_name(b).split()[:len(nt)] == nt or nt and norm_name(b).split() and nt[:len(norm_name(b).split())] == norm_name(b).split()]
+        if len(hits) == 1:
+            out[a] = (hits[0], "one name is the start of the other", None)
+    for a in names:
+        key = re.sub(r"[^a-z]", "", a.lower())
+        if a in out or not 2 <= len(key) <= 6 or len(_words(a)) != 1:
+            continue
+        owners = {b for b in billing_names if _initials(b) == key}
+        via = {c: out[c][0] for c in names if c in out and c != a and _initials(c) == key}
+        targets = owners | set(via.values())
+        if len(targets) == 1:
+            t = targets.pop()
+            vname = next(iter(via), None)
+            out[a] = (t, f"initials of the CRM name '{vname}', which maps to '{t}'" if vname else f"initials of the billing name '{t}'", vname)
+    return {a: out.get(a, (None, None, None)) for a in names}
+
+
 def _money(d):
     return str(d.quantize(Decimal("0.01")))
 
@@ -135,7 +179,7 @@ def _guidance(f):
         f["ask"] = "CRM names feed no KPI. For each name, map it to the billing customer or leave it unmapped."
         if sug:
             f["recommendation"] = {"action": "auto_map_normalised", "mapping": sug,
-                                   "reason": "Names that match billing after removing case, punctuation and suffixes such as Inc or LLC."}
+                                   "reason": "Each name matches a billing customer by a name rule (same name, shortened name or initials). The rule is shown on each line; you confirm each one."}
     else:
         f["ask"] = "Decide whether to accept these rows as they are or have the source corrected."
 
@@ -343,16 +387,18 @@ def run_checks(frames):
     future_closed = [o for o, s, d in zip(crm.opp_id, crm.stage, cdate) if s.startswith("Closed") and d and d > PULL_DATE]
     if future_closed:
         F.add("crm", "closed_in_future", "medium", "needs_human", "Closed opportunity with a close date after the pull date", future_closed)
-    billing_names = set(bill.customer)
-    bnorm = {norm_name(c): c for c in billing_names}
-    unmatched = {}
-    for a in sorted(set(crm.account) - billing_names):
-        unmatched[a] = bnorm.get(norm_name(a))  # suggestion only; None = no candidate
-    if unmatched:
+    sug = crm_suggestions(crm.account, set(bill.customer))
+    if sug:
+        opps = defaultdict(list)
+        for r in crm.itertuples(index=False):
+            if r.account in sug:
+                opps[r.account].append({"opp_id": r.opp_id, "stage": r.stage, "amount": r.amount, "close_date": r.close_date, "owner": r.owner})
         F.add("crm", "account_not_in_billing", "low", "info",
-              "CRM account names that do not match a billing customer. Flagged, not mapped (D9). "
-              "'suggestion' is a name-normalisation hint only.",
-              crm[crm.account.isin(unmatched)].opp_id.tolist(), {"accounts": unmatched})
+              "CRM account names that do not match a billing customer exactly. Flagged, not mapped (D9). "
+              "A suggestion comes from a name rule (same name, shortened name, initials); a person confirms each.",
+              crm[crm.account.isin(sug)].opp_id.tolist(),
+              {"accounts": {a: v[0] for a, v in sug.items()},
+               "evidence": {a: {"rule": v[1], "via": v[2], "opportunities": opps[a][:5]} for a, v in sug.items() if v[0]}})
         F.items[-1]["locked"] = "D9"  # decided by Keith: flag only. The LLM may comment, not escalate.
     for f in F.items:
         _guidance(f)

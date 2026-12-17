@@ -1,9 +1,9 @@
 {
-  "run_id": "run-20261215-180430",
+  "run_id": "run-20261216-160818",
   "inputs": {
-    "data/gl_export.csv": "19dc7a0f3653c71e24006369f71a778738d118cb7729ef131c08cfb360b026ee",
-    "data/billing_invoices.csv": "b740401a64964c746dd9f6e5531acdeda236c3104b3a2d49f558ee7f0fb3d434",
-    "data/crm_opportunities.csv": "45d21c65160d6db9e01dd6408c4d3ce066df03d98f275156dbd533f492fc8ca5"
+    "input/gl_export.csv": "19dc7a0f3653c71e24006369f71a778738d118cb7729ef131c08cfb360b026ee",
+    "input/billing_invoices.csv": "b740401a64964c746dd9f6e5531acdeda236c3104b3a2d49f558ee7f0fb3d434",
+    "input/crm_opportunities.csv": "45d21c65160d6db9e01dd6408c4d3ce066df03d98f275156dbd533f492fc8ca5"
   },
   "field_mapping": {
     "revenue": "Invoice-based: billing.amount for non-void invoices, grouped by month of billing.invoice_date (not recognition-based)",

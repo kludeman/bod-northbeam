@@ -85,11 +85,35 @@ def test_slash_dates_are_month_day_and_checked_not_asked(real):
     assert "unparseable_date" not in by_cat(real[1])
 
 
-def test_crm_name_suggestion_is_a_hint_only(real):
+def test_crm_names_get_a_suggestion_with_the_rule_and_the_opportunities_behind_it(real):
     a = by_cat(real[1])["account_not_in_billing"][0]
-    assert a["handling"] == "info"
-    assert a["detail"]["accounts"]["Halverson Logistics Group, Inc."] == "Halverson Logistics"
-    assert a["detail"]["accounts"]["HLG"] is None
+    assert a["handling"] == "info" and a["locked"] == "D9"                       # still a hint: the model cannot escalate it
+    acc, ev = a["detail"]["accounts"], a["detail"]["evidence"]
+    assert acc["Halverson Logistics Group, Inc."] == "Halverson Logistics" and "same name" in ev["Halverson Logistics Group, Inc."]["rule"]
+    assert acc["Kestrel"] == "Kestrel Software" and "start of the other" in ev["Kestrel"]["rule"]
+    assert acc["HLG"] == "Halverson Logistics" and ev["HLG"]["via"] == "Halverson Logistics Group, Inc." and "initials" in ev["HLG"]["rule"]
+    assert [o["opp_id"] for o in ev["HLG"]["opportunities"]] == ["OPP-3185"]
+    assert sum(1 for v in acc.values() if v) == 6 and sum(1 for v in acc.values() if v is None) == 10     # the rest are prospects
+
+
+BILL = {"Halverson Logistics", "Kestrel Software", "Kestrel Analytics", "Pinecrest Health", "Orchard Valley Farms", "Oakmont Dental Group"}
+
+
+def test_name_rules_are_conservative():
+    s = profiler.crm_suggestions(["Kestrel", "Pine", "Orchard Valley Farms Inc", "OVF", "HL", "Acme Corp"], BILL)
+    assert s["Kestrel"][0] is None                              # starts two billing names: ambiguous, so no suggestion
+    assert s["Pine"][0] is None                                 # a one-word fragment of 'Pinecrest' is not a name prefix
+    assert s["Orchard Valley Farms Inc"][0] == "Orchard Valley Farms"
+    assert s["OVF"][0] == "Orchard Valley Farms" and s["OVF"][2] == "Orchard Valley Farms Inc"      # explained through the CRM sibling name
+    alone = profiler.crm_suggestions(["OVF"], BILL)["OVF"]
+    assert alone[0] == "Orchard Valley Farms" and "initials of the billing name" in alone[1] and alone[2] is None
+    assert s["Acme Corp"] == (None, None, None)
+
+
+def test_initials_must_point_at_exactly_one_customer():
+    b = {"Halverson Logistics", "Harbor Light", "Hawk Lane"}
+    assert profiler.crm_suggestions(["HL"], b)["HL"][0] is None                              # two billing names share the initials
+    assert profiler.crm_suggestions(["HLG"], b | {"Halverson Logistics Group"})["HLG"][0] == "Halverson Logistics Group"
 
 
 def test_every_finding_carries_row_ids_except_file_level_ones(real):

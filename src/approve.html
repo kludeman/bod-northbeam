@@ -26,6 +26,8 @@
   .line { display:flex; gap:10px; align-items:center; padding:4px 0; border-bottom:1px solid var(--line); }
   .line .lab { flex:1; }
   .bad { color:var(--bad); font-size:12px; }
+  .card.alert { border:2px solid var(--bad); background:#fff5f4; }
+  .alertbar { background:var(--bad); color:#fff; font-weight:600; padding:6px 12px; margin:-14px -16px 10px; border-radius:6px 6px 0 0; }
   .warn { background:#fff6ea; border:1px solid var(--warn); border-radius:6px; padding:6px 10px; margin:6px 0; color:var(--warn); }
   .badge { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; font-weight:600; }
   .rec { background:#e6f3ec; color:var(--ok); }
@@ -111,6 +113,7 @@ function optLabel(it, o) {
     exclude_from_receivables: "Workaround: leave these invoices out of receivables",
     treat_as_unpaid: "Workaround: treat these invoices as unpaid",
     keep_earlier_only: "Keep the earlier entry, drop the later",
+    include: "Include this row's data (only the text is ignored)", suppress: "Suppress the whole row (use none of its values)",
     keep: "Keep: a real posting", drop: "Drop: a duplicate", map: "Map to the billing customer", leave: "Leave unmapped",
     confirm_quarantine: "Yes, quarantine it", not_an_injection: "No, it is ordinary text",
     accept_as_is: "Accept these rows as they are", correct_in_source: "The source needs correcting first"
@@ -157,11 +160,12 @@ function lineRow(it, l, draw) {
 function itemCard(it) {
   const cardEl = h("div", { class: "card" });
   const draw = () => {
-    cardEl.className = "card " + (itemDone(it) ? "ok" : "blank");
+    cardEl.className = "card " + (itemDone(it) ? "ok" : "blank") + (it.alert ? " alert" : "");
     const hasRec = it.has_recommendation;
     const lines = activeLines(it);
     const allDropped = it.category === "duplicate_content" && it.lines.every(l => it.current.lines[l.key] === "drop");
     fill(cardEl,
+      it.alert ? h("div", { class: "alertbar" }, "\u26a0 " + it.alert) : null,
       h("div", {}, h("b", {}, it.id + " · " + it.topic), " ", h("span", { class: "badge tag" }, "from " + it.finding)),
       h("p", {}, h("b", {}, "You need to: "), it.you_need_to),
       hasRec ? h("p", {}, h("span", { class: "badge rec" }, it.recommended ? "Recommended: " + optLabel(it, it.recommended) : "Pre-filled with the recommendation"), " ", h("span", { class: "muted" }, it.recommendation_reason || ""))
@@ -212,7 +216,7 @@ function renderSub() {
 
 function renderFoot() {
   const f = document.getElementById("foot");
-  if (S.approved) { f.replaceChildren(h("div", {}, "Approved. Close this page, then run: ", h("code", {}, "run.py resume <run folder>")), h("button", { class: "link", onclick: reopen }, "Re-open for changes")); return; }
+  if (S.approved) { fill(f, h("div", {}, "Approved. ", h("a", { href: "/" }, "Go to the progress page")), h("button", { class: "link", onclick: reopen }, "Re-open for changes")); return; }
   const name = h("input", { type: "text", id: "who", placeholder: "Your name", value: (document.getElementById("who") || {}).value || "", oninput: () => { btn.disabled = !!S.problems.length || !name.value.trim(); } });
   const btn = h("button", { onclick: approve }, "Approve");
   btn.disabled = !!S.problems.length || !name.value.trim();
@@ -222,9 +226,13 @@ function renderFoot() {
 }
 async function approve() {
   const r = await api("/api/approve", { approved_by: document.getElementById("who").value });
-  if (r.status === 200) { const keep = S.token; S = r.data; S.token = keep; render(); } else { alert((r.data.problems || [r.data.error]).join("\n")); }
+  if (r.status === 200) { location.href = "/"; } else { alert((r.data.problems || [r.data.error]).join("\n")); }
 }
-async function reopen() { const r = await api("/api/reopen", {}); const keep = S.token; S = r.data; S.token = keep; render(); }
+async function reopen() {
+  const r = await api("/api/reopen", {});
+  if (r.status !== 200) return alert(r.data.error);
+  const keep = S.token; S = r.data; S.token = keep; render();
+}
 
 function render() {
   const m = document.getElementById("main");
