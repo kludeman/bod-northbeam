@@ -9,9 +9,15 @@ anything is calculated, once before the baseline is released.
 ## Try it
 
 ```
+Clone the repository: 
+git clone --depth 1 https://github.com/kludeman/bod-northbeam.git
+
+Set it up:
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-cp .env.example .env                  # add ANTHROPIC_API_KEY and LLM_MODEL (a model ID). .env is never committed.
-cp data/*.csv data/target_kpis.md input/      # the files to process go in input/ (here, the sample pack)
+cp .env.example .env  # add ANTHROPIC_API_KEY and LLM_MODEL (a model ID). .env is never committed.
+cp data/*.csv data/target_kpis.md input/   # the files to process go in input/ (here, the sample pack)
+
+Run it:
 .venv/bin/python -I run.py go
 ```
 
