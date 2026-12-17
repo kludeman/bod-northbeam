@@ -107,5 +107,5 @@ backlog are in `docs/decisions.md` under "Another week".
 ## Where things are
 
 `src/` code (`llm.py` is the only place a model is called) · `prompts/` every prompt the agents run on · `tests/` · `fixtures/` recorded model replies for replay ·
-`docs/decisions.md` every decision with its reason · `llm_sessions/` exports of the AI build sessions · `input/` the files to process (not committed) ·
+`docs/decisions.md` every decision with its reason · `docs/llm_sessions/` exports of the AI build sessions · `input/` the files to process (not committed) ·
 `data/` the sample pack the tests use · `output/` the latest baseline and run history.

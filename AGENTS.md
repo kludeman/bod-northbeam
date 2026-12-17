@@ -10,7 +10,7 @@ Take-home build. Spec: `docs/ASSIGNMENT.md`. Data pack: `data/` (synthetic, read
 - `tests/`: pytest.
 - `output/`: generated reports and baseline. Reproducible from `src/` + `input/`.
 - `docs/`: assignment, decisions, deck.
-- `llm_sessions/`: exports of the AI build sessions (the assignment asks for them).
+- `docs/llm_sessions/`: exports of the AI build sessions (the assignment asks for them).
 
 ## Python
 - Always `.venv/bin/python -I ...` (the shell exports an unrelated PYTHONPATH; `-I` ignores it).
